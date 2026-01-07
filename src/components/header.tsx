@@ -19,12 +19,19 @@ const navLinks = [
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [hasMounted, setHasMounted] = useState(false);
 
   useEffect(() => {
+    setHasMounted(true);
+
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 10);
     };
     window.addEventListener('scroll', handleScroll);
+    
+    // Initial check
+    handleScroll();
+
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -58,33 +65,35 @@ export default function Header() {
 
           {/* Mobile Navigation */}
           <div className="md:hidden">
-            <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
-              <SheetTrigger asChild>
-                <Button variant="ghost" size="icon">
-                  <Menu className="h-6 w-6" />
-                  <span className="sr-only">Open menu</span>
-                </Button>
-              </SheetTrigger>
-              <SheetContent side="right">
-                <SheetHeader>
-                  <SheetTitle className="sr-only">Mobile Menu</SheetTitle>
-                </SheetHeader>
-                <div className="flex flex-col gap-6 pt-10">
-                  <Link href="/" className="flex items-center gap-2 text-xl font-bold text-primary font-headline" onClick={closeMobileMenu}>
-                    <Code className="h-6 w-6" />
-                    <span>{personalData.brandName}</span>
-                  </Link>
-                  {navLinks.map((link) => (
-                    <Link key={link.href} href={link.href} className="text-lg font-medium hover:text-primary" onClick={closeMobileMenu}>
-                      {link.label}
-                    </Link>
-                  ))}
-                  <Button asChild onClick={closeMobileMenu}>
-                    <Link href="/#contact">Hire Me</Link>
+            {hasMounted && (
+              <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
+                <SheetTrigger asChild>
+                  <Button variant="ghost" size="icon">
+                    <Menu className="h-6 w-6" />
+                    <span className="sr-only">Open menu</span>
                   </Button>
-                </div>
-              </SheetContent>
-            </Sheet>
+                </SheetTrigger>
+                <SheetContent side="right">
+                  <SheetHeader>
+                    <SheetTitle className="sr-only">Mobile Menu</SheetTitle>
+                  </SheetHeader>
+                  <div className="flex flex-col gap-6 pt-10">
+                    <Link href="/" className="flex items-center gap-2 text-xl font-bold text-primary font-headline" onClick={closeMobileMenu}>
+                      <Code className="h-6 w-6" />
+                      <span>{personalData.brandName}</span>
+                    </Link>
+                    {navLinks.map((link) => (
+                      <Link key={link.href} href={link.href} className="text-lg font-medium hover:text-primary" onClick={closeMobileMenu}>
+                        {link.label}
+                      </Link>
+                    ))}
+                    <Button asChild onClick={closeMobileMenu}>
+                      <Link href="/#contact">Hire Me</Link>
+                    </Button>
+                  </div>
+                </SheetContent>
+              </Sheet>
+            )}
           </div>
         </div>
       </div>
