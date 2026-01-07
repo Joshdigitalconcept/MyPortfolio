@@ -10,7 +10,7 @@ import Blog from '@/components/sections/blog';
 import Contact from '@/components/sections/contact';
 import Footer from '@/components/footer';
 
-export default function Home() {
+export default function Home({ searchParams }: { searchParams?: { service?: string } }) {
   return (
     <div className="flex flex-col min-h-screen bg-background">
       <Header />
@@ -23,7 +23,7 @@ export default function Home() {
         <Experience />
         <Testimonials />
         <Blog />
-        <Contact />
+        <Contact serviceInquiry={searchParams?.service} />
       </main>
       <Footer />
     </div>

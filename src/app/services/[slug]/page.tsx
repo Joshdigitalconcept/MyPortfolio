@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowLeft, CheckCircle, ExternalLink, Github, Sparkles, Info } from 'lucide-react';
+import { ArrowLeft, CheckCircle, ExternalLink, Github, Sparkles, Info, Search, Layout, Code2, TestTube, Rocket } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { services, processSteps } from '@/lib/data';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -83,7 +83,7 @@ export default function ServicePage({ params }: ServicePageProps) {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <div className="container mx-auto px-4 py-8">
+      <div className="container mx-auto px-4 py-8 md:py-12">
         <Button asChild variant="ghost" className="mb-8">
           <Link href="/#services">
             <ArrowLeft className="mr-2 h-4 w-4" />
@@ -91,7 +91,7 @@ export default function ServicePage({ params }: ServicePageProps) {
           </Link>
         </Button>
         
-        <header className="relative text-center max-w-4xl mx-auto mb-16 py-12 rounded-lg overflow-hidden">
+        <header className="relative text-center max-w-4xl mx-auto mb-12 md:mb-16 py-12 rounded-lg overflow-hidden">
             <div className="absolute inset-0 animated-gradient -z-10 opacity-20"></div>
             <div className="w-20 h-20 mx-auto mb-6 flex items-center justify-center rounded-full bg-primary/10 text-primary">
               <service.icon className="w-10 h-10" />
@@ -107,7 +107,7 @@ export default function ServicePage({ params }: ServicePageProps) {
             </p>
         </header>
 
-        <div className="max-w-5xl mx-auto space-y-16">
+        <div className="max-w-5xl mx-auto space-y-12 md:space-y-16">
             {/* 2. What I Offer */}
             <section id="offerings">
                 <h2 className="text-3xl font-bold text-center mb-8 font-headline">What I Offer</h2>
@@ -226,7 +226,7 @@ export default function ServicePage({ params }: ServicePageProps) {
                     Let's talk about how I can help you achieve your goals. I'm here to turn your ideas into reality.
                  </p>
                  <Button asChild size="lg">
-                    <Link href="/#contact">
+                    <Link href={`/#contact?service=${encodeURIComponent(service.title)}`}>
                         Let's Talk
                     </Link>
                 </Button>

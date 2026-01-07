@@ -27,11 +27,13 @@ function SubmitButton() {
   );
 }
 
-export default function ContactForm() {
+export default function ContactForm({ serviceInquiry }: { serviceInquiry?: string }) {
   const initialState: FormState = { message: '', success: false, errors: null };
   const [state, formAction] = useActionState(submitContactForm, initialState);
   const { toast } = useToast();
   const formRef = useRef<HTMLFormElement>(null);
+
+  const defaultMessage = serviceInquiry ? `I'm interested in your ${serviceInquiry} service.` : '';
 
   useEffect(() => {
     if (state.message) {
@@ -65,7 +67,14 @@ export default function ContactForm() {
       </div>
       <div className="space-y-2">
         <Label htmlFor="message">Message</Label>
-        <Textarea id="message" name="message" placeholder="How can I help you?" required className="min-h-[150px]" />
+        <Textarea 
+          id="message" 
+          name="message" 
+          placeholder="How can I help you?" 
+          required 
+          className="min-h-[150px]" 
+          defaultValue={defaultMessage}
+        />
         {state.errors?.message && <p className="text-sm font-medium text-destructive">{state.errors.message[0]}</p>}
       </div>
       <SubmitButton />

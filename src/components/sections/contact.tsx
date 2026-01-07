@@ -3,7 +3,7 @@ import { personalData } from '@/lib/data.tsx';
 import { Github, Linkedin, Mail } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
-export default function Contact() {
+export default function Contact({ serviceInquiry }: { serviceInquiry?: string }) {
   return (
     <section id="contact" className="container mx-auto px-4">
       <div className="text-center">
@@ -46,7 +46,7 @@ export default function Contact() {
         </div>
 
         <div className="md:col-span-3">
-          <ContactForm />
+          <ContactForm serviceInquiry={serviceInquiry} />
         </div>
       </div>
     </section>
