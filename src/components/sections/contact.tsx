@@ -1,6 +1,6 @@
 import ContactForm from '@/components/contact-form';
 import { personalData } from '@/lib/data.tsx';
-import { Github, Linkedin, Mail } from 'lucide-react';
+import { Github, Linkedin, Mail, Phone } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 export default function Contact({ serviceInquiry }: { serviceInquiry?: string }) {
@@ -22,6 +22,12 @@ export default function Contact({ serviceInquiry }: { serviceInquiry?: string })
                 <Mail className="h-5 w-5" />
                 <span>{personalData.socials.email}</span>
               </a>
+              {personalData.socials.whatsapp && (
+                <a href={`https://wa.me/${personalData.socials.whatsapp.replace('+', '')}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 hover:text-primary transition-colors">
+                  <Phone className="h-5 w-5" />
+                  <span>{personalData.socials.whatsapp}</span>
+                </a>
+              )}
             </div>
           </div>
           <div>

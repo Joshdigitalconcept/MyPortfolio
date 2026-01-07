@@ -15,6 +15,7 @@ import { LoaderCircle, Send } from 'lucide-react';
 const contactSchema = z.object({
   name: z.string().min(2, { message: 'Name must be at least 2 characters.' }),
   email: z.string().email({ message: 'Please enter a valid email address.' }),
+  phone: z.string().optional(),
   message: z.string().min(10, { message: 'Message must be at least 10 characters.' }),
 });
 
@@ -99,6 +100,16 @@ export default function ContactForm({ serviceInquiry }: { serviceInquiry?: strin
           {...register('email')}
         />
         {errors.email && <p className="text-sm font-medium text-destructive">{errors.email.message}</p>}
+      </div>
+      <div className="space-y-2">
+        <Label htmlFor="phone">WhatsApp Number (Optional)</Label>
+        <Input
+          id="phone"
+          type="tel"
+          placeholder="+1 234 567 8900"
+          {...register('phone')}
+        />
+        {errors.phone && <p className="text-sm font-medium text-destructive">{errors.phone.message}</p>}
       </div>
       <div className="space-y-2">
         <Label htmlFor="message">Message</Label>

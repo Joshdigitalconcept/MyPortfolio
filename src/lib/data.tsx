@@ -48,8 +48,9 @@ export const personalData = {
     location: "Nigeria",
     socials: {
         github: "https://github.com/Joshdigitalconcept",
-        linkedin: "www.linkedin.com/in/fasinujoshua",
+        linkedin: "https://www.linkedin.com/in/fasinujoshua",
         email: "fasinujoshua0@gmail.com",
+        whatsapp: "+2348123456789",
     },
 };
 
@@ -169,7 +170,7 @@ export const services = [
         "Fine-tuning AI outputs for brand voice",
         "Building AI-powered features into applications"
     ],
-    tools: ["Genkit", "LLMs (Gemini, GPT)", "Midjourney", "Automation Scripts"],
+    tools: ["Genkit", "LLMs (Gemini, GPT)", "Midjourney", "Automation Scripts", "ChatGPT", "Claude", "Grok", "Google AI Studio"],
     relatedProjectIds: ['ai-image-workflow'],
     whyMe: [
         "Deep understanding of how different AI models interpret prompts.",
@@ -235,7 +236,7 @@ export const skillCategories = [
     title: "Design & Branding",
     icon: Brush,
     description: "Creating visuals that tell a compelling story.",
-    skills: ["UI/UX Implementation", "Logo & Brand Identity", "Flyers & Social Media Graphics", "Canva & Corel Draw"],
+    skills: ["UI/UX Implementation", "Logo & Brand Identity", "Flyers & Social Media Graphics", "Canva", "Corel Draw"],
   },
   {
     title: "Automation & Prompting",

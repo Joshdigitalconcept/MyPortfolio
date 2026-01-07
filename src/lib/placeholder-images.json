@@ -19,64 +19,16 @@
       "imageHint": "food app"
     },
     {
-      "id": "stay-nest",
-      "description": "Screenshot for StayNest project",
-      "imageUrl": "https://images.unsplash.com/photo-1610220940576-84516b482590?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxhcGFydG1lbnQlMjByZW50YWx8ZW58MHx8fHwxNzY3ODIwODQ2fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "apartment rental"
+      "id": "corporate-website",
+      "description": "Screenshot for Modern Corporate Website",
+      "imageUrl": "https://images.unsplash.com/photo-1559028006-448665bd7c20?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3ZWJzaXRlJTIwbW9ja3VwfGVufDB8fHx8MTc2ODAxMjM4Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "website mockup"
     },
     {
-      "id": "tj-favour-global",
-      "description": "Screenshot for TJ Favour Global Website",
-      "imageUrl": "https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxidXNpbmVzcyUyMHdlYnNpdGV8ZW58MHx8fHwxNzY3Nzk5NjI5fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "business website"
-    },
-    {
-      "id": "jodams-optician",
-      "description": "Screenshot for Jodams Optician Website",
-      "imageUrl": "https://images.unsplash.com/photo-1698795635889-ed23cf3877d6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxjbGluaWMlMjB3ZWJzaXRlfGVufDB8fHx8MTc2NzgyMDg0Nnww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "clinic website"
-    },
-    {
-      "id": "treasure-bot",
-      "description": "Image for Treasure Bot project",
-      "imageUrl": "https://images.unsplash.com/photo-1589156229692-2336357351a9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxpbnZlc3RtZW50JTIwY2hhdGJvdHxlbnwwfHx8fDE3NjgxODQ5NzR8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "investment chatbot"
-    },
-    {
-      "id": "learn-academia-bot",
-      "description": "Image for Learn Academia Telegram Bot",
-      "imageUrl": "https://images.unsplash.com/photo-1516321497487-e288fb19713f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxlZHVjYXRpb24lMjBib3R8ZW58MHx8fHwxNzY4MTg0OTc0fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "education bot"
-    },
-    {
-      "id": "bokku-mart-bot",
-      "description": "Image for Bokku Mart E-commerce Bot",
-      "imageUrl": "https://images.unsplash.com/photo-1556740738-b6a63e27c4df?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxlY29tbWVyY2UlMjBhc3Npc3RhbnR8ZW58MHx8fHwxNzY4MTg0OTc0fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "ecommerce assistant"
-    },
-    {
-      "id": "dowen-college-bot",
-      "description": "Image for Dowen College Admissions Bot",
-      "imageUrl": "https://images.unsplash.com/photo-1588072432836-e10032774350?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzY2hvb2wlMjBhZG1pc3Npb25zfGVufDB8fHx8MTc2ODIyNTg5NXww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "school admissions"
-    },
-    {
-      "id": "rainbow-college-bot",
-      "description": "Image for Rainbow College Info Bot",
-      "imageUrl": "https://images.unsplash.com/photo-1571260899304-425eee4c7efc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxlZHVjYXRpb24lMjBjaGF0Ym90fGVufDB8fHx8MTc2ODIyNTg5NXww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "education chatbot"
-    },
-    {
-      "id": "tj-favour-bot",
-      "description": "Image for TJ Favour Training Bot",
-      "imageUrl": "https://images.unsplash.com/photo-1552664730-d307ca884978?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx0cmFpbmluZyUyMGJvdHxlbnwwfHx8fDE3NjgyMjU4OTV8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "training bot"
-    },
-    {
-      "id": "riddles-bot",
-      "description": "Image for Riddles Bot",
-      "imageUrl": "https://images.unsplash.com/photo-1587182933096-de2b9a7c3e16?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxyaWRkbGV8ZW58MHx8fHwxNzY4MjI1ODk1fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "riddle game"
+      "id": "chatbot-solutions",
+      "description": "Screenshot 1 for AI Customer Support Chatbot",
+      "imageUrl": "https://images.unsplash.com/photo-1694878982018-561e965dd981?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxjaGF0JTIwaW50ZXJmYWNlfGVufDB8fHx8MTc2Nzc2NjEyMnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "chat interface"
     },
     {
       "id": "startup-branding",
@@ -85,16 +37,10 @@
       "imageHint": "graphic design"
     },
     {
-      "id": "calculator-app",
-      "description": "Image for Calculator App",
-      "imageUrl": "https://images.unsplash.com/photo-1637239990694-ba96d4b80acc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Y2FsY3VsYXRvciUyMGFwcHxlbnwwfHx8fDE3Njc4MjA1MDB8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "calculator app"
-    },
-    {
-      "id": "web-dev-academy",
-      "description": "Image for Web Dev Academy App",
-      "imageUrl": "https://images.unsplash.com/photo-1763568258299-0bac211f204e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxjb2RpbmclMjBlZHVjYXRpb258ZW58MHx8fHwxNzY3ODIwNDk5fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "coding education"
+      "id": "mobile-ordering-app",
+      "description": "Screenshot 1 for Mobile Ordering App",
+      "imageUrl": "https://images.unsplash.com/photo-1645536107287-59088714a788?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxyZXN0YXVyYW50JTIwbWVudXxlbnwwfHx8fDE3Njc4MDY4NDR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "restaurant menu"
     },
     {
       "id": "ai-image-workflow",
