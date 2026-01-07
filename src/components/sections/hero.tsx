@@ -8,12 +8,13 @@ import { Card, CardContent } from '@/components/ui/card';
 import { ArrowRight } from 'lucide-react';
 import { personalData } from '@/lib/data.tsx';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { cn } from '@/lib/utils';
 
 const profileImage = PlaceHolderImages.find(p => p.id === 'profile');
 const profileImageHover = PlaceHolderImages.find(p => p.id === 'profile-hover');
 
 export default function Hero() {
-  const [isHovered, setIsHovered] = useState(false);
+  const [isFlipped, setIsFlipped] = useState(false);
 
   return (
     <section id="hero" className="relative overflow-hidden">
@@ -42,23 +43,61 @@ export default function Hero() {
             </div>
           </div>
           <div 
-            className="relative flex justify-center"
-            onMouseEnter={() => setIsHovered(true)}
-            onMouseLeave={() => setIsHovered(false)}
+            className="relative flex justify-center [perspective:1000px]"
+            onMouseEnter={() => setIsFlipped(true)}
+            onMouseLeave={() => setIsFlipped(false)}
           >
+            <style jsx>{`
+              .flip-card-inner {
+                position: relative;
+                width: 100%;
+                height: 100%;
+                transition: transform 0.6s;
+                transform-style: preserve-3d;
+              }
+              .flip-card-front, .flip-card-back {
+                position: absolute;
+                width: 100%;
+                height: 100%;
+                -webkit-backface-visibility: hidden;
+                backface-visibility: hidden;
+                border-radius: 9999px;
+                overflow: hidden;
+              }
+              .flip-card-back {
+                transform: rotateY(180deg);
+              }
+            `}</style>
              <Card className="w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden p-2 glassmorphism">
-              <div className="relative w-full h-full rounded-full overflow-hidden">
-                {profileImage && profileImageHover && (
-                    <Image
-                      src={isHovered ? profileImageHover.imageUrl : profileImage.imageUrl}
-                      alt={personalData.name}
-                      fill
-                      priority
-                      className="object-cover transition-transform duration-500 ease-in-out"
-                      style={{ transform: isHovered ? 'scale(1.1)' : 'scale(1)' }}
-                      data-ai-hint={isHovered ? profileImageHover.imageHint : profileImage.imageHint}
-                    />
-                )}
+                <div 
+                  className="flip-card-inner"
+                  style={{ transform: isFlipped ? 'rotateY(180deg)' : 'rotateY(0deg)' }}
+                >
+                  <div className="flip-card-front">
+                    {profileImage && (
+                        <Image
+                          src={profileImage.imageUrl}
+                          alt={personalData.name}
+                          fill
+                          priority
+                          className="object-cover"
+                          style={{ objectPosition: 'center 25%' }}
+                          data-ai-hint={profileImage.imageHint}
+                        />
+                    )}
+                  </div>
+                  <div className="flip-card-back">
+                     {profileImageHover && (
+                        <Image
+                          src={profileImageHover.imageUrl}
+                          alt="Coder"
+                          fill
+                          priority
+                          className="object-cover"
+                          data-ai-hint={profileImageHover.imageHint}
+                        />
+                    )}
+                  </div>
               </div>
             </Card>
           </div>
