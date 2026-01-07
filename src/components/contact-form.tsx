@@ -88,6 +88,7 @@ export default function ContactForm({ serviceInquiry }: { serviceInquiry?: strin
           type="text"
           placeholder="Your Name"
           {...register('name')}
+          name="name"
         />
         {errors.name && <p className="text-sm font-medium text-destructive">{errors.name.message}</p>}
       </div>
@@ -98,6 +99,7 @@ export default function ContactForm({ serviceInquiry }: { serviceInquiry?: strin
           type="email"
           placeholder="your@email.com"
           {...register('email')}
+          name="email"
         />
         {errors.email && <p className="text-sm font-medium text-destructive">{errors.email.message}</p>}
       </div>
@@ -108,6 +110,7 @@ export default function ContactForm({ serviceInquiry }: { serviceInquiry?: strin
           type="tel"
           placeholder="+1 234 567 8900"
           {...register('phone')}
+          name="phone"
         />
         {errors.phone && <p className="text-sm font-medium text-destructive">{errors.phone.message}</p>}
       </div>
@@ -118,6 +121,7 @@ export default function ContactForm({ serviceInquiry }: { serviceInquiry?: strin
           placeholder="How can I help you?"
           className="min-h-[150px]"
           {...register('message')}
+          name="message"
         />
         {errors.message && <p className="text-sm font-medium text-destructive">{errors.message.message}</p>}
       </div>
