@@ -37,10 +37,16 @@
       "imageHint": "graphic design"
     },
     {
-      "id": "mobile-ordering-app",
-      "description": "Screenshot 1 for Mobile Ordering App",
-      "imageUrl": "https://images.unsplash.com/photo-1645536107287-59088714a788?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxyZXN0YXVyYW50JTIwbWVudXxlbnwwfHx8fDE3Njc4MDY4NDR8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "restaurant menu"
+      "id": "calculator-app",
+      "description": "Image for Calculator App",
+      "imageUrl": "https://images.unsplash.com/photo-1637239990694-ba96d4b80acc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Y2FsY3VsYXRvciUyMGFwcHxlbnwwfHx8fDE3Njc4MjA1MDB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "calculator app"
+    },
+    {
+      "id": "web-dev-academy",
+      "description": "Image for Web Dev Academy App",
+      "imageUrl": "https://images.unsplash.com/photo-1763568258299-0bac211f204e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxjb2RpbmclMjBlZHVjYXRpb258ZW58MHx8fHwxNzY3ODIwNDk5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "coding education"
     },
     {
       "id": "ai-image-workflow",
