@@ -229,19 +229,19 @@ export const skillCategories = [
     title: "AI & Chatbots",
     icon: BrainCircuit,
     description: "Leveraging artificial intelligence for smart solutions.",
-    skills: ["Dialogflow", "Botpress", "Snatchbot", "Chatling", "Zoho Sales IQ", "Genkit / LLMs", "Natural Language Processing"],
+    skills: ["Dialogflow", "Botpress", "Snatchbot", "Chatling", "Zoho Sales IQ", "Genkit / LLMs"],
   },
   {
     title: "Design & Branding",
     icon: Brush,
     description: "Creating visuals that tell a compelling story.",
-    skills: ["UI/UX Implementation", "Logo & Brand Identity", "Marketing Collateral (Flyers, Banners)", "Canva & Corel Draw"],
+    skills: ["UI/UX Implementation", "Logo & Brand Identity", "Flyers & Social Media Graphics", "Canva & Corel Draw"],
   },
   {
     title: "Automation & Prompting",
     icon: Wand2,
     description: "Engineering efficient workflows and creative outputs.",
-    skills: ["Advanced Prompt Engineering", "Image & Text Generation", "Automated Workflows"],
+    skills: ["Advanced Prompt Engineering", "Image & Text Generation", "Automated Workflows", "ChatGPT", "Claude", "Grok", "Google AI Studio"],
   },
   {
     title: "Core Technologies",
@@ -377,7 +377,7 @@ export const projects = [
     title: 'Startup Brand Identity',
     category: 'Design',
     description: 'Complete branding package for a new fintech startup, including logo, color palette, typography, and social media templates.',
-    techStack: ['Figma', 'Illustrator', 'Photoshop'],
+    techStack: ['Figma', 'Illustrator', 'Photoshop', 'Corel Draw'],
     features: ['Logo Design', 'Brand Guidelines', 'Marketing Collateral'],
     links: {
       live: '#',
