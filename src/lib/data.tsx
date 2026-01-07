@@ -122,7 +122,7 @@ export const services = [
         "Natural Language Processing (NLP)"
     ],
     tools: ["Dialogflow", "Botpress", "Snatchbot", "Chatling", "Zoho Sales IQ", "Genkit / LLMs"],
-    relatedProjectIds: ['treasure-bot', 'learn-academia-bot', 'bokku-mart-bot'],
+    relatedProjectIds: ['treasure-bot', 'learn-academia-bot', 'bokku-mart-bot', 'dowen-college-bot', 'rainbow-college-bot', 'tj-favour-bot', 'riddles-bot'],
     whyMe: [
         "Ability to build chatbots that do more than just answer questions—they can perform actions.",
         "Experience in creating natural, context-aware conversational flows.",
@@ -141,11 +141,11 @@ export const services = [
     offerings: [
         "Logo Design & Brand Guidelines",
         "UI/UX Concepts & Mockups",
-        "Marketing Collateral (Flyers, Banners)",
+        "Marketing Collateral (Flyers, Banners, Posters)",
         "Social Media Graphics & Templates",
         "Pitch Deck Design"
     ],
-    tools: ["Figma", "Adobe Illustrator", "Adobe Photoshop"],
+    tools: ["Figma", "Adobe Illustrator", "Adobe Photoshop", "Corel Draw", "Canva"],
     relatedProjectIds: ['startup-branding'],
     whyMe: [
         "A unique blend of design sense and technical knowledge.",
@@ -235,7 +235,7 @@ export const skillCategories = [
     title: "Design & Branding",
     icon: Brush,
     description: "Creating visuals that tell a compelling story.",
-    skills: ["UI/UX Implementation", "Logo & Brand Identity", "Flyers & Social Media Graphics"],
+    skills: ["UI/UX Implementation", "Logo & Brand Identity", "Marketing Collateral (Flyers, Banners)", "Canva & Corel Draw"],
   },
   {
     title: "Automation & Prompting",
@@ -377,7 +377,7 @@ export const projects = [
     title: 'Startup Brand Identity',
     category: 'Design',
     description: 'Complete branding package for a new fintech startup, including logo, color palette, typography, and social media templates.',
-    techStack: ['Figma', 'Illustrator'],
+    techStack: ['Figma', 'Illustrator', 'Photoshop'],
     features: ['Logo Design', 'Brand Guidelines', 'Marketing Collateral'],
     links: {
       live: '#',
