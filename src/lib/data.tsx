@@ -196,20 +196,32 @@ export const projects = [
 
 export const testimonials = [
   {
-    name: 'Jane Doe',
-    role: 'Founder, Foodie Co.',
+    name: 'Mr. David Mba',
+    role: 'CEO, Strategic Business Techspace',
+    feedback: 'As a chatbot development teacher, I’ve seen many students, but Joshua’s dedication is outstanding. He has a natural talent for grasping complex AI concepts and applying them to build practical, effective chatbot solutions. A true asset to any team.',
+    imageId: 'testimonial-david-mba',
+  },
+  {
+    name: 'Mr. Ben Onuorah',
+    role: 'Founder, TEA',
+    feedback: 'Joshua was one of my most impressive Python students. His ability to learn quickly and his artistic eye give him a unique edge in tech. He understands both the logic and the aesthetics of building great products.',
+    imageId: 'testimonial-ben-onuorah',
+  },
+  {
+    name: 'Amina Musa',
+    role: 'Founder, KwikServe Logistics',
     feedback: 'Josh is a phenomenal talent. He took our vision and built a complete solution—app, website, and branding—that exceeded our expectations. His expertise in Firebase is a game-changer.',
     imageId: 'testimonial-1',
   },
   {
-    name: 'John Smith',
-    role: 'CTO, EduTech',
-    feedback: 'The AI chatbot solution Josh built for us has revolutionized our support system. He was professional, communicative, and delivered a high-quality, intelligent product.',
+    name: 'Chidi Okoro',
+    role: 'CTO, TechSavvy Nigeria',
+    feedback: 'The AI chatbot solution Josh built for us has revolutionized our support system. He was professional, communicative, and delivered a high-quality, intelligent product that works perfectly for our Nigerian user base.',
     imageId: 'testimonial-2',
   },
   {
-    name: 'Sam Wilson',
-    role: 'CEO, Innovate Inc.',
+    name: 'Tola Adeyemi',
+    role: 'CEO, InnovateLagos',
     feedback: 'Working with Josh was a pleasure. He is a true problem-solver and his design sense is impeccable. He handled our entire digital presence, and the results have been outstanding.',
     imageId: 'testimonial-3',
   },
@@ -306,4 +318,5 @@ export const detailedJourney = [
         skills: ["Architecture", "Performance Tuning", "Product Strategy"],
     },
 ];
+
 

@@ -44,21 +44,33 @@
     },
     {
       "id": "testimonial-1",
-      "description": "Avatar for Jane Doe",
-      "imageUrl": "https://images.unsplash.com/photo-1592621385612-4d7129426394?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx3b21hbiUyMHBvcnRyYWl0fGVufDB8fHx8MTc2Nzc3MTAzM3ww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "woman portrait"
+      "description": "Avatar for Amina Musa",
+      "imageUrl": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxuaWdlcmlhbiUyMHdvbWFufGVufDB8fHx8MTc2ODAxMjM4Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "nigerian woman"
     },
     {
       "id": "testimonial-2",
-      "description": "Avatar for John Smith",
-      "imageUrl": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtYW4lMjBwb3J0cmFpdHxlbnwwfHx8fDE3Njc3ODczNTV8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "man portrait"
+      "description": "Avatar for Chidi Okoro",
+      "imageUrl": "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxuaWdlcmlhbiUyMG1hbnxlbnwwfHx8fDE3NjgwMTIzODZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "nigerian man"
     },
     {
       "id": "testimonial-3",
-      "description": "Avatar for Sam Wilson",
-      "imageUrl": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3Njc3NDM4OTh8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "person portrait"
+      "description": "Avatar for Tola Adeyemi",
+      "imageUrl": "https://images.unsplash.com/photo-1619895862022-09114b41f16f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwb3J0cmFpdCUyMG9mJTIwYSUyMG5pZ2VyaWFuJTIwYnVzaW5lc3N3b21hbnxlbnwwfHx8fDE3NjgwMTIzODZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "business woman"
+    },
+    {
+      "id": "testimonial-david-mba",
+      "description": "Avatar for Mr. David Mba",
+      "imageUrl": "https://images.unsplash.com/photo-1544168190-79c17527004f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxtYWxlJTIwdGVhY2hlcnxlbnwwfHx8fDE3Njc3MjExMDd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "male teacher"
+    },
+    {
+      "id": "testimonial-ben-onuorah",
+      "description": "Avatar for Mr. Ben Onuorah",
+      "imageUrl": "https://images.unsplash.com/photo-1680990558282-bb7a91d185e1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtYWxlJTIwYXJ0aXN0fGVufDB8fHx8MTc2Nzc0NjYyOHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "male artist"
     }
   ]
 }
