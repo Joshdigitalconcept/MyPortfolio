@@ -96,8 +96,8 @@ export const services = [
         "SEO Optimization",
         "Performance Tuning"
     ],
-    tools: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vercel"],
-    relatedProjectIds: ['corporate-website'],
+    tools: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vercel", "Firebase"],
+    relatedProjectIds: ['stay-nest', 'tj-favour-global', 'jodams-optician'],
     whyMe: [
         "Expertise in the modern React ecosystem, especially Next.js for server-rendered performance.",
         "A keen eye for design and user experience.",
@@ -195,7 +195,7 @@ export const services = [
         "Ongoing Maintenance & Support"
     ],
     tools: ["Git", "Firebase", "Vercel", "GitHub Actions", "Jira"],
-    relatedProjectIds: ['amanda-food-bank', 'corporate-website'],
+    relatedProjectIds: ['amanda-food-bank', 'stay-nest'],
      whyMe: [
         "A holistic, product-first mindset.",
         "Reduces communication overhead and ensures a cohesive final product.",
@@ -264,13 +264,13 @@ export const projects = [
       live: '#',
     },
   },
-  {
-    id: 'corporate-website',
-    title: 'Modern Corporate Website',
+   {
+    id: 'stay-nest',
+    title: 'StayNest',
     category: 'Website',
-    description: 'A sleek, conversion-focused website for a tech consultancy, built with Next.js for optimal performance and SEO.',
-    techStack: ['Next.js', 'React', 'Tailwind CSS'],
-    features: ['Responsive Design', 'CMS Integration', 'Lead Generation Form'],
+    description: 'An Airbnb-like platform where hosts can upload apartment listings and guests can reserve stays, charged per night.',
+    techStack: ['Next.js', 'React', 'Firebase', 'Tailwind CSS'],
+    features: ['User authentication', 'Listing creation for hosts', 'Booking and reservation system', 'Real-time availability'],
     links: {
       github: '#',
       live: '#',
@@ -285,6 +285,17 @@ export const projects = [
     features: ['Natural Language Processing', '24/7 automated support', 'Integration with Shopify'],
     links: {
       github: '#',
+      live: '#',
+    },
+  },
+    {
+    id: 'tj-favour-global',
+    title: 'TJ Favour Global Website',
+    category: 'Website',
+    description: 'A professional portfolio website for a computer and music training center, designed to attract new students.',
+    techStack: ['Next.js', 'React', 'Tailwind CSS'],
+    features: ['Service listings', 'Contact form', 'Responsive design'],
+    links: {
       live: '#',
     },
   },
@@ -319,6 +330,17 @@ export const projects = [
     features: ['Interactive lessons', 'Quizzes & challenges', 'Progress tracking'],
     links: {
       github: '#',
+    },
+  },
+   {
+    id: 'jodams-optician',
+    title: 'Jodams Optician Website',
+    category: 'Website',
+    description: 'A clean, professional website for an optician clinic, featuring service information and appointment booking.',
+    techStack: ['React', 'CSS'],
+    features: ['Service catalog', 'Appointment form', 'Contact information'],
+    links: {
+      live: '#',
     },
   },
   {

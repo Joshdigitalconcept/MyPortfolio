@@ -19,10 +19,22 @@
       "imageHint": "food app"
     },
     {
-      "id": "corporate-website",
-      "description": "Screenshot for Modern Corporate Website",
-      "imageUrl": "https://images.unsplash.com/photo-1559028006-448665bd7c20?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3ZWJzaXRlJTIwbW9ja3VwfGVufDB8fHx8MTc2ODAxMjM4Nnww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "website mockup"
+      "id": "stay-nest",
+      "description": "Screenshot for StayNest project",
+      "imageUrl": "https://images.unsplash.com/photo-1610220940576-84516b482590?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxhcGFydG1lbnQlMjByZW50YWx8ZW58MHx8fHwxNzY3ODIwODQ2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "apartment rental"
+    },
+    {
+      "id": "tj-favour-global",
+      "description": "Screenshot for TJ Favour Global Website",
+      "imageUrl": "https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxidXNpbmVzcyUyMHdlYnNpdGV8ZW58MHx8fHwxNzY3Nzk5NjI5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "business website"
+    },
+    {
+      "id": "jodams-optician",
+      "description": "Screenshot for Jodams Optician Website",
+      "imageUrl": "https://images.unsplash.com/photo-1698795635889-ed23cf3877d6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxjbGluaWMlMjB3ZWJzaXRlfGVufDB8fHx8MTc2NzgyMDg0Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "clinic website"
     },
     {
       "id": "chatbot-solutions",
