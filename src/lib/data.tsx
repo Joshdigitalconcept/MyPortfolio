@@ -10,7 +10,6 @@ import {
   BrainCircuit,
   Wand2,
 } from 'lucide-react';
-import { FlutterIcon, KotlinIcon, FirebaseIcon } from '@/components/icons';
 import type { SVGProps } from 'react';
 
 // Custom SVG Icons for Web Dev
@@ -191,27 +190,6 @@ export const projects = [
   },
 ];
 
-export const experiences = [
-    {
-        title: "Freelance Digital Product Specialist",
-        company: "Self-Employed",
-        date: "2020 - Present",
-        description: "Partnered with startups and businesses to design, build, and launch complete digital products—from branding and UI/UX to full-stack development and AI integration. Managed end-to-end project lifecycles."
-    },
-    {
-        title: "Android Developer",
-        company: "Tech Solutions Inc.",
-        date: "2019 - 2020",
-        description: "Contributed to the development of a large-scale logistics application using Kotlin. Focused on improving performance, implementing new features, and maintaining code quality in a collaborative team environment."
-    },
-    {
-        title: "Started Learning Development & Design",
-        company: "Personal Journey",
-        date: "2018",
-        description: "Began my journey into the digital world, focusing on design principles and native Android development before expanding into web, cross-platform, and AI technologies."
-    }
-];
-
 export const testimonials = [
   {
     name: 'Jane Doe',
@@ -231,4 +209,42 @@ export const testimonials = [
     feedback: 'Working with Josh was a pleasure. He is a true problem-solver and his design sense is impeccable. He handled our entire digital presence, and the results have been outstanding.',
     imageId: 'testimonial-3',
   },
+];
+
+export const journey = [
+    {
+        title: "The Spark: Curiosity & Creative Beginnings",
+        description: "I started my tech journey driven by curiosity and creativity — exploring how design and technology come together to communicate ideas and solve problems.",
+        focus: ["Creative Thinking", "Exploration"]
+    },
+    {
+        title: "Design Foundations: Graphics & Visual Communication",
+        description: "I built a strong foundation in graphics design, learning branding, layout structure, color harmony, and how visuals influence user trust and engagement.",
+        focus: ["Graphics Design", "Branding", "UI Sense"]
+    },
+    {
+        title: "Web & Structure: Understanding the Web",
+        description: "I moved into web development, learning how digital products are structured, responsive, and optimized for real users across devices.",
+        focus: ["HTML/CSS", "Responsive Design", "Web Development"]
+    },
+    {
+        title: "Mobile Development: Building Real Applications",
+        description: "I transitioned into mobile app development using Flutter and Android (Kotlin), building functional apps with clean UI and real-world use cases.",
+        focus: ["Flutter", "Android (Kotlin)", "UI Implementation"]
+    },
+    {
+        title: "Backend & Scale: Firebase & System Thinking",
+        description: "I began building scalable systems with Firebase — handling authentication, databases, real-time updates, and app logic that grows with users.",
+        focus: ["Firebase", "Backend Logic", "Scalability"]
+    },
+    {
+        title: "AI & Automation: Chatbots & Prompt Engineering",
+        description: "I expanded into AI-powered solutions, creating chatbots and mastering prompt engineering to automate workflows and improve user engagement.",
+        focus: ["Chatbot Development", "AI", "Prompt Engineering"]
+    },
+    {
+        title: "Product Builder: End-to-End Solutions",
+        description: "Today, I work as a product-focused builder — combining design, development, AI, and strategy to deliver complete digital solutions.",
+        focus: ["Product Thinking", "Full-Stack Solutions"]
+    }
 ];
