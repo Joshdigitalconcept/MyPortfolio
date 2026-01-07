@@ -48,12 +48,12 @@ export async function submitContactForm(
     // ---- Firebase Integration Start ----
     // To enable, uncomment the code block below
     
-    await addDoc(collection(db, 'contacts'), {
-      name,
-      email,
-      message,
-      timestamp: serverTimestamp(),
-    });
+    // await addDoc(collection(db, 'contacts'), {
+    //   name,
+    //   email,
+    //   message,
+    //   timestamp: serverTimestamp(),
+    // });
     
     // For demonstration purposes, we'll just log to the console.
     console.log('Form submitted successfully and saved to Firestore:');
