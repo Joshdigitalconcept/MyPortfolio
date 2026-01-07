@@ -7,12 +7,46 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { projects } from '@/lib/data.tsx';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { Github, ExternalLink } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { Github, ExternalLink, Info } from 'lucide-react';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog"
 import Link from 'next/link';
 
 const allCategories = Array.from(new Set(projects.map(p => p.category)));
 const filters = ['All', ...allCategories];
+
+function RequestInfoDialog({ triggerButton }: { triggerButton: React.ReactNode }) {
+  return (
+    <AlertDialog>
+      <AlertDialogTrigger asChild>
+        {triggerButton}
+      </AlertDialogTrigger>
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle className="flex items-center gap-2">
+            <Info className="h-5 w-5" />
+            Access Information
+            </AlertDialogTitle>
+          <AlertDialogDescription>
+            Access to the source code and live demonstration is available upon request.
+          </AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogAction>Got it</AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+  );
+}
+
 
 export default function Projects() {
   const [activeFilter, setActiveFilter] = useState('All');
@@ -81,20 +115,24 @@ export default function Projects() {
                 </ul>
               </CardContent>
               <CardFooter className="gap-2">
-                {project.links.github && (
-                  <Button asChild variant="outline" size="sm">
-                    <a href={project.links.github} target="_blank" rel="noopener noreferrer">
-                      <Github className="mr-2 h-4 w-4" /> GitHub
-                    </a>
-                  </Button>
-                )}
-                {project.links.live && (
-                  <Button asChild size="sm">
-                    <a href={project.links.live} target="_blank" rel="noopener noreferrer">
-                      Live Demo <ExternalLink className="ml-2 h-4 w-4" />
-                    </a>
-                  </Button>
-                )}
+                 {project.links.github && (
+                    <RequestInfoDialog
+                      triggerButton={
+                        <Button variant="outline" size="sm">
+                          <Github className="mr-2 h-4 w-4" /> GitHub
+                        </Button>
+                      }
+                    />
+                  )}
+                  {project.links.live && (
+                    <RequestInfoDialog
+                      triggerButton={
+                        <Button size="sm">
+                          Live Demo <ExternalLink className="ml-2 h-4 w-4" />
+                        </Button>
+                      }
+                    />
+                  )}
               </CardFooter>
             </Card>
           );

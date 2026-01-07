@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowLeft, CheckCircle, ExternalLink, Github, Sparkles, Search, Layout, Code2, TestTube, Rocket } from 'lucide-react';
+import { ArrowLeft, CheckCircle, ExternalLink, Github, Sparkles, Info } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { services, processSteps } from '@/lib/data';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -10,7 +10,16 @@ import { notFound } from 'next/navigation';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { projects } from '@/lib/data.tsx';
-
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog"
 
 type ServicePageProps = {
   params: {
@@ -39,6 +48,30 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
   };
 }
 
+function RequestInfoDialog({ triggerButton }: { triggerButton: React.ReactNode }) {
+  return (
+    <AlertDialog>
+      <AlertDialogTrigger asChild>
+        {triggerButton}
+      </AlertDialogTrigger>
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle className="flex items-center gap-2">
+            <Info className="h-5 w-5" />
+            Access Information
+            </AlertDialogTitle>
+          <AlertDialogDescription>
+            Access to the source code and live demonstration is available upon request.
+          </AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogAction>Got it</AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+  );
+}
+
 export default function ServicePage({ params }: ServicePageProps) {
   const service = services.find(s => kebabCase(s.title) === params.slug);
 
@@ -58,8 +91,7 @@ export default function ServicePage({ params }: ServicePageProps) {
           </Link>
         </Button>
         
-        {/* 1. Hero Section */}
-        <header className="relative text-center max-w-4xl mx-auto mb-12 md:mb-16 py-12 rounded-lg overflow-hidden">
+        <header className="relative text-center max-w-4xl mx-auto mb-16 py-12 rounded-lg overflow-hidden">
             <div className="absolute inset-0 animated-gradient -z-10 opacity-20"></div>
             <div className="w-20 h-20 mx-auto mb-6 flex items-center justify-center rounded-full bg-primary/10 text-primary">
               <service.icon className="w-10 h-10" />
@@ -75,7 +107,7 @@ export default function ServicePage({ params }: ServicePageProps) {
             </p>
         </header>
 
-        <div className="max-w-5xl mx-auto space-y-12 md:space-y-20">
+        <div className="max-w-5xl mx-auto space-y-16">
             {/* 2. What I Offer */}
             <section id="offerings">
                 <h2 className="text-3xl font-bold text-center mb-8 font-headline">What I Offer</h2>
@@ -147,19 +179,23 @@ export default function ServicePage({ params }: ServicePageProps) {
                                      </CardContent>
                                      <CardFooter className="gap-2">
                                          {project.links.github && (
-                                             <Button asChild variant="outline" size="sm">
-                                                 <a href={project.links.github} target="_blank" rel="noopener noreferrer">
-                                                     <Github className="mr-2 h-4 w-4" /> GitHub
-                                                 </a>
-                                             </Button>
-                                         )}
-                                         {project.links.live && (
-                                             <Button asChild size="sm">
-                                                 <a href={project.links.live} target="_blank" rel="noopener noreferrer">
-                                                     Live Demo <ExternalLink className="ml-2 h-4 w-4" />
-                                                 </a>
-                                             </Button>
-                                         )}
+                                            <RequestInfoDialog
+                                              triggerButton={
+                                                <Button variant="outline" size="sm">
+                                                  <Github className="mr-2 h-4 w-4" /> GitHub
+                                                </Button>
+                                              }
+                                            />
+                                          )}
+                                          {project.links.live && (
+                                            <RequestInfoDialog
+                                              triggerButton={
+                                                <Button size="sm">
+                                                  Live Demo <ExternalLink className="ml-2 h-4 w-4" />
+                                                </Button>
+                                              }
+                                            />
+                                          )}
                                      </CardFooter>
                                  </Card>
                              )
