@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { Menu, Code } from 'lucide-react';
 import { personalData } from '@/lib/data';
 import { cn } from '@/lib/utils';
@@ -65,6 +65,9 @@ export default function Header() {
                 </Button>
               </SheetTrigger>
               <SheetContent side="right">
+                <SheetHeader>
+                  <SheetTitle className="sr-only">Mobile Menu</SheetTitle>
+                </SheetHeader>
                 <div className="flex flex-col gap-6 pt-10">
                   <Link href="/" className="flex items-center gap-2 text-xl font-bold text-primary font-headline" onClick={closeMobileMenu}>
                     <Code className="h-6 w-6" />
