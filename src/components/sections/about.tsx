@@ -1,4 +1,7 @@
 import { Card, CardContent } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 
 const stats = [
   { value: '4+', label: 'Years Experience' },
@@ -20,9 +23,13 @@ export default function About() {
           <p>
             From crafting intuitive mobile apps with Flutter and Kotlin, to building responsive websites that convert, and developing intelligent AI chatbots—I cover the full spectrum of digital product creation. I thrive on turning complex ideas into tangible, production-ready solutions that make a difference.
           </p>
-          <p>
-            As a problem-solver and designer at heart, I handle everything from initial concept and branding to final deployment, ensuring a cohesive and high-quality product from start to finish.
-          </p>
+           <div className="pt-4">
+             <Button asChild>
+                <Link href="/about">
+                  Read More <ArrowRight className="ml-2" />
+                </Link>
+              </Button>
+           </div>
         </div>
         <div className="md:col-span-2">
           <Card className="glassmorphism">
