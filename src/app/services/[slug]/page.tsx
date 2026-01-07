@@ -1,14 +1,16 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowLeft, CheckCircle, ExternalLink, Github, Sparkles } from 'lucide-react';
+import { ArrowLeft, CheckCircle, ExternalLink, Github, Sparkles, Search, Layout, Code2, TestTube, Rocket } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { services, projects, processSteps } from '@/lib/data';
+import { services, processSteps } from '@/lib/data';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { kebabCase } from 'lodash';
 import { notFound } from 'next/navigation';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { projects } from '@/lib/data.tsx';
+
 
 type ServicePageProps = {
   params: {
@@ -57,7 +59,7 @@ export default function ServicePage({ params }: ServicePageProps) {
         </Button>
         
         {/* 1. Hero Section */}
-        <header className="relative text-center max-w-4xl mx-auto mb-16 md:mb-20 py-12 rounded-lg overflow-hidden">
+        <header className="relative text-center max-w-4xl mx-auto mb-12 md:mb-16 py-12 rounded-lg overflow-hidden">
             <div className="absolute inset-0 animated-gradient -z-10 opacity-20"></div>
             <div className="w-20 h-20 mx-auto mb-6 flex items-center justify-center rounded-full bg-primary/10 text-primary">
               <service.icon className="w-10 h-10" />
@@ -73,7 +75,7 @@ export default function ServicePage({ params }: ServicePageProps) {
             </p>
         </header>
 
-        <div className="max-w-5xl mx-auto space-y-16 md:space-y-24">
+        <div className="max-w-5xl mx-auto space-y-12 md:space-y-20">
             {/* 2. What I Offer */}
             <section id="offerings">
                 <h2 className="text-3xl font-bold text-center mb-8 font-headline">What I Offer</h2>
