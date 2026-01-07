@@ -1,3 +1,76 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "profile",
+      "description": "Profile picture for Fasinu Joshua",
+      "imageUrl": "https://images.unsplash.com/photo-1724654814378-108c93f5fa54?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxtYWxlJTIwZGV2ZWxvcGVyfGVufDB8fHx8MTc2NzczMTMyNXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "male developer"
+    },
+    {
+      "id": "amanda-food-bank-1",
+      "description": "Screenshot 1 for Amanda Food Bank App",
+      "imageUrl": "https://images.unsplash.com/photo-1564216550945-b9aca66d0a10?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxmb29kJTIwYXBwfGVufDB8fHx8MTc2NzcwMDU4Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "food app"
+    },
+    {
+      "id": "amanda-food-bank-2",
+      "description": "Screenshot 2 for Amanda Food Bank App",
+      "imageUrl": "https://images.unsplash.com/photo-1716814031008-07685ad2614b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxkZWxpdmVyeSUyMG1hcHxlbnwwfHx8fDE3Njc3ODA1MjZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "delivery map"
+    },
+    {
+      "id": "chatbot-solutions-1",
+      "description": "Screenshot 1 for Custom Chatbot Solutions",
+      "imageUrl": "https://images.unsplash.com/photo-1694878982018-561e965dd981?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxjaGF0JTIwaW50ZXJmYWNlfGVufDB8fHx8MTc2Nzc2NjEyMnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "chat interface"
+    },
+    {
+      "id": "chatbot-solutions-2",
+      "description": "Screenshot 2 for Custom Chatbot Solutions",
+      "imageUrl": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxkYXNoYm9hcmQlMjBhbmFseXRpY3N8ZW58MHx8fHwxNzY3NzQ2OTMwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "dashboard analytics"
+    },
+    {
+      "id": "mobile-ordering-app-1",
+      "description": "Screenshot 1 for Mobile Ordering App",
+      "imageUrl": "https://images.unsplash.com/photo-1645536107287-59088714a788?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxyZXN0YXVyYW50JTIwbWVudXxlbnwwfHx8fDE3Njc4MDY4NDR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "restaurant menu"
+    },
+    {
+      "id": "mobile-ordering-app-2",
+      "description": "Screenshot 2 for Mobile Ordering App",
+      "imageUrl": "https://images.unsplash.com/photo-1664455340023-214c33a9d0bd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzaG9wcGluZyUyMGNhcnR8ZW58MHx8fHwxNzY3NzU1MjQ2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "shopping cart"
+    },
+    {
+      "id": "business-utility-app-1",
+      "description": "Screenshot 1 for Business Utility App",
+      "imageUrl": "https://images.unsplash.com/photo-1593931769132-a3fa26120f1e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxsb2dpc3RpY3MlMjBkYXNoYm9hcmR8ZW58MHx8fHwxNzY3ODA2ODQ0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "logistics dashboard"
+    },
+    {
+      "id": "business-utility-app-2",
+      "description": "Screenshot 2 for Business Utility App",
+      "imageUrl": "https://images.unsplash.com/photo-1511526088318-f1a6d7646a05?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8bWFwJTIwdHJhY2tpbmd8ZW58MHx8fHwxNzY3ODA2ODQ0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "map tracking"
+    },
+    {
+      "id": "testimonial-1",
+      "description": "Avatar for Jane Doe",
+      "imageUrl": "https://images.unsplash.com/photo-1592621385612-4d7129426394?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx3b21hbiUyMHBvcnRyYWl0fGVufDB8fHx8MTc2Nzc3MTAzM3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman portrait"
+    },
+    {
+      "id": "testimonial-2",
+      "description": "Avatar for John Smith",
+      "imageUrl": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtYW4lMjBwb3J0cmFpdHxlbnwwfHx8fDE3Njc3ODczNTV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "man portrait"
+    },
+    {
+      "id": "testimonial-3",
+      "description": "Avatar for Sam Wilson",
+      "imageUrl": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3Njc3NDM4OTh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person portrait"
+    }
+  ]
 }

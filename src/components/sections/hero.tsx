@@ -1,0 +1,58 @@
+import Image from 'next/image';
+import Link from 'next/link';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
+import { ArrowRight, Download } from 'lucide-react';
+import { personalData } from '@/lib/data';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
+
+const profileImage = PlaceHolderImages.find(p => p.id === 'profile');
+
+export default function Hero() {
+  return (
+    <section id="hero" className="relative overflow-hidden">
+      <div className="absolute inset-0 animated-gradient -z-10"></div>
+      <div className="container mx-auto px-4 pt-24 pb-12 md:pt-32 md:pb-20">
+        <div className="grid md:grid-cols-2 gap-12 items-center">
+          <div className="space-y-6 text-center md:text-left">
+            <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight font-headline">
+              I build powerful{' '}
+              <span className="text-primary">mobile apps</span> that scale.
+            </h1>
+            <p className="text-lg md:text-xl text-muted-foreground max-w-xl mx-auto md:mx-0">
+              Specializing in <span className="font-semibold text-foreground">Flutter, Kotlin, and Firebase</span> to create real-world, production-ready applications with clean UI and robust backends.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+              <Button asChild size="lg">
+                <Link href="#projects">
+                  View My Work <ArrowRight className="ml-2 h-5 w-5" />
+                </Link>
+              </Button>
+              <Button asChild size="lg" variant="secondary">
+                <Link href="/#contact">
+                  Hire Me
+                </Link>
+              </Button>
+            </div>
+          </div>
+          <div className="relative flex justify-center">
+             <Card className="w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden p-2 glassmorphism">
+              <div className="relative w-full h-full rounded-full overflow-hidden">
+                {profileImage && (
+                    <Image
+                      src={profileImage.imageUrl}
+                      alt={personalData.name}
+                      fill
+                      priority
+                      className="object-cover"
+                      data-ai-hint={profileImage.imageHint}
+                    />
+                )}
+              </div>
+            </Card>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
