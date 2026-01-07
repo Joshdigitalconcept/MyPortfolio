@@ -13,6 +13,10 @@ import {
   Layers,
   Component,
   TrendingUp,
+  Search,
+  Layout,
+  TestTube,
+  Rocket,
 } from 'lucide-react';
 import type { SVGProps } from 'react';
 
@@ -54,32 +58,158 @@ export const services = [
     title: "Mobile App Development",
     icon: Smartphone,
     description: "I build high-performance, cross-platform and native mobile apps with stunning UI and robust functionality to meet your business needs.",
+    hero: {
+      headline: "Mobile apps built for performance, scale, and real users.",
+      who: "For startups, businesses, and entrepreneurs who need a powerful mobile presence.",
+      problem: "You have a great idea for an app but need a technical partner to build it from scratch, ensuring it’s fast, reliable, and user-friendly."
+    },
+    offerings: [
+      "Cross-Platform Development (iOS & Android)",
+      "Native Android Development",
+      "UI/UX Implementation and Prototyping",
+      "Firebase Backend Integration",
+      "API Integration",
+      "App Store Deployment & Maintenance"
+    ],
+    tools: ["Flutter", "Kotlin", "Firebase", "SwiftUI", "Git"],
+    relatedProjectIds: ['amanda-food-bank', 'mobile-ordering-app'],
+    whyMe: [
+        "Full-stack mobile expertise from UI to backend.",
+        "Focus on clean architecture for scalable and maintainable code.",
+        "Experience deploying and managing apps on both Google Play and Apple App Store."
+    ]
   },
   {
     title: "Website Development",
     icon: Globe,
     description: "I create modern, responsive, and conversion-focused websites using the latest technologies like React and Next.js for a seamless user experience.",
+    hero: {
+        headline: "Websites that are fast, beautiful, and built to convert.",
+        who: "For businesses and brands looking to establish a strong online presence and drive growth.",
+        problem: "Your current website is outdated, slow, or not converting visitors into customers. You need a modern, high-performance site that looks professional and achieves business goals."
+    },
+    offerings: [
+        "Modern Frontend Development",
+        "Full-Stack Web Applications",
+        "Responsive Design for All Devices",
+        "CMS Integration (e.g., Sanity, Strapi)",
+        "SEO Optimization",
+        "Performance Tuning"
+    ],
+    tools: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vercel"],
+    relatedProjectIds: ['corporate-website'],
+    whyMe: [
+        "Expertise in the modern React ecosystem, especially Next.js for server-rendered performance.",
+        "A keen eye for design and user experience.",
+        "Focus on web vitals and SEO to ensure your site gets seen and performs well."
+    ]
   },
   {
     title: "AI & Chatbot Development",
     icon: BotMessageSquare,
     description: "I develop intelligent, AI-powered chatbots to automate customer support, streamline workflows, and enhance user engagement.",
+    hero: {
+        headline: "Intelligent AI chatbots that work 24/7 for your business.",
+        who: "For businesses looking to automate customer service, generate leads, and improve user engagement.",
+        problem: "Your team is overwhelmed with repetitive inquiries, and you're missing out on leads outside of business hours. You need an automated solution that provides instant, helpful responses."
+    },
+    offerings: [
+        "Custom Chatbot Development",
+        "AI-Powered Customer Support Agents",
+        "Lead Generation Bots",
+        "Integration with Messaging Platforms (WhatsApp, Messenger)",
+        "Backend Integration for Dynamic Responses",
+        "Natural Language Processing (NLP)"
+    ],
+    tools: ["Dialogflow", "Genkit / LLMs", "Node.js", "Firebase Functions"],
+    relatedProjectIds: ['chatbot-solutions'],
+    whyMe: [
+        "Ability to build chatbots that do more than just answer questions—they can perform actions.",
+        "Experience in creating natural, context-aware conversational flows.",
+        "Focus on creating a seamless handoff to human agents when necessary."
+    ]
   },
   {
     title: "Graphics & Brand Design",
     icon: Brush,
     description: "From logos and flyers to complete brand identities, I craft visually compelling designs that tell your story and resonate with your audience.",
+    hero: {
+        headline: "Brand identities that are memorable, professional, and tell your story.",
+        who: "For new startups and existing businesses that need to define or refresh their visual identity.",
+        problem: "Your brand looks inconsistent or unprofessional, failing to connect with your target audience. You need a cohesive brand identity that builds trust and recognition."
+    },
+    offerings: [
+        "Logo Design & Brand Guidelines",
+        "UI/UX Concepts & Mockups",
+        "Marketing Collateral (Flyers, Banners)",
+        "Social Media Graphics & Templates",
+        "Pitch Deck Design"
+    ],
+    tools: ["Figma", "Adobe Illustrator", "Adobe Photoshop"],
+    relatedProjectIds: ['startup-branding'],
+    whyMe: [
+        "A unique blend of design sense and technical knowledge.",
+        "I design with implementation in mind, ensuring visuals translate perfectly to digital products.",
+        "Focus on creating timeless, versatile brand assets."
+    ]
   },
   {
     title: "Prompt Engineering",
     icon: Wand2,
     description: "I leverage advanced AI prompting techniques to create powerful text, image, and automation workflows, unlocking new creative possibilities.",
+    hero: {
+        headline: "Harnessing the power of AI with expert prompt engineering.",
+        who: "For businesses and creators who want to integrate cutting-edge AI into their content and workflows.",
+        problem: "You're struggling to get consistent, high-quality results from generative AI tools. You need an expert to create reliable prompts and workflows that deliver predictable outcomes."
+    },
+    offerings: [
+        "Custom Prompt Development",
+        "AI Image Generation Workflows",
+        "Automated Content Creation",
+        "Fine-tuning AI outputs for brand voice",
+        "Building AI-powered features into applications"
+    ],
+    tools: ["Genkit", "LLMs (Gemini, GPT)", "Midjourney", "Automation Scripts"],
+    relatedProjectIds: ['ai-image-workflow'],
+    whyMe: [
+        "Deep understanding of how different AI models interpret prompts.",
+        "Ability to create complex, multi-step prompts for sophisticated tasks.",
+        "Focus on creating practical, repeatable AI workflows that save time and resources."
+    ]
   },
    {
     title: "Full-Cycle Deployment",
     icon: ServerCog,
     description: "I manage the entire product lifecycle, from initial idea and design to development, deployment, and ongoing maintenance.",
+    hero: {
+        headline: "From a simple idea to a fully deployed product.",
+        who: "For founders and businesses who need a single, reliable partner to own the entire product journey.",
+        problem: "You have a vision but struggle to manage multiple freelancers or agencies for design, development, and deployment. You need one person who can see the big picture and handle every step."
+    },
+    offerings: [
+        "Product Strategy & Scoping",
+        "UI/UX Design & Prototyping",
+        "Full-Stack Development (Mobile & Web)",
+        "Cloud Deployment & Configuration (Firebase, Vercel)",
+        "CI/CD Pipeline Setup",
+        "Ongoing Maintenance & Support"
+    ],
+    tools: ["Git", "Firebase", "Vercel", "GitHub Actions", "Jira"],
+    relatedProjectIds: ['amanda-food-bank', 'corporate-website'],
+     whyMe: [
+        "A holistic, product-first mindset.",
+        "Reduces communication overhead and ensures a cohesive final product.",
+        "Accountability and ownership from start to finish."
+    ]
   },
+];
+
+export const processSteps = [
+    { icon: Search, title: "Discover", description: "We start by understanding your vision, goals, and target audience to define the project scope." },
+    { icon: Layout, title: "Design", description: "I create wireframes, mockups, and prototypes to visualize the user experience and interface." },
+    { icon: Code2, title: "Build", description: "I write clean, efficient, and scalable code, bringing the designs to life with robust functionality." },
+    { icon: TestTube, title: "Test", description: "Rigorous testing is conducted to ensure the product is bug-free, performant, and user-friendly." },
+    { icon: Rocket, title: "Deploy", description: "I handle the deployment process, making your product live and available to your users." },
 ]
 
 export const skillCategories = [
@@ -318,5 +448,3 @@ export const detailedJourney = [
         skills: ["Architecture", "Performance Tuning", "Product Strategy"],
     },
 ];
-
-
