@@ -7,6 +7,12 @@
       "imageHint": "male developer"
     },
     {
+      "id": "profile-hover",
+      "description": "Hover profile picture for Fasinu Joshua",
+      "imageUrl": "https://images.unsplash.com/photo-1555066931-4365d1469c98?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxjb2RlcnxlbnwwfHx8fDE3NjgwMTIzODZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "coder laptop"
+    },
+    {
       "id": "amanda-food-bank",
       "description": "Screenshot 1 for Amanda Food Bank App",
       "imageUrl": "https://images.unsplash.com/photo-1564216550945-b9aca66d0a10?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxmb29kJTIwYXBwfGVufDB8fHx8MTc2NzcwMDU4Mnww&ixlib=rb-4.1.0&q=80&w=1080",

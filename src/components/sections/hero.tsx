@@ -1,3 +1,6 @@
+'use client';
+
+import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -7,8 +10,11 @@ import { personalData } from '@/lib/data.tsx';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const profileImage = PlaceHolderImages.find(p => p.id === 'profile');
+const profileImageHover = PlaceHolderImages.find(p => p.id === 'profile-hover');
 
 export default function Hero() {
+  const [isHovered, setIsHovered] = useState(false);
+
   return (
     <section id="hero" className="relative overflow-hidden">
       <div className="absolute inset-0 animated-gradient -z-10"></div>
@@ -35,17 +41,22 @@ export default function Hero() {
               </Button>
             </div>
           </div>
-          <div className="relative flex justify-center">
+          <div 
+            className="relative flex justify-center"
+            onMouseEnter={() => setIsHovered(true)}
+            onMouseLeave={() => setIsHovered(false)}
+          >
              <Card className="w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden p-2 glassmorphism">
               <div className="relative w-full h-full rounded-full overflow-hidden">
-                {profileImage && (
+                {profileImage && profileImageHover && (
                     <Image
-                      src={profileImage.imageUrl}
+                      src={isHovered ? profileImageHover.imageUrl : profileImage.imageUrl}
                       alt={personalData.name}
                       fill
                       priority
-                      className="object-cover"
-                      data-ai-hint={profileImage.imageHint}
+                      className="object-cover transition-transform duration-500 ease-in-out"
+                      style={{ transform: isHovered ? 'scale(1.1)' : 'scale(1)' }}
+                      data-ai-hint={isHovered ? profileImageHover.imageHint : profileImage.imageHint}
                     />
                 )}
               </div>
