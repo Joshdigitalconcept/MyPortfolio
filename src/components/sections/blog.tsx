@@ -1,6 +1,6 @@
 import { Card, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { ArrowRight } from 'lucide-react';
+import { Lock } from 'lucide-react';
 
 const blogPosts = [
   {
@@ -29,17 +29,21 @@ export default function Blog() {
         </h2>
         <div className="grid md:grid-cols-3 gap-8">
           {blogPosts.map((post) => (
-            <Card key={post.title} className="flex flex-col">
-              <CardHeader>
-                <CardTitle>{post.title}</CardTitle>
-                <CardDescription>{post.description}</CardDescription>
-              </CardHeader>
-              <CardFooter className="mt-auto">
-                <Button variant="link" className="px-0">
-                  Read More <ArrowRight className="ml-2 h-4 w-4" />
-                </Button>
-              </CardFooter>
-            </Card>
+            <div key={post.title} className="relative group">
+              <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-card/70 backdrop-blur-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                <Lock className="h-10 w-10 text-primary mb-4" />
+                <p className="text-lg font-bold text-foreground">Coming Soon</p>
+              </div>
+              <Card className="flex flex-col h-full pointer-events-none blur-sm group-hover:blur-none transition-all duration-300">
+                <CardHeader>
+                  <CardTitle>{post.title}</CardTitle>
+                  <CardDescription>{post.description}</CardDescription>
+                </CardHeader>
+                <CardFooter className="mt-auto">
+                   <p className="text-sm font-medium text-primary">{post.category}</p>
+                </CardFooter>
+              </Card>
+            </div>
           ))}
         </div>
         <div className="text-center mt-12">
