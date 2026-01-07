@@ -4,7 +4,9 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { journey } from '@/lib/data.tsx';
 import { Badge } from '../ui/badge';
 import { cn } from '@/lib/utils';
-import { ArrowDown } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import Link from 'next/link';
+import { Button } from '../ui/button';
 
 function Curve({ direction }: { direction: 'left' | 'right' }) {
   return (
@@ -96,8 +98,12 @@ export default function Experience() {
             ))}
           </div>
         </div>
-        <div className="text-center mt-12 animate-bounce">
-            <ArrowDown className="h-8 w-8 text-primary mx-auto"/>
+        <div className="text-center mt-12">
+            <Button asChild size="lg" variant="outline">
+              <Link href="/journey">
+                Explore My Full Journey <ArrowRight className="ml-2 h-4 w-4" />
+              </Link>
+            </Button>
         </div>
       </div>
     </section>

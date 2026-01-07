@@ -9,6 +9,10 @@ import {
   Globe,
   BrainCircuit,
   Wand2,
+  Sparkles,
+  Layers,
+  Component,
+  TrendingUp,
 } from 'lucide-react';
 import type { SVGProps } from 'react';
 
@@ -248,3 +252,58 @@ export const journey = [
         focus: ["Product Thinking", "Full-Stack Solutions"]
     }
 ];
+
+export const detailedJourney = [
+    {
+        icon: Sparkles,
+        title: "Building the Foundations",
+        description: (
+            <>
+                <p>I began with graphics design, learning visual balance, branding, and communication. This phase shaped my eye for detail and taught me how users see and feel digital products—a skill that still influences how I build today.</p>
+                <p className="mt-2">Simultaneously, I dove into basic web development, understanding structure, responsiveness, and layout.</p>
+            </>
+        ),
+        skills: ["Graphics Design", "Branding", "HTML/CSS", "UI/UX Principles"],
+    },
+    {
+        icon: Smartphone,
+        title: "Expanding Into Development",
+        description: (
+            <p>As my confidence grew, I moved deeper into mobile app development using Flutter and Android (Kotlin), alongside building backend systems with Firebase for authentication, databases, and real-time features. This stage marked a shift from “learning” to building real-world applications.</p>
+        ),
+        skills: ["Flutter", "Android (Kotlin)", "Firebase", "UI Implementation"],
+    },
+    {
+        icon: BotMessageSquare,
+        title: "Embracing AI & Automation",
+        description: (
+            <p>I ventured into chatbot development, building automated solutions for customer support and engagement. This taught me the power of AI in creating efficient, user-centric systems.</p>
+        ),
+        skills: ["Chatbot Development", "Dialogflow", "Automation"],
+    },
+    {
+        icon: Layers,
+        title: "Becoming a Product-Focused Builder",
+        description: (
+            <p>With experience came clarity. I realized my strength wasn’t just in one skill, but in connecting ideas, design, AI, and technology into complete products. I began working on full mobile apps, scalable backends, and conversion-focused websites.</p>
+        ),
+        skills: ["Product Thinking", "System Design", "Full-Stack Solutions"],
+    },
+    {
+        icon: Wand2,
+        title: "Mastering Advanced AI",
+        description: (
+            <p>I dove into prompt engineering, creating sophisticated workflows for consistent, high-quality AI text and image outputs. This enabled me to build more intelligent and creative features into my projects.</p>
+        ),
+        skills: ["Prompt Engineering", "Genkit", "AI Workflows", "Image Generation"],
+    },
+    {
+        icon: TrendingUp,
+        title: "Continuous Growth",
+        description: (
+            <p>Today, I continue to refine my craft, deepening my expertise in Android with Kotlin while constantly improving my approach to architecture, performance, UI/UX, and product strategy. My journey is still unfolding, driven by a commitment to building meaningful solutions.</p>
+        ),
+        skills: ["Architecture", "Performance Tuning", "Product Strategy"],
+    },
+];
+
