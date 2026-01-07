@@ -10,17 +10,14 @@ import { personalData } from '@/lib/data.tsx';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const profileImage = PlaceHolderImages.find(p => p.id === 'profile');
-const profileImageHover = PlaceHolderImages.find(p => p.id === 'profile-hover');
 
 export default function Hero() {
-  const [isFlipped, setIsFlipped] = useState(false);
   const [isProfileImageLoaded, setIsProfileImageLoaded] = useState(false);
-  const [isProfileHoverImageLoaded, setIsProfileHoverImageLoaded] = useState(false);
 
   return (
     <section id="hero" className="relative overflow-hidden">
       <div className="absolute inset-0 animated-gradient -z-10"></div>
-      <div className="container mx-auto px-4 py-12 md:py-20">
+      <div className="container mx-auto px-4 py-20 md:py-28">
         <div className="grid md:grid-cols-2 gap-12 items-center">
           <div className="space-y-6 text-center md:text-left">
             <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight font-headline">
@@ -44,70 +41,24 @@ export default function Hero() {
             </div>
           </div>
           <div 
-            className="relative flex justify-center [perspective:1000px]"
-            onMouseEnter={() => setIsFlipped(true)}
-            onMouseLeave={() => setIsFlipped(false)}
+            className="relative flex justify-center"
           >
-            <style jsx>{`
-              .flip-card-inner {
-                position: relative;
-                width: 100%;
-                height: 100%;
-                transition: transform 0.6s;
-                transform-style: preserve-3d;
-              }
-              .flip-card-front, .flip-card-back {
-                position: absolute;
-                width: 100%;
-                height: 100%;
-                -webkit-backface-visibility: hidden;
-                backface-visibility: hidden;
-                border-radius: 9999px;
-                overflow: hidden;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-              }
-              .flip-card-back {
-                transform: rotateY(180deg);
-              }
-            `}</style>
              <Card className="w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden p-2 glassmorphism">
-                <div 
-                  className="flip-card-inner"
-                  style={{ transform: isFlipped ? 'rotateY(180deg)' : 'rotateY(0deg)' }}
-                >
-                  <div className="flip-card-front">
-                    {!isProfileImageLoaded && <LoaderCircle className="h-10 w-10 animate-spin text-primary" />}
-                    {profileImage && (
-                        <Image
-                          src={profileImage.imageUrl}
-                          alt={personalData.name}
-                          fill
-                          priority
-                          className="object-cover"
-                          style={{ objectPosition: 'center 25%', opacity: isProfileImageLoaded ? 1 : 0 }}
-                          data-ai-hint={profileImage.imageHint}
-                          onLoad={() => setIsProfileImageLoaded(true)}
-                        />
-                    )}
-                  </div>
-                  <div className="flip-card-back">
-                    {!isProfileHoverImageLoaded && <LoaderCircle className="h-10 w-10 animate-spin text-primary" />}
-                     {profileImageHover && (
-                        <Image
-                          src={profileImageHover.imageUrl}
-                          alt="Coder"
-                          fill
-                          priority
-                          className="object-cover"
-                          style={{opacity: isProfileHoverImageLoaded ? 1 : 0}}
-                          data-ai-hint={profileImageHover.imageHint}
-                          onLoad={() => setIsProfileHoverImageLoaded(true)}
-                        />
-                    )}
-                  </div>
-              </div>
+                <div className="relative w-full h-full rounded-full overflow-hidden flex items-center justify-center">
+                  {!isProfileImageLoaded && <LoaderCircle className="h-10 w-10 animate-spin text-primary" />}
+                  {profileImage && (
+                      <Image
+                        src={profileImage.imageUrl}
+                        alt={personalData.name}
+                        fill
+                        priority
+                        className="object-cover"
+                        style={{ objectPosition: 'center 25%', opacity: isProfileImageLoaded ? 1 : 0 }}
+                        data-ai-hint={profileImage.imageHint}
+                        onLoad={() => setIsProfileImageLoaded(true)}
+                      />
+                  )}
+                </div>
             </Card>
           </div>
         </div>
