@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -10,9 +10,41 @@ import { personalData } from '@/lib/data.tsx';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const profileImage = PlaceHolderImages.find(p => p.id === 'profile');
+const dynamicWords = ["apps", "websites", "AI chatbots", "compelling brands"];
 
 export default function Hero() {
   const [isProfileImageLoaded, setIsProfileImageLoaded] = useState(false);
+  const [wordIndex, setWordIndex] = useState(0);
+  const [text, setText] = useState('');
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    const typingSpeed = 150;
+    const deletingSpeed = 75;
+    const delay = 1500;
+
+    const currentWord = dynamicWords[wordIndex];
+
+    const handleTyping = () => {
+      if (isDeleting) {
+        setText(currentWord.substring(0, text.length - 1));
+      } else {
+        setText(currentWord.substring(0, text.length + 1));
+      }
+
+      if (!isDeleting && text === currentWord) {
+        // Pause before deleting
+        setTimeout(() => setIsDeleting(true), delay);
+      } else if (isDeleting && text === '') {
+        setIsDeleting(false);
+        setWordIndex((prevIndex) => (prevIndex + 1) % dynamicWords.length);
+      }
+    };
+
+    const timeout = setTimeout(handleTyping, isDeleting ? deletingSpeed : typingSpeed);
+
+    return () => clearTimeout(timeout);
+  }, [text, isDeleting, wordIndex]);
 
   return (
     <section id="hero" className="relative overflow-hidden">
@@ -24,8 +56,8 @@ export default function Hero() {
               From Idea to Impact:
               <span className="block text-primary">Digital Solutions That Deliver.</span>
             </h1>
-            <p className="text-lg md:text-xl text-muted-foreground max-w-xl mx-auto md:mx-0">
-              I'm a multi-skilled specialist crafting <span className="font-semibold text-foreground">apps, websites, AI chatbots, and compelling brands.</span> Let's build your complete digital presence, from concept to launch.
+            <p className="text-lg md:text-xl text-muted-foreground max-w-xl mx-auto md:mx-0 min-h-[56px] md:min-h-[2.5rem]">
+              I'm a multi-skilled specialist crafting <span className="font-semibold text-foreground">{text}</span><span className="animate-ping">|</span>
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
               <Button asChild size="lg">
