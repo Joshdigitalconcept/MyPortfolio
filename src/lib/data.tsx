@@ -229,7 +229,7 @@ export const skillCategories = [
     title: "AI & Chatbots",
     icon: BrainCircuit,
     description: "Leveraging artificial intelligence for smart solutions.",
-    skills: ["Dialogflow", "Genkit / LLMs", "Natural Language Processing"],
+    skills: ["Dialogflow", "Botpress", "Snatchbot", "Chatling", "Zoho Sales IQ", "Genkit / LLMs", "Natural Language Processing"],
   },
   {
     title: "Design & Branding",
@@ -307,6 +307,54 @@ export const projects = [
     description: 'An e-commerce assistant for Bokku Mart that helps users find products, track orders, and answer frequently asked questions, integrated directly into their website.',
     techStack: ['Snatchbot', 'Zoho Sales IQ'],
     features: ['Product search & recommendations', 'Order status lookup', 'Live agent handoff'],
+    links: {
+      github: '#',
+      live: '#',
+    },
+  },
+    {
+    id: 'dowen-college-bot',
+    title: 'Dowen College Admissions Bot',
+    category: 'AI/Chatbot',
+    description: 'An admissions and information bot for Dowen College, helping prospective parents and students get instant answers about enrollment, fees, and curriculum.',
+    techStack: ['Dialogflow', 'Website Integration'],
+    features: ['Admissions process guidance', 'FAQ automation', 'Lead capture form'],
+    links: {
+      github: '#',
+      live: '#',
+    },
+  },
+  {
+    id: 'rainbow-college-bot',
+    title: 'Rainbow College Info Bot',
+    category: 'AI/Chatbot',
+    description: 'A friendly chatbot for Rainbow College to engage with website visitors, providing information about school programs, events, and campus life.',
+    techStack: ['Chatling', 'Dialogflow'],
+    features: ['Event schedules', 'Program details', 'Virtual campus tour guide'],
+    links: {
+      github: '#',
+      live: '#',
+    },
+  },
+  {
+    id: 'tj-favour-bot',
+    title: 'TJ Favour Training Bot',
+    category: 'AI/Chatbot',
+    description: 'A course registration and information bot for TJ Favour Global, allowing potential students to inquire about courses, schedules, and sign up directly via chat.',
+    techStack: ['Dialogflow', 'Zoho Sales IQ'],
+    features: ['Course catalog browsing', 'Automated registration', 'Student support'],
+    links: {
+      github: '#',
+      live: '#',
+    },
+  },
+  {
+    id: 'riddles-bot',
+    title: 'Riddles Bot',
+    category: 'AI/Chatbot',
+    description: 'A fun and engaging Telegram bot that challenges users with a variety of riddles, tracks scores, and provides hints.',
+    techStack: ['Botpress', 'Telegram API'],
+    features: ['Large riddle database', 'Scoring system', 'Hint and answer reveals'],
     links: {
       github: '#',
       live: '#',
