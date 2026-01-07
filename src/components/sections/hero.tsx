@@ -20,7 +20,7 @@ export default function Hero() {
   return (
     <section id="hero" className="relative overflow-hidden">
       <div className="absolute inset-0 animated-gradient -z-10"></div>
-      <div className="container mx-auto px-4 pt-12 pb-12 md:pt-16 md:pb-20">
+      <div className="container mx-auto px-4 py-12 md:py-20">
         <div className="grid md:grid-cols-2 gap-12 items-center">
           <div className="space-y-6 text-center md:text-left">
             <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight font-headline">
