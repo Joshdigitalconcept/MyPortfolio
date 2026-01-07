@@ -1,65 +1,81 @@
 'use client';
 
-import React, { useState, useEffect, useCallback } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-  type CarouselApi,
-} from '@/components/ui/carousel';
-import { Progress } from '@/components/ui/progress';
 import { journey } from '@/lib/data.tsx';
 import { Badge } from '../ui/badge';
+import { cn } from '@/lib/utils';
+import { ArrowDown } from 'lucide-react';
+
+function Curve({ direction }: { direction: 'left' | 'right' }) {
+  return (
+    <div
+      className={cn(
+        'absolute top-1/2 -mt-px h-[200px] w-1/2 border-primary',
+        direction === 'left' ? 'left-1/2 border-r-2' : 'right-1/2 border-l-2'
+      )}
+    >
+      <div
+        className={cn(
+          'absolute top-full h-8 w-full border-b-2 border-primary',
+          direction === 'left' ? '-translate-y-px rounded-br-full' : '-translate-y-px rounded-bl-full'
+        )}
+      ></div>
+    </div>
+  );
+}
+
+function TimelineNode() {
+    return (
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+            <div className="h-4 w-4 rounded-full border-2 border-primary bg-background animate-pulse"></div>
+        </div>
+    )
+}
 
 export default function Experience() {
-  const [api, setApi] = useState<CarouselApi>();
-  const [current, setCurrent] = useState(0);
-  const [scrollProgress, setScrollProgress] = useState(0);
-
-  const onSelect = useCallback((api: CarouselApi) => {
-    if (!api) return;
-    setCurrent(api.selectedScrollSnap());
-  }, []);
-
-  const onScroll = useCallback((api: CarouselApi) => {
-    if (!api) return;
-    const progress = Math.max(0, Math.min(1, api.scrollProgress()));
-    setScrollProgress(progress * 100);
-  }, []);
-
-  useEffect(() => {
-    if (!api) return;
-    onSelect(api);
-    onScroll(api);
-    api.on('select', onSelect);
-    api.on('scroll', onScroll);
-
-    return () => {
-      api.off('select', onSelect);
-      api.off('scroll', onScroll);
-    };
-  }, [api, onSelect, onScroll]);
-
   return (
     <section id="experience" className="bg-secondary">
       <div className="container mx-auto px-4">
         <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 font-headline">
           My Journey
         </h2>
-        <Carousel setApi={setApi} className="w-full max-w-6xl mx-auto" opts={{align: "start"}}>
-          <CarouselContent className="-ml-4">
+
+        <div className="relative max-w-4xl mx-auto">
+          {/* The central timeline stem */}
+          <div className="absolute left-1/2 top-0 h-full w-0.5 bg-primary/30" aria-hidden="true"></div>
+
+          <div className="space-y-16 md:space-y-0">
             {journey.map((item, index) => (
-              <CarouselItem key={index} className="pl-4 md:basis-1/2 lg:basis-1/3">
-                <div className="p-1 h-full">
-                  <Card
-                    className={`h-full glassmorphism flex flex-col transition-all duration-300 border-2 ${
-                      current === index ? 'border-primary/50 shadow-2xl' : 'border-transparent'
-                    }`}
-                  >
-                     <div className="h-1 bg-primary/50 w-full rounded-t-lg animated-gradient"></div>
+              <div
+                key={index}
+                className={cn(
+                  'relative flex items-center',
+                  'md:w-1/2',
+                  index % 2 === 0 ? 'md:ml-auto md:pl-8' : 'md:pr-8'
+                )}
+              >
+                {/* Desktop: Render curves for non-first items */}
+                <div className="hidden md:block">
+                  {index > 0 && <Curve direction={index % 2 === 0 ? 'left' : 'right'} />}
+                </div>
+
+                {/* Mobile: Vertical line connector for non-last items */}
+                {index < journey.length - 1 && (
+                    <div className="md:hidden absolute top-full left-6 -ml-px h-full w-px bg-primary/30" />
+                )}
+
+                <div className="relative w-full">
+                  <div className="md:hidden absolute top-0 left-0 -translate-x-1/2">
+                     <div className="h-12 w-12 flex items-center justify-center">
+                       <div className="h-4 w-4 rounded-full border-2 border-primary bg-background"></div>
+                     </div>
+                  </div>
+                   <div className="hidden md:block">
+                     <TimelineNode />
+                   </div>
+
+                  <Card className="glassmorphism border-2 border-transparent hover:border-primary/50 hover:shadow-2xl transition-all duration-300 ml-12 md:ml-0">
+                    <div className="h-1 bg-primary/50 w-full rounded-t-lg animated-gradient"></div>
                     <CardHeader>
                       <CardTitle className="text-xl font-bold font-headline">{item.title}</CardTitle>
                     </CardHeader>
@@ -76,16 +92,12 @@ export default function Experience() {
                     </CardContent>
                   </Card>
                 </div>
-              </CarouselItem>
+              </div>
             ))}
-          </CarouselContent>
-          <div className="hidden md:block">
-            <CarouselPrevious />
-            <CarouselNext />
           </div>
-        </Carousel>
-        <div className="py-4 mt-4 max-w-sm mx-auto">
-          <Progress value={scrollProgress} className="w-full h-1" />
+        </div>
+        <div className="text-center mt-12 animate-bounce">
+            <ArrowDown className="h-8 w-8 text-primary mx-auto"/>
         </div>
       </div>
     </section>
