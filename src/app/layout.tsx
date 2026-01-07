@@ -3,8 +3,8 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
 
 export const metadata: Metadata = {
-  title: 'Josh Digital Concept | Mobile App Developer',
-  description: 'Fasinu Joshua is a mobile app developer specializing in Flutter, Kotlin, and Firebase to build powerful, scalable apps.',
+  title: 'Josh Digital Concept | Digital Product Specialist',
+  description: 'Fasinu Joshua is a digital product specialist creating complete solutions, from mobile apps and websites to AI chatbots and branding.',
 };
 
 export default function RootLayout({

@@ -1,6 +1,6 @@
 import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { experiences } from '@/lib/data';
+import { experiences } from '@/lib/data.tsx';
 
 export default function Experience() {
   return (

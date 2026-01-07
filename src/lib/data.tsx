@@ -1,0 +1,234 @@
+import {
+  Smartphone,
+  ServerCog,
+  Palette,
+  BotMessageSquare,
+  GitGraph,
+  Code2,
+  Brush,
+  Globe,
+  BrainCircuit,
+  Wand2,
+} from 'lucide-react';
+import { FlutterIcon, KotlinIcon, FirebaseIcon } from '@/components/icons';
+import type { SVGProps } from 'react';
+
+// Custom SVG Icons for Web Dev
+function ReactIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg {...props} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="12" cy="12" r="2" stroke="currentColor" strokeWidth="1.5"/>
+      <ellipse cx="12" cy="12" rx="11" ry="4.2" stroke="currentColor" strokeWidth="1.5"/>
+      <ellipse cx="12" cy="12" rx="11" ry="4.2" transform="rotate(60 12 12)" stroke="currentColor" strokeWidth="1.5"/>
+      <ellipse cx="12" cy="12" rx="11" ry="4.2" transform="rotate(120 12 12)" stroke="currentColor" strokeWidth="1.5"/>
+    </svg>
+  );
+}
+
+function NextjsIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg {...props} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M15.42 16.35c.18-.3.33-.53.33-.84s-.1-.53-.33-.84l-3.32-5.32h-1.87v6.84h1.87v-2.52l3.32 2.68zM9.54 9.19c-.33 0-.6-.1-.8-.28-.2-.18-.3-.4-.3-.69s.1-.5.3-.68c.2-.18.47-.28.8-.28s.6.1.8.28c.2.18.3.4.3.68s-.1.51-.3.69c-.2.18-.5.28-.8.28zm.05 7.16v-5.8h-1.88v5.8h1.88z" fill="currentColor"/>
+      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z" fill="currentColor"/>
+    </svg>
+  );
+}
+
+export const personalData = {
+    name: "Fasinu Joshua",
+    brandName: "Josh Digital Concept",
+    role: "Digital Product Specialist",
+    location: "Nigeria",
+    socials: {
+        github: "https://github.com",
+        linkedin: "https://linkedin.com",
+        email: "fasinujoshua@example.com",
+    },
+};
+
+export const services = [
+  {
+    title: "Mobile App Development",
+    icon: Smartphone,
+    description: "I build high-performance, cross-platform and native mobile apps with stunning UI and robust functionality to meet your business needs.",
+  },
+  {
+    title: "Website Development",
+    icon: Globe,
+    description: "I create modern, responsive, and conversion-focused websites using the latest technologies like React and Next.js for a seamless user experience.",
+  },
+  {
+    title: "AI & Chatbot Development",
+    icon: BotMessageSquare,
+    description: "I develop intelligent, AI-powered chatbots to automate customer support, streamline workflows, and enhance user engagement.",
+  },
+  {
+    title: "Graphics & Brand Design",
+    icon: Brush,
+    description: "From logos and flyers to complete brand identities, I craft visually compelling designs that tell your story and resonate with your audience.",
+  },
+  {
+    title: "Prompt Engineering",
+    icon: Wand2,
+    description: "I leverage advanced AI prompting techniques to create powerful text, image, and automation workflows, unlocking new creative possibilities.",
+  },
+   {
+    title: "Full-Cycle Deployment",
+    icon: ServerCog,
+    description: "I manage the entire product lifecycle, from initial idea and design to development, deployment, and ongoing maintenance.",
+  },
+]
+
+export const skillCategories = [
+  {
+    title: "Mobile Development",
+    icon: Smartphone,
+    description: "Crafting seamless experiences on iOS and Android.",
+    skills: ["Flutter", "Android (Kotlin)", "Firebase", "Swift/SwiftUI (Basic)"],
+  },
+  {
+    title: "Web Development",
+    icon: Globe,
+    description: "Building fast, modern, and responsive websites.",
+    skills: ["React", "Next.js", "TypeScript", "Tailwind CSS", "HTML5 & CSS3"],
+  },
+  {
+    title: "AI & Chatbots",
+    icon: BrainCircuit,
+    description: "Leveraging artificial intelligence for smart solutions.",
+    skills: ["Dialogflow", "Genkit / LLMs", "Natural Language Processing"],
+  },
+  {
+    title: "Design & Branding",
+    icon: Brush,
+    description: "Creating visuals that tell a compelling story.",
+    skills: ["UI/UX Implementation", "Logo & Brand Identity", "Flyers & Social Media Graphics"],
+  },
+  {
+    title: "Automation & Prompting",
+    icon: Wand2,
+    description: "Engineering efficient workflows and creative outputs.",
+    skills: ["Advanced Prompt Engineering", "Image & Text Generation", "Automated Workflows"],
+  },
+  {
+    title: "Core Technologies",
+    icon: GitGraph,
+    description: "The foundational tools of my trade.",
+    skills: ["Git & Version Control", "API Integration (REST & GraphQL)", "Node.js (Basic)"],
+  },
+];
+
+export const projects = [
+  {
+    id: 'amanda-food-bank',
+    title: 'Amanda Food Bank App',
+    category: 'Mobile App',
+    description: 'A comprehensive platform connecting buyers, sellers, and riders for a seamless food ordering and delivery experience.',
+    techStack: ['Flutter', 'Firebase', 'Maps API'],
+    features: ['Real-time order tracking', 'In-app chat', 'Multi-role user system'],
+    links: {
+      github: '#',
+      live: '#',
+    },
+  },
+  {
+    id: 'corporate-website',
+    title: 'Modern Corporate Website',
+    category: 'Website',
+    description: 'A sleek, conversion-focused website for a tech consultancy, built with Next.js for optimal performance and SEO.',
+    techStack: ['Next.js', 'React', 'Tailwind CSS'],
+    features: ['Responsive Design', 'CMS Integration', 'Lead Generation Form'],
+    links: {
+      github: '#',
+      live: '#',
+    },
+  },
+  {
+    id: 'chatbot-solutions',
+    title: 'AI Customer Support Chatbot',
+    category: 'AI/Chatbot',
+    description: 'Developed and deployed an AI-powered chatbot for an e-commerce store to handle FAQs and automate order tracking.',
+    techStack: ['Dialogflow', 'Genkit', 'Node.js'],
+    features: ['Natural Language Processing', '24/7 automated support', 'Integration with Shopify'],
+    links: {
+      github: '#',
+      live: '#',
+    },
+  },
+  {
+    id: 'startup-branding',
+    title: 'Startup Brand Identity',
+    category: 'Design',
+    description: 'Complete branding package for a new fintech startup, including logo, color palette, typography, and social media templates.',
+    techStack: ['Figma', 'Illustrator'],
+    features: ['Logo Design', 'Brand Guidelines', 'Marketing Collateral'],
+    links: {
+      live: '#',
+    },
+  },
+  {
+    id: 'mobile-ordering-app',
+    title: 'Restaurant Ordering App',
+    category: 'Mobile App',
+    description: 'A white-label mobile ordering application for restaurants, enabling customers to order ahead for pickup or delivery.',
+    techStack: ['Flutter', 'Firebase', 'Stripe'],
+    features: ['Customizable menu', 'Secure payment processing', 'Order history'],
+    links: {
+      github: '#',
+      live: '#',
+    },
+  },
+  {
+    id: 'ai-image-workflow',
+    title: 'AI Image Generation Workflow',
+    category: 'Prompt Engineering',
+    description: 'An automated workflow using advanced prompt engineering to generate consistent, on-brand images for social media marketing.',
+    techStack: ['Prompt Engineering', 'Genkit', 'Automation Script'],
+    features: ['Consistent character/style', 'Batch image generation', 'API-driven workflow'],
+    links: {
+      github: '#',
+    },
+  },
+];
+
+export const experiences = [
+    {
+        title: "Freelance Digital Product Specialist",
+        company: "Self-Employed",
+        date: "2020 - Present",
+        description: "Partnered with startups and businesses to design, build, and launch complete digital products—from branding and UI/UX to full-stack development and AI integration. Managed end-to-end project lifecycles."
+    },
+    {
+        title: "Android Developer",
+        company: "Tech Solutions Inc.",
+        date: "2019 - 2020",
+        description: "Contributed to the development of a large-scale logistics application using Kotlin. Focused on improving performance, implementing new features, and maintaining code quality in a collaborative team environment."
+    },
+    {
+        title: "Started Learning Development & Design",
+        company: "Personal Journey",
+        date: "2018",
+        description: "Began my journey into the digital world, focusing on design principles and native Android development before expanding into web, cross-platform, and AI technologies."
+    }
+];
+
+export const testimonials = [
+  {
+    name: 'Jane Doe',
+    role: 'Founder, Foodie Co.',
+    feedback: 'Josh is a phenomenal talent. He took our vision and built a complete solution—app, website, and branding—that exceeded our expectations. His expertise in Firebase is a game-changer.',
+    imageId: 'testimonial-1',
+  },
+  {
+    name: 'John Smith',
+    role: 'CTO, EduTech',
+    feedback: 'The AI chatbot solution Josh built for us has revolutionized our support system. He was professional, communicative, and delivered a high-quality, intelligent product.',
+    imageId: 'testimonial-2',
+  },
+  {
+    name: 'Sam Wilson',
+    role: 'CEO, Innovate Inc.',
+    feedback: 'Working with Josh was a pleasure. He is a true problem-solver and his design sense is impeccable. He handled our entire digital presence, and the results have been outstanding.',
+    imageId: 'testimonial-3',
+  },
+];

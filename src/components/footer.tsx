@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { personalData } from '@/lib/data';
+import { personalData } from '@/lib/data.tsx';
 import { Github, Linkedin, Mail } from 'lucide-react';
 import { Button } from './ui/button';
 

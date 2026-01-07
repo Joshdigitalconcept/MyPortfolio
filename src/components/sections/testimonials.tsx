@@ -9,7 +9,7 @@ import {
   CarouselPrevious,
 } from '@/components/ui/carousel';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { testimonials } from '@/lib/data';
+import { testimonials } from '@/lib/data.tsx';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function Testimonials() {

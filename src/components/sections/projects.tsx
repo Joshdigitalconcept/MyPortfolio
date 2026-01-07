@@ -5,21 +5,21 @@ import Image from 'next/image';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { projects } from '@/lib/data';
+import { projects } from '@/lib/data.tsx';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Github, ExternalLink } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import Link from 'next/link';
 
-const allTech = Array.from(new Set(projects.flatMap(p => p.techStack)));
-const filters = ['All', ...allTech];
+const allCategories = Array.from(new Set(projects.map(p => p.category)));
+const filters = ['All', ...allCategories];
 
 export default function Projects() {
   const [activeFilter, setActiveFilter] = useState('All');
 
   const filteredProjects = activeFilter === 'All'
     ? projects
-    : projects.filter(p => p.techStack.includes(activeFilter));
+    : projects.filter(p => p.category === activeFilter);
 
   return (
     <section id="projects" className="container mx-auto px-4">
@@ -63,6 +63,7 @@ export default function Projects() {
                     data-ai-hint={projectImages[0].imageHint}
                   />
                 )}
+                <Badge variant="default" className="absolute top-2 right-2">{project.category}</Badge>
               </div>
               <CardHeader>
                 <CardTitle>{project.title}</CardTitle>

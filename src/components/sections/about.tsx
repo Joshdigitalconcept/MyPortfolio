@@ -1,10 +1,9 @@
 import { Card, CardContent } from '@/components/ui/card';
-import { personalData, skills } from '@/lib/data';
 
 const stats = [
-  { value: '2+', label: 'Years Experience' },
-  { value: '10+', label: 'Apps Built' },
-  { value: '5+', label: 'Clients Worked With' },
+  { value: '4+', label: 'Years Experience' },
+  { value: '30+', label: 'Projects Completed' },
+  { value: '15+', label: 'Happy Clients' },
 ];
 
 export default function About() {
@@ -16,13 +15,13 @@ export default function About() {
       <div className="grid md:grid-cols-5 gap-12 items-center">
         <div className="md:col-span-3 space-y-4 text-lg text-muted-foreground">
           <p>
-            My journey into mobile development started with a fascination for how apps can solve real-world problems. Today, I channel that passion into building scalable and user-friendly applications, primarily using Flutter and Kotlin.
+            My journey into the digital world began with a fascination for how technology can solve real-world problems and create amazing experiences. Today, I channel that passion into building complete digital solutions for my clients.
           </p>
           <p>
-            With a strong foundation in Firebase, I specialize in end-to-end development, from crafting clean UIs to implementing robust backend services. I thrive on turning complex ideas into tangible, production-ready apps that make a difference.
+            From crafting intuitive mobile apps with Flutter and Kotlin, to building responsive websites that convert, and developing intelligent AI chatbots—I cover the full spectrum of digital product creation. I thrive on turning complex ideas into tangible, production-ready solutions that make a difference.
           </p>
           <p>
-            As a problem-solver at heart, I am always exploring new technologies to deliver efficient and impactful solutions for clients and users.
+            As a problem-solver and designer at heart, I handle everything from initial concept and branding to final deployment, ensuring a cohesive and high-quality product from start to finish.
           </p>
         </div>
         <div className="md:col-span-2">

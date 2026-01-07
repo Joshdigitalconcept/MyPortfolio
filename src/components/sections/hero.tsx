@@ -2,8 +2,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { ArrowRight, Download } from 'lucide-react';
-import { personalData } from '@/lib/data';
+import { ArrowRight } from 'lucide-react';
+import { personalData } from '@/lib/data.tsx';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const profileImage = PlaceHolderImages.find(p => p.id === 'profile');
@@ -16,11 +16,11 @@ export default function Hero() {
         <div className="grid md:grid-cols-2 gap-12 items-center">
           <div className="space-y-6 text-center md:text-left">
             <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight font-headline">
-              I build powerful{' '}
-              <span className="text-primary">mobile apps</span> that scale.
+              From Idea to Impact:
+              <span className="block text-primary">Digital Solutions That Deliver.</span>
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground max-w-xl mx-auto md:mx-0">
-              Specializing in <span className="font-semibold text-foreground">Flutter, Kotlin, and Firebase</span> to create real-world, production-ready applications with clean UI and robust backends.
+              I'm a multi-skilled specialist crafting <span className="font-semibold text-foreground">apps, websites, AI chatbots, and compelling brands.</span> Let's build your complete digital presence, from concept to launch.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
               <Button asChild size="lg">

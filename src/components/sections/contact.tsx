@@ -1,5 +1,5 @@
 import ContactForm from '@/components/contact-form';
-import { personalData } from '@/lib/data';
+import { personalData } from '@/lib/data.tsx';
 import { Github, Linkedin, Mail } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 

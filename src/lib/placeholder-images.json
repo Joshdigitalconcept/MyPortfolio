@@ -7,52 +7,40 @@
       "imageHint": "male developer"
     },
     {
-      "id": "amanda-food-bank-1",
+      "id": "amanda-food-bank",
       "description": "Screenshot 1 for Amanda Food Bank App",
       "imageUrl": "https://images.unsplash.com/photo-1564216550945-b9aca66d0a10?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxmb29kJTIwYXBwfGVufDB8fHx8MTc2NzcwMDU4Mnww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "food app"
     },
     {
-      "id": "amanda-food-bank-2",
-      "description": "Screenshot 2 for Amanda Food Bank App",
-      "imageUrl": "https://images.unsplash.com/photo-1716814031008-07685ad2614b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxkZWxpdmVyeSUyMG1hcHxlbnwwfHx8fDE3Njc3ODA1MjZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "delivery map"
+      "id": "corporate-website",
+      "description": "Screenshot for Modern Corporate Website",
+      "imageUrl": "https://images.unsplash.com/photo-1559028006-448665bd7c20?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3ZWJzaXRlJTIwbW9ja3VwfGVufDB8fHx8MTc2ODAxMjM4Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "website mockup"
     },
     {
-      "id": "chatbot-solutions-1",
-      "description": "Screenshot 1 for Custom Chatbot Solutions",
+      "id": "chatbot-solutions",
+      "description": "Screenshot 1 for AI Customer Support Chatbot",
       "imageUrl": "https://images.unsplash.com/photo-1694878982018-561e965dd981?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxjaGF0JTIwaW50ZXJmYWNlfGVufDB8fHx8MTc2Nzc2NjEyMnww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "chat interface"
     },
     {
-      "id": "chatbot-solutions-2",
-      "description": "Screenshot 2 for Custom Chatbot Solutions",
-      "imageUrl": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxkYXNoYm9hcmQlMjBhbmFseXRpY3N8ZW58MHx8fHwxNzY3NzQ2OTMwfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "dashboard analytics"
+      "id": "startup-branding",
+      "description": "Image for Startup Brand Identity",
+      "imageUrl": "https://images.unsplash.com/photo-1557426272-fc759fdf7a8d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxncmFwaGljJTIwZGVzaWduJTIwYnJhbmRpbmd8ZW58MHx8fHwxNzY4MDEyMzg2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "graphic design"
     },
     {
-      "id": "mobile-ordering-app-1",
+      "id": "mobile-ordering-app",
       "description": "Screenshot 1 for Mobile Ordering App",
       "imageUrl": "https://images.unsplash.com/photo-1645536107287-59088714a788?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxyZXN0YXVyYW50JTIwbWVudXxlbnwwfHx8fDE3Njc4MDY4NDR8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "restaurant menu"
     },
     {
-      "id": "mobile-ordering-app-2",
-      "description": "Screenshot 2 for Mobile Ordering App",
-      "imageUrl": "https://images.unsplash.com/photo-1664455340023-214c33a9d0bd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzaG9wcGluZyUyMGNhcnR8ZW58MHx8fHwxNzY3NzU1MjQ2fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "shopping cart"
-    },
-    {
-      "id": "business-utility-app-1",
-      "description": "Screenshot 1 for Business Utility App",
-      "imageUrl": "https://images.unsplash.com/photo-1593931769132-a3fa26120f1e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxsb2dpc3RpY3MlMjBkYXNoYm9hcmR8ZW58MHx8fHwxNzY3ODA2ODQ0fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "logistics dashboard"
-    },
-    {
-      "id": "business-utility-app-2",
-      "description": "Screenshot 2 for Business Utility App",
-      "imageUrl": "https://images.unsplash.com/photo-1511526088318-f1a6d7646a05?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8bWFwJTIwdHJhY2tpbmd8ZW58MHx8fHwxNzY3ODA2ODQ0fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "map tracking"
+      "id": "ai-image-workflow",
+      "description": "Image for AI Image Generation Workflow",
+      "imageUrl": "https://images.unsplash.com/photo-1678835159388-3d5bb4439012?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxhcmRpZmljaWFsJTIwaW50ZWxsaWdlbmNlJTIwYWJzdHJhY3R8ZW58MHx8fHwxNzY4MDEyMzg2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "artificial intelligence"
     },
     {
       "id": "testimonial-1",

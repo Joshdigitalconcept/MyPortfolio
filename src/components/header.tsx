@@ -5,11 +5,12 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { Menu, Code } from 'lucide-react';
-import { personalData } from '@/lib/data';
+import { personalData } from '@/lib/data.tsx';
 import { cn } from '@/lib/utils';
 
 const navLinks = [
   { href: '#about', label: 'About' },
+  { href: '#services', label: 'Services' },
   { href: '#skills', label: 'Skills' },
   { href: '#projects', label: 'Projects' },
   { href: '#contact', label: 'Contact' },
