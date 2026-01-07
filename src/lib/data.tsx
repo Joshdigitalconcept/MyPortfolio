@@ -43,9 +43,9 @@ export const personalData = {
     role: "Digital Product Specialist",
     location: "Nigeria",
     socials: {
-        github: "https://github.com",
-        linkedin: "https://linkedin.com",
-        email: "fasinujoshua@example.com",
+        github: "https://github.com/Joshdigitalconcept",
+        linkedin: "www.linkedin.com/in/fasinujoshua",
+        email: "fasinujoshua0@gmail.com",
     },
 };
 
