@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowLeft, CheckCircle, ExternalLink, Github } from 'lucide-react';
+import { ArrowLeft, CheckCircle, ExternalLink, Github, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { services, projects, processSteps } from '@/lib/data';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
