@@ -72,7 +72,7 @@ export const services = [
       "App Store Deployment & Maintenance"
     ],
     tools: ["Flutter", "Kotlin", "Firebase", "SwiftUI", "Git"],
-    relatedProjectIds: ['amanda-food-bank', 'mobile-ordering-app'],
+    relatedProjectIds: ['amanda-food-bank', 'calculator-app', 'web-dev-academy'],
     whyMe: [
         "Full-stack mobile expertise from UI to backend.",
         "Focus on clean architecture for scalable and maintainable code.",
@@ -300,15 +300,25 @@ export const projects = [
     },
   },
   {
-    id: 'mobile-ordering-app',
-    title: 'Restaurant Ordering App',
+    id: 'calculator-app',
+    title: 'Calculator App',
     category: 'Mobile App',
-    description: 'A white-label mobile ordering application for restaurants, enabling customers to order ahead for pickup or delivery.',
-    techStack: ['Flutter', 'Firebase', 'Stripe'],
-    features: ['Customizable menu', 'Secure payment processing', 'Order history'],
+    description: 'A simple, yet elegant calculator app built with Flutter as part of my skill-building and practice projects.',
+    techStack: ['Flutter', 'Dart'],
+    features: ['Standard arithmetic operations', 'Clean, minimal UI', 'Responsive layout'],
     links: {
       github: '#',
-      live: '#',
+    },
+  },
+   {
+    id: 'web-dev-academy',
+    title: 'Web Dev Academy App (In Progress)',
+    category: 'Mobile App',
+    description: 'An in-progress academic application designed to teach the fundamentals of web development in an interactive way.',
+    techStack: ['Flutter', 'Firebase'],
+    features: ['Interactive lessons', 'Quizzes & challenges', 'Progress tracking'],
+    links: {
+      github: '#',
     },
   },
   {
