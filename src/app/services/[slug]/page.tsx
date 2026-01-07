@@ -57,7 +57,7 @@ export default function ServicePage({ params }: ServicePageProps) {
         </Button>
         
         {/* 1. Hero Section */}
-        <header className="relative text-center max-w-4xl mx-auto mb-16 md:mb-24 py-12 rounded-lg overflow-hidden">
+        <header className="relative text-center max-w-4xl mx-auto mb-16 md:mb-20 py-12 rounded-lg overflow-hidden">
             <div className="absolute inset-0 animated-gradient -z-10 opacity-20"></div>
             <div className="w-20 h-20 mx-auto mb-6 flex items-center justify-center rounded-full bg-primary/10 text-primary">
               <service.icon className="w-10 h-10" />
