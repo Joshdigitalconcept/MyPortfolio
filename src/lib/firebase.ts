@@ -23,12 +23,6 @@ const firebaseConfig = {
 
 // Initialize Firebase
 const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
-let db;
-
-// This check prevents Firebase from initializing on the server-side
-// if the config is not provided, avoiding build errors.
-if (firebaseConfig.apiKey) {
-  db = getFirestore(app);
-}
+const db = getFirestore(app);
 
 export { db };

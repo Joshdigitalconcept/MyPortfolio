@@ -5,8 +5,8 @@ import { z } from 'zod';
 // To enable Firebase integration, uncomment the following lines
 // and ensure your Firebase project is configured in src/lib/firebase.ts
 // and environment variables are set.
-// import { db } from '@/lib/firebase';
-// import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
+import { db } from '@/lib/firebase';
+import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 
 const contactSchema = z.object({
   name: z.string().min(2, { message: 'Name must be at least 2 characters.' }),
@@ -47,16 +47,16 @@ export async function submitContactForm(
   try {
     // ---- Firebase Integration Start ----
     // To enable, uncomment the code block below
-    /*
+    
     await addDoc(collection(db, 'contacts'), {
       name,
       email,
       message,
       timestamp: serverTimestamp(),
     });
-    */
+    
     // For demonstration purposes, we'll just log to the console.
-    console.log('Form submitted successfully:');
+    console.log('Form submitted successfully and saved to Firestore:');
     console.log('Name:', name);
     console.log('Email:', email);
     console.log('Message:', message);
