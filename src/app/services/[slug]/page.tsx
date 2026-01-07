@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowLeft, CheckCircle, ExternalLink, Github, Sparkles, Info, Search, Layout, Code2, TestTube, Rocket } from 'lucide-react';
+import { ArrowLeft, CheckCircle, ExternalLink, Github, Info, Search, Layout, Code2, TestTube, Rocket, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { services, processSteps } from '@/lib/data';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -226,7 +226,7 @@ export default function ServicePage({ params }: ServicePageProps) {
                     Let's talk about how I can help you achieve your goals. I'm here to turn your ideas into reality.
                  </p>
                  <Button asChild size="lg">
-                    <Link href={`/#contact?service=${encodeURIComponent(service.title)}`}>
+                    <Link href={`/?service=${encodeURIComponent(service.title)}#contact`}>
                         Let's Talk
                     </Link>
                 </Button>
@@ -236,3 +236,5 @@ export default function ServicePage({ params }: ServicePageProps) {
     </div>
   );
 }
+
+    
