@@ -23,72 +23,66 @@ export default function AboutPage() {
             About Me
           </h1>
           
-          <p>I’m Fasinu Joshua, a multi-skilled digital product builder and the creative mind behind Josh Digital Concept. I specialize in turning ideas into fully functional, visually appealing, and scalable digital products.</p>
-          
-          <h2 className="text-2xl font-bold mt-8 mb-4">I don’t just write code — I think in products, users, and results.</h2>
-          
-          <p>With over 4+ years of hands-on experience, I’ve worked across mobile development, web development, chatbot solutions, graphics design, and AI prompt engineering, helping individuals, startups, and organizations bring their ideas to life from scratch.</p>
-          
-          <h3 className="text-xl font-bold mt-8 mb-4">What Sets Me Apart</h3>
-          <p>What makes me different is my ability to handle the entire product lifecycle.</p>
-          <p>From:</p>
-          <ul>
-              <li>Designing the visual identity (logos, flyers, UI concepts),</li>
-              <li>To engineering smart AI-powered chatbots,</li>
-              <li>To building mobile and web applications,</li>
-              <li>To deploying and maintaining scalable systems using Firebase,</li>
-          </ul>
-          <p>I bring everything together into one cohesive solution.</p>
-          <p>This means fewer handoffs, clearer vision, faster delivery, and better results.</p>
+          <p>My name is Fasinu Joshua, and I’m a mobile app developer with a strong passion for building functional, scalable, and user-focused applications. While I’ve explored several areas of tech over the years, mobile development is where my focus and long-term direction truly lie.</p>
 
-          <h3 className="text-xl font-bold mt-8 mb-4">My Technical Focus</h3>
-          <p>On the technical side, I work extensively with:</p>
-          <ul>
-              <li><strong>Flutter</strong> for cross-platform mobile applications</li>
-              <li><strong>Android (Kotlin)</strong> for native Android development</li>
-              <li><strong>Firebase</strong> for authentication, databases, cloud functions, and real-time features</li>
-              <li><strong>Modern web technologies</strong> for responsive, high-performing websites</li>
-              <li><strong>AI & chatbot systems</strong> for automation, customer support, and engagement</li>
-              <li><strong>Prompt engineering</strong> to get high-quality, consistent results from AI tools</li>
-          </ul>
-          <p>I combine clean architecture, performance-focused code, and modern UI principles to deliver products that are not just functional, but enjoyable to use.</p>
-          
-          <h3 className="text-xl font-bold mt-8 mb-4">Design Meets Engineering</h3>
-          <p>My background in graphics and UI-focused design allows me to bridge the gap between aesthetics and functionality.</p>
-          <p>I pay close attention to:</p>
-          <ul>
-              <li>Layout structure</li>
-              <li>Color harmony</li>
-              <li>Typography</li>
-              <li>User experience</li>
-              <li>Micro-interactions</li>
-          </ul>
-          <p>The goal is always the same: build products that look professional, feel intuitive, and earn trust instantly.</p>
-          
-          <h3 className="text-xl font-bold mt-8 mb-4">How I Work</h3>
-          <p>I approach every project with a problem-solving mindset:</p>
-          <ul>
-              <li>I ask the right questions</li>
-              <li>I think long-term, not just “what works now”</li>
-              <li>I prioritize clarity, scalability, and user experience</li>
-              <li>I communicate clearly and deliver responsibly</li>
-          </ul>
-          <p>Whether it’s a startup idea, a business tool, or a personal brand, I treat every project like something with real impact.</p>
+          <p>My journey into technology started early, back in junior secondary school, when tutors were brought in to introduce us to coding. At the time, we were taught HTML and CSS, and although it felt challenging, something about seeing code turn into visual output sparked my curiosity.</p>
 
-          <h3 className="text-xl font-bold mt-8 mb-4">Beyond the Code</h3>
-          <p>I’m constantly learning, improving, and refining my craft — currently deepening my expertise in Android development with Kotlin while continuing to build real-world products.</p>
-          <p>I enjoy working on meaningful projects, collaborating with ambitious teams, and creating solutions that actually get used.</p>
-          
-          <h3 className="text-xl font-bold mt-8 mb-4">In Short</h3>
-          <p>I help transform ideas into complete digital solutions by combining:</p>
-          <ul>
-              <li>Development</li>
-              <li>Design</li>
-              <li>AI</li>
-              <li>Strategy</li>
-          </ul>
-          <p>If you’re looking for someone who can design it, build it, and make it work, you’re in the right place.</p>
+          <p>That curiosity stayed with me.</p>
 
+          <h2 className="text-2xl font-bold mt-8 mb-4">How It Started</h2>
+          <p>As a young student, I once saw someone write a few lines of HTML and CSS and instantly produce something visible on a screen. I didn’t fully understand it then, but I was genuinely amazed. That moment planted a seed.</p>
+          <p>Later on, I continued learning HTML and CSS through YouTube, building projects by following along. Looking back, I realize I was focused more on building than understanding the concepts. I created things, but I didn’t always know why they worked — and that became an important lesson in my growth.</p>
+          <p>Around that time, conversations with people already in the tech space, including a close family member, further exposed me to the possibilities in technology. I stopped and restarted my learning journey a few times, not because of lack of interest, but because I was still discovering where I truly fit in tech.</p>
+
+          <h2 className="text-2xl font-bold mt-8 mb-4">Exploring, Learning, and Finding Direction</h2>
+          <p>My path wasn’t linear — and that’s something I value today.</p>
+          <p>I started with graphics design and basic office tools, which helped me understand visual communication and structure. I then moved through web development, chatbot development, data-related learning with Python and Kaggle, and eventually into mobile app development.</p>
+          <p>At one point, I was exploring many areas at once — learning, building, experimenting. While this made me feel like a “jack of all trades,” it also gave me something many developers lack: a broad understanding of how digital products actually come together.</p>
+          <p>Over time, clarity came.</p>
+          <p>I discovered that what I enjoy the most — and where I perform best — is mobile app development, especially using Flutter and native Android with Kotlin. That’s where I now focus my energy, while my other skills support and strengthen my work.</p>
+
+          <h2 className="text-2xl font-bold mt-8 mb-4">How I Build Products</h2>
+          <p>When building products, I think beyond just writing code. I focus on:</p>
+          <ul>
+            <li>User experience — how real people interact with the product</li>
+            <li>Clarity and structure — clean flows, clear logic, and maintainable code</li>
+            <li>Scalability — building systems that won’t break as they grow</li>
+            <li>Visual balance — ensuring the product looks professional and trustworthy</li>
+          </ul>
+          <p>My background in design, chatbots, AI prompting, and web development allows me to approach mobile apps with a product mindset, not just a developer’s mindset.</p>
+
+          <h2 className="text-2xl font-bold mt-8 mb-4">Experience & Growth</h2>
+          <p>I have 4+ years of experience in the coding world, combined with continuous experimentation, learning, and real-world practice across different areas of technology. I’ve worked with a wide range of clients and project types, adapting to different needs and problem spaces.</p>
+          <p>Some of my biggest growth came from:</p>
+          <ul>
+            <li>Debugging difficult issues that took days or weeks to solve</li>
+            <li>Working with limited resources at times</li>
+            <li>Staying consistent even when things became challenging</li>
+          </ul>
+          <p>I never really considered turning back — I understood early on that growth in tech comes with difficulty, and I embraced that reality.</p>
+
+          <h2 className="text-2xl font-bold mt-8 mb-4">What Makes Me Different</h2>
+          <p>What sets me apart is my range combined with focus.</p>
+          <p>I don’t just build mobile apps — I understand:</p>
+          <ul>
+            <li>Design and branding</li>
+            <li>AI and chatbot systems</li>
+            <li>Prompt engineering</li>
+            <li>Web structure and logic</li>
+          </ul>
+          <p>This allows me to deliver end-to-end solutions, especially in mobile app projects, where design, backend logic, automation, and user experience must work together seamlessly.</p>
+
+          <h2 className="text-2xl font-bold mt-8 mb-4">Current Focus & Future Direction</h2>
+          <p>Right now, I’m deeply focused on:</p>
+          <ul>
+            <li>Advanced Flutter development</li>
+            <li>Native Android development with Kotlin</li>
+            <li>Improving architecture, performance, and scalability</li>
+          </ul>
+          <p>Professionally, my goal is clear: to grow as a highly skilled mobile app developer, building impactful applications that solve real problems and deliver real value.</p>
+          
+          <h2 className="text-2xl font-bold mt-8 mb-4">Beyond the Code</h2>
+          <p>I’m naturally curious, faith-driven, purpose-focused, and a consistent learner. These values shape how I work, how I grow, and how I approach every project I build.</p>
         </article>
       </div>
     </div>
