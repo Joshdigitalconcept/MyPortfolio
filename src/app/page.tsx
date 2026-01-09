@@ -27,5 +27,3 @@ export default function Page({ searchParams }: { searchParams?: { service?: stri
     </div>
   );
 }
-
-    

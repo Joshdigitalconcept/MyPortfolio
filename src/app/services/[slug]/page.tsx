@@ -236,5 +236,3 @@ export default function ServicePage({ params }: ServicePageProps) {
     </div>
   );
 }
-
-    

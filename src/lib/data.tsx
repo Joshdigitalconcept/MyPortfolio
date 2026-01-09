@@ -378,7 +378,7 @@ export const projects = [
     title: 'Startup Brand Identity',
     category: 'Design',
     description: 'Complete branding package for a new fintech startup, including logo, color palette, typography, and social media templates.',
-    techStack: ['Figma', 'Illustrator', 'Photoshop', 'Corel Draw'],
+    techStack: ['Figma', 'Illustrator', 'Photoshop', 'Corel Draw', 'Canva'],
     features: ['Logo Design', 'Brand Guidelines', 'Marketing Collateral'],
     links: {
       live: '#',
