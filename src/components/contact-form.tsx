@@ -108,7 +108,7 @@ export default function ContactForm({ serviceInquiry }: { serviceInquiry?: strin
         <Input
           id="phone"
           type="tel"
-          placeholder="+1 234 567 8900"
+          placeholder="+234 70 7022 8581"
           {...register('phone')}
           name="phone"
         />

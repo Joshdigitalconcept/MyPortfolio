@@ -1,3 +1,4 @@
+
 import {
   Smartphone,
   ServerCog,
@@ -50,7 +51,7 @@ export const personalData = {
         github: "https://github.com/Joshdigitalconcept",
         linkedin: "https://www.linkedin.com/in/fasinujoshua",
         email: "fasinujoshua0@gmail.com",
-        whatsapp: "+2348123456789",
+        whatsapp: "+2347070228581",
     },
 };
 
