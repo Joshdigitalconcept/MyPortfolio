@@ -18,10 +18,13 @@ export default function About() {
       <div className="grid md:grid-cols-5 gap-12 items-center">
         <div className="md:col-span-3 space-y-4 text-lg text-muted-foreground">
           <p>
-            My journey into the digital world began with a fascination for how technology can solve real-world problems and create amazing experiences. Today, I channel that passion into building complete digital solutions for my clients.
+            I’m Fasinu Joshua, a mobile app developer focused on building scalable, user-friendly applications using Flutter and native Android (Kotlin).
           </p>
           <p>
-            From crafting intuitive mobile apps with Flutter and Kotlin, to building responsive websites that convert, and developing intelligent AI chatbots—I cover the full spectrum of digital product creation. I thrive on turning complex ideas into tangible, production-ready solutions that make a difference.
+            My journey into tech started early with web development and gradually expanded into chatbot development, AI prompt engineering, graphics design, and data-related learning. While I’ve explored multiple areas of technology, mobile development is where my passion and long-term focus truly lie.
+          </p>
+          <p>
+            With 4+ years of hands-on experience, I approach every project with a product mindset — combining clean UI, solid architecture, and real-world problem solving. My diverse background allows me to think beyond code and deliver solutions that are both functional and well-designed.
           </p>
            <div className="pt-4">
              <Button asChild>
