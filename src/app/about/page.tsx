@@ -1,12 +1,60 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, BotMessageSquare, Brush, Code, GitBranch, Smartphone, Sparkles, Terminal } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { FlutterIcon } from '@/components/icons';
 
 export const metadata: Metadata = {
   title: 'About Me | Josh Digital Concept',
   description: 'Learn more about Fasinu Joshua, a multi-skilled digital product specialist who builds complete solutions from idea to deployment.',
 };
+
+const CodeSnippet = () => (
+  <div className="bg-[#0D1117] rounded-lg shadow-lg overflow-hidden h-full">
+    <div className="flex items-center justify-between px-4 py-2 bg-[#161B22] border-b border-gray-700">
+      <div className="flex items-center gap-2">
+        <span className="h-3 w-3 rounded-full bg-red-500"></span>
+        <span className="h-3 w-3 rounded-full bg-yellow-500"></span>
+        <span className="h-3 w-3 rounded-full bg-green-500"></span>
+      </div>
+      <p className="text-sm text-gray-400 font-code">profile_card.dart</p>
+      <div></div>
+    </div>
+    <div className="p-4 font-code text-sm text-gray-300">
+      <pre><code>
+<span className="text-purple-400">import</span> <span className="text-green-300">'package:flutter/material.dart'</span>;
+
+<span className="text-purple-400">class</span> <span className="text-yellow-300">ProfileCard</span> <span className="text-purple-400">extends</span> <span className="text-yellow-300">StatelessWidget</span> {'{'}
+  <span className="text-blue-400">@override</span>
+  Widget build(BuildContext context) {'{'}
+    <span className="text-purple-400">return</span> Card(
+      elevation: <span className="text-orange-400">8.0</span>,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(<span className="text-orange-400">15.0</span>),
+      ),
+      child: Container(
+        child: Text(<span className="text-green-300">'Hello, I am Josh!'</span>),
+      ),
+    );
+  {'}'}
+{'}'}
+      </code></pre>
+    </div>
+  </div>
+);
+
+const SkillCard = ({ icon, title, description }: { icon: React.ReactNode, title: string, description: string }) => (
+    <Card className="bg-card/50 hover:bg-card/70 transition-colors">
+        <CardHeader className="flex flex-row items-center gap-4">
+            <div className="p-2 bg-primary/10 rounded-lg text-primary">{icon}</div>
+            <CardTitle className="text-xl font-bold">{title}</CardTitle>
+        </CardHeader>
+        <CardContent>
+            <p className="text-muted-foreground">{description}</p>
+        </CardContent>
+    </Card>
+)
 
 export default function AboutPage() {
   return (
@@ -18,72 +66,85 @@ export default function AboutPage() {
             Back to Portfolio
           </Link>
         </Button>
-        <article className="prose prose-blue dark:prose-invert max-w-4xl mx-auto">
-          <h1 className="text-4xl md:text-5xl font-bold text-primary mb-8 font-headline">
-            About Me
-          </h1>
-          
-          <p>My name is Fasinu Joshua, and I’m a mobile app developer with a strong passion for building functional, scalable, and user-focused applications. While I’ve explored several areas of tech over the years, mobile development is where my focus and long-term direction truly lie.</p>
 
-          <p>My journey into technology started early, back in junior secondary school, when tutors were brought in to introduce us to coding. At the time, we were taught HTML and CSS, and although it felt challenging, something about seeing code turn into visual output sparked my curiosity.</p>
+        {/* Hero Section */}
+        <section className="grid md:grid-cols-2 gap-12 items-center mb-24">
+            <div className="md:order-2">
+                <h1 className="text-4xl md:text-5xl font-bold text-primary mb-4 font-headline">
+                    About Me
+                </h1>
+                <p className="text-lg text-muted-foreground">My name is Fasinu Joshua, and I’m a mobile app developer with a strong passion for building functional, scalable, and user-focused applications. While I’ve explored several areas of tech over the years, mobile development is where my focus and long-term direction truly lie.</p>
+                <p className="mt-4 text-muted-foreground">My journey into technology started early, sparked by the magic of seeing code turn into visual output.</p>
+            </div>
+            <div className="md:order-1 h-80 md:h-96">
+                <CodeSnippet />
+            </div>
+        </section>
 
-          <p>That curiosity stayed with me.</p>
+        {/* The Journey Section */}
+        <section className="max-w-4xl mx-auto mb-24">
+             <h2 className="text-3xl font-bold text-center mb-12 font-headline">Exploring, Learning, and Finding Direction</h2>
+             <div className="space-y-6 text-lg text-muted-foreground text-center">
+                <p>My path wasn’t linear — and that’s something I value today. I started with graphics design, moved through web development, chatbot development, and eventually found my true passion in mobile app development.</p>
+                <p>This "jack of all trades" journey gave me a broad understanding of how digital products come together. Over time, clarity came: I discovered that what I enjoy the most — and where I perform best — is mobile app development, especially using <span className="font-semibold text-foreground">Flutter</span> and native <span className="font-semibold text-foreground">Android with Kotlin</span>.</p>
+             </div>
+        </section>
 
-          <h2 className="text-2xl font-bold mt-8 mb-4">How It Started</h2>
-          <p>As a young student, I once saw someone write a few lines of HTML and CSS and instantly produce something visible on a screen. I didn’t fully understand it then, but I was genuinely amazed. That moment planted a seed.</p>
-          <p>Later on, I continued learning HTML and CSS through YouTube, building projects by following along. Looking back, I realize I was focused more on building than understanding the concepts. I created things, but I didn’t always know why they worked — and that became an important lesson in my growth.</p>
-          <p>Around that time, conversations with people already in the tech space, including a close family member, further exposed me to the possibilities in technology. I stopped and restarted my learning journey a few times, not because of lack of interest, but because I was still discovering where I truly fit in tech.</p>
+        {/* Problem Solver Highlight */}
+        <section className="my-24">
+            <div className="bg-secondary rounded-lg p-8 md:p-12 text-center">
+                <blockquote className="text-2xl md:text-3xl font-semibold italic text-secondary-foreground max-w-3xl mx-auto">
+                    “I never really considered turning back — I understood early on that growth in tech comes with difficulty, and I embraced that reality.”
+                </blockquote>
+            </div>
+        </section>
 
-          <h2 className="text-2xl font-bold mt-8 mb-4">Exploring, Learning, and Finding Direction</h2>
-          <p>My path wasn’t linear — and that’s something I value today.</p>
-          <p>I started with graphics design and basic office tools, which helped me understand visual communication and structure. I then moved through web development, chatbot development, data-related learning with Python and Kaggle, and eventually into mobile app development.</p>
-          <p>At one point, I was exploring many areas at once — learning, building, experimenting. While this made me feel like a “jack of all trades,” it also gave me something many developers lack: a broad understanding of how digital products actually come together.</p>
-          <p>Over time, clarity came.</p>
-          <p>I discovered that what I enjoy the most — and where I perform best — is mobile app development, especially using Flutter and native Android with Kotlin. That’s where I now focus my energy, while my other skills support and strengthen my work.</p>
+        {/* How I Build Products */}
+        <section className="max-w-4xl mx-auto mb-24">
+            <h2 className="text-3xl font-bold text-center mb-12 font-headline">How I Build Products</h2>
+            <div className="grid md:grid-cols-2 gap-8">
+                <Card className="glassmorphism">
+                    <CardHeader>
+                        <CardTitle>Beyond the Code</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                        <p className="text-muted-foreground">When building products, I think beyond just writing code. My background in design, chatbots, and web development allows me to approach mobile apps with a product mindset, not just a developer’s mindset.</p>
+                    </CardContent>
+                </Card>
+                 <Card className="glassmorphism">
+                    <CardHeader>
+                        <CardTitle>My Focus</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                         <ul className="space-y-2 text-muted-foreground">
+                            <li className="flex items-start gap-2"><Sparkles className="h-5 w-5 mt-1 text-primary"/><span>User experience and visual balance</span></li>
+                            <li className="flex items-start gap-2"><GitBranch className="h-5 w-5 mt-1 text-primary"/><span>Clarity, structure, and scalability</span></li>
+                            <li className="flex items-start gap-2"><Terminal className="h-5 w-5 mt-1 text-primary"/><span>Clean flows and maintainable code</span></li>
+                         </ul>
+                    </CardContent>
+                </Card>
+            </div>
+        </section>
 
-          <h2 className="text-2xl font-bold mt-8 mb-4">How I Build Products</h2>
-          <p>When building products, I think beyond just writing code. I focus on:</p>
-          <ul>
-            <li>User experience — how real people interact with the product</li>
-            <li>Clarity and structure — clean flows, clear logic, and maintainable code</li>
-            <li>Scalability — building systems that won’t break as they grow</li>
-            <li>Visual balance — ensuring the product looks professional and trustworthy</li>
-          </ul>
-          <p>My background in design, chatbots, AI prompting, and web development allows me to approach mobile apps with a product mindset, not just a developer’s mindset.</p>
+        {/* What Makes Me Different */}
+        <section className="mb-24">
+            <h2 className="text-3xl font-bold text-center mb-12 font-headline">What Makes Me Different</h2>
+            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <SkillCard icon={<Smartphone size={24}/>} title="Mobile Focus" description="My primary focus is crafting high-quality mobile apps with Flutter & Kotlin." />
+                <SkillCard icon={<Brush size={24}/>} title="Design Sense" description="I understand branding and UI, ensuring apps are not just functional but also beautiful." />
+                <SkillCard icon={<BotMessageSquare size={24}/>} title="AI & Chatbots" description="I build intelligent systems and can integrate AI features into your mobile applications." />
+                <SkillCard icon={<Code size={24}/>} title="Web & Structure" description="My web background helps me build well-structured and logical cross-platform solutions." />
+            </div>
+            <p className="text-center mt-8 text-lg text-muted-foreground">My range is my superpower. I deliver end-to-end solutions where design, backend logic, and user experience work together seamlessly.</p>
+        </section>
 
-          <h2 className="text-2xl font-bold mt-8 mb-4">Experience & Growth</h2>
-          <p>I have 4+ years of experience in the coding world, combined with continuous experimentation, learning, and real-world practice across different areas of technology. I’ve worked with a wide range of clients and project types, adapting to different needs and problem spaces.</p>
-          <p>Some of my biggest growth came from:</p>
-          <ul>
-            <li>Debugging difficult issues that took days or weeks to solve</li>
-            <li>Working with limited resources at times</li>
-            <li>Staying consistent even when things became challenging</li>
-          </ul>
-          <p>I never really considered turning back — I understood early on that growth in tech comes with difficulty, and I embraced that reality.</p>
-
-          <h2 className="text-2xl font-bold mt-8 mb-4">What Makes Me Different</h2>
-          <p>What sets me apart is my range combined with focus.</p>
-          <p>I don’t just build mobile apps — I understand:</p>
-          <ul>
-            <li>Design and branding</li>
-            <li>AI and chatbot systems</li>
-            <li>Prompt engineering</li>
-            <li>Web structure and logic</li>
-          </ul>
-          <p>This allows me to deliver end-to-end solutions, especially in mobile app projects, where design, backend logic, automation, and user experience must work together seamlessly.</p>
-
-          <h2 className="text-2xl font-bold mt-8 mb-4">Current Focus & Future Direction</h2>
-          <p>Right now, I’m deeply focused on:</p>
-          <ul>
-            <li>Advanced Flutter development</li>
-            <li>Native Android development with Kotlin</li>
-            <li>Improving architecture, performance, and scalability</li>
-          </ul>
-          <p>Professionally, my goal is clear: to grow as a highly skilled mobile app developer, building impactful applications that solve real problems and deliver real value.</p>
-          
-          <h2 className="text-2xl font-bold mt-8 mb-4">Beyond the Code</h2>
-          <p>I’m naturally curious, faith-driven, purpose-focused, and a consistent learner. These values shape how I work, how I grow, and how I approach every project I build.</p>
-        </article>
+        {/* Current Focus */}
+        <footer className="text-center max-w-3xl mx-auto">
+            <h2 className="text-3xl font-bold text-center mb-6 font-headline">Current Focus & Future Direction</h2>
+            <p className="text-lg text-muted-foreground mb-4">Right now, I’m deeply focused on advanced Flutter and native Android development with Kotlin, constantly improving architecture, performance, and scalability.</p>
+            <p className="text-xl font-semibold text-foreground">My goal is clear: to grow as a highly skilled mobile app developer, building impactful applications that solve real problems and deliver real value.</p>
+             <p className="text-lg text-muted-foreground mt-8">I’m naturally curious, faith-driven, purpose-focused, and a consistent learner. These values shape how I work, how I grow, and how I approach every project I build.</p>
+        </footer>
       </div>
     </div>
   );
