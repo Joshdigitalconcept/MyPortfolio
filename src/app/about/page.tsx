@@ -3,7 +3,6 @@ import Link from 'next/link';
 import { ArrowLeft, BotMessageSquare, Brush, Code, GitBranch, Smartphone, Sparkles, Terminal } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { FlutterIcon } from '@/components/icons';
 
 export const metadata: Metadata = {
   title: 'About Me | Josh Digital Concept',
@@ -59,7 +58,7 @@ const SkillCard = ({ icon, title, description }: { icon: React.ReactNode, title:
 export default function AboutPage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <div className="container mx-auto px-4 py-8 md:py-16">
+      <div className="container mx-auto px-4 py-8 md:py-12">
         <Button asChild variant="ghost" className="mb-8">
           <Link href="/">
             <ArrowLeft className="mr-2 h-4 w-4" />
@@ -68,7 +67,7 @@ export default function AboutPage() {
         </Button>
 
         {/* Hero Section */}
-        <section className="grid md:grid-cols-2 gap-12 items-center mb-16">
+        <section className="grid md:grid-cols-2 gap-12 items-center mb-12">
             <div className="md:order-2">
                 <h1 className="text-4xl md:text-5xl font-bold text-primary mb-4 font-headline">
                     About Me
@@ -82,7 +81,7 @@ export default function AboutPage() {
         </section>
 
         {/* The Journey Section */}
-        <section className="max-w-4xl mx-auto mb-16">
+        <section className="max-w-4xl mx-auto mb-12">
              <h2 className="text-3xl font-bold text-center mb-8 font-headline">Exploring, Learning, and Finding Direction</h2>
              <div className="space-y-6 text-lg text-muted-foreground text-center">
                 <p>My path wasn’t linear — and that’s something I value today. I started with graphics design, moved through web development, chatbot development, and eventually found my true passion in mobile app development.</p>
@@ -91,7 +90,7 @@ export default function AboutPage() {
         </section>
 
         {/* Problem Solver Highlight */}
-        <section className="my-16">
+        <section className="my-12">
             <div className="bg-secondary rounded-lg p-8 md:p-12 text-center">
                 <blockquote className="text-2xl md:text-3xl font-semibold italic text-secondary-foreground max-w-3xl mx-auto">
                     “I never really considered turning back — I understood early on that growth in tech comes with difficulty, and I embraced that reality.”
@@ -100,7 +99,7 @@ export default function AboutPage() {
         </section>
 
         {/* How I Build Products */}
-        <section className="max-w-4xl mx-auto mb-16">
+        <section className="max-w-4xl mx-auto mb-12">
             <h2 className="text-3xl font-bold text-center mb-8 font-headline">How I Build Products</h2>
             <div className="grid md:grid-cols-2 gap-8">
                 <Card className="glassmorphism">
@@ -127,7 +126,7 @@ export default function AboutPage() {
         </section>
 
         {/* What Makes Me Different */}
-        <section className="mb-16">
+        <section className="mb-12">
             <h2 className="text-3xl font-bold text-center mb-8 font-headline">What Makes Me Different</h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
                 <SkillCard icon={<Smartphone size={24}/>} title="Mobile Focus" description="My primary focus is crafting high-quality mobile apps with Flutter & Kotlin." />
