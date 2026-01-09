@@ -2,6 +2,7 @@ import ContactForm from '@/components/contact-form';
 import { personalData } from '@/lib/data.tsx';
 import { Github, Linkedin, Mail, Phone } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 export default function Contact({ serviceInquiry }: { serviceInquiry?: string }) {
   return (
@@ -13,45 +14,58 @@ export default function Contact({ serviceInquiry }: { serviceInquiry?: string })
         </p>
       </div>
 
-      <div className="mt-12 grid md:grid-cols-5 gap-12">
-        <div className="md:col-span-2 space-y-6">
-          <div>
-            <h3 className="text-xl font-semibold mb-2">Contact Information</h3>
-            <div className="space-y-2 text-muted-foreground">
-              <a href={`mailto:${personalData.socials.email}`} className="flex items-center gap-3 hover:text-primary transition-colors">
-                <Mail className="h-5 w-5" />
-                <span>{personalData.socials.email}</span>
+      <div className="mt-12 grid md:grid-cols-2 gap-12 items-start">
+        <Card className="glassmorphism">
+          <CardHeader>
+            <CardTitle>Contact Information</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-6">
+            <div className="space-y-3">
+              <a href={`mailto:${personalData.socials.email}`} className="flex items-center gap-4 hover:text-primary transition-colors p-3 rounded-lg hover:bg-primary/5">
+                <div className="w-12 h-12 flex items-center justify-center rounded-full bg-primary/10 text-primary">
+                    <Mail className="h-6 w-6" />
+                </div>
+                <div>
+                    <p className="font-semibold">Email</p>
+                    <p className="text-muted-foreground">{personalData.socials.email}</p>
+                </div>
               </a>
               {personalData.socials.whatsapp && (
-                <a href={`https://wa.me/${personalData.socials.whatsapp.replace('+', '')}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 hover:text-primary transition-colors">
-                  <Phone className="h-5 w-5" />
-                  <span>{personalData.socials.whatsapp}</span>
+                <a href={`https://wa.me/${personalData.socials.whatsapp.replace(/\D/g, '')}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 hover:text-primary transition-colors p-3 rounded-lg hover:bg-primary/5">
+                    <div className="w-12 h-12 flex items-center justify-center rounded-full bg-primary/10 text-primary">
+                        <Phone className="h-6 w-6" />
+                    </div>
+                     <div>
+                        <p className="font-semibold">WhatsApp</p>
+                        <p className="text-muted-foreground">{personalData.socials.whatsapp}</p>
+                    </div>
                 </a>
               )}
             </div>
-          </div>
-          <div>
-            <h3 className="text-xl font-semibold mb-2">Follow Me</h3>
-            <div className="flex items-center gap-2">
-                {personalData.socials.github && (
-                  <Button asChild variant="outline" size="icon">
-                    <a href={personalData.socials.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                      <Github className="h-5 w-5" />
-                    </a>
-                  </Button>
-                )}
-                {personalData.socials.linkedin && (
-                  <Button asChild variant="outline" size="icon">
-                    <a href={personalData.socials.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                      <Linkedin className="h-5 w-5" />
-                    </a>
-                  </Button>
-                )}
+            
+            <div>
+              <h3 className="text-lg font-semibold mb-3">Follow Me</h3>
+              <div className="flex items-center gap-2">
+                  {personalData.socials.github && (
+                    <Button asChild variant="outline" size="icon">
+                      <a href={personalData.socials.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                        <Github className="h-5 w-5" />
+                      </a>
+                    </Button>
+                  )}
+                  {personalData.socials.linkedin && (
+                    <Button asChild variant="outline" size="icon">
+                      <a href={personalData.socials.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                        <Linkedin className="h-5 w-5" />
+                      </a>
+                    </Button>
+                  )}
+              </div>
             </div>
-          </div>
-        </div>
+          </CardContent>
+        </Card>
 
-        <div className="md:col-span-3">
+        <div>
           <ContactForm serviceInquiry={serviceInquiry} />
         </div>
       </div>
