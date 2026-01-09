@@ -22,15 +22,15 @@ export default function Testimonials() {
         opts={{ align: 'start', loop: true }}
         className="w-full max-w-4xl mx-auto"
       >
-        <CarouselContent>
+        <CarouselContent className="-ml-4">
           {testimonials.map((testimonial, index) => {
             const testimonialImage = PlaceHolderImages.find(p => p.id === testimonial.imageId);
             return (
-              <CarouselItem key={index} className="md:basis-1/2">
-                <div className="p-1">
-                  <Card className="h-full">
-                    <CardContent className="flex flex-col items-center text-center justify-center p-6 gap-6">
-                      <p className="text-muted-foreground italic">&quot;{testimonial.feedback}&quot;</p>
+              <CarouselItem key={index} className="pl-4 md:basis-1/2">
+                <div className="p-1 h-full">
+                  <Card className="h-full flex flex-col">
+                    <CardContent className="flex flex-col flex-grow items-center text-center justify-center p-6 gap-6">
+                      <p className="text-muted-foreground italic flex-grow">&quot;{testimonial.feedback}&quot;</p>
                       <div className="flex items-center gap-4">
                         <Avatar>
                           {testimonialImage && <AvatarImage src={testimonialImage.imageUrl} alt={testimonial.name} data-ai-hint={testimonialImage.imageHint} />}
