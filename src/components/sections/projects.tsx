@@ -1,13 +1,12 @@
 'use client';
 
-import { useState } from 'react';
 import Image from 'next/image';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { projects } from '@/lib/data.tsx';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { Github, ExternalLink, Info } from 'lucide-react';
+import { Github, ExternalLink, Info, ArrowRight } from 'lucide-react';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -20,8 +19,7 @@ import {
 } from "@/components/ui/alert-dialog"
 import Link from 'next/link';
 
-const allCategories = Array.from(new Set(projects.map(p => p.category)));
-const filters = ['All', ...allCategories];
+const FEATURED_PROJECT_COUNT = 6;
 
 function RequestInfoDialog({ triggerButton }: { triggerButton: React.ReactNode }) {
   return (
@@ -49,11 +47,7 @@ function RequestInfoDialog({ triggerButton }: { triggerButton: React.ReactNode }
 
 
 export default function Projects() {
-  const [activeFilter, setActiveFilter] = useState('All');
-
-  const filteredProjects = activeFilter === 'All'
-    ? projects
-    : projects.filter(p => p.category === activeFilter);
+  const featuredProjects = projects.slice(0, FEATURED_PROJECT_COUNT);
 
   return (
     <section id="projects" className="container mx-auto px-4">
@@ -64,26 +58,8 @@ export default function Projects() {
         </p>
       </div>
 
-      <div className="flex justify-center flex-wrap gap-2 mb-8">
-        {filters.map(filter => (
-          <Button
-            key={filter}
-            variant={activeFilter === filter ? 'default' : 'secondary'}
-            onClick={() => setActiveFilter(filter)}
-            className="rounded-full"
-          >
-            {filter}
-          </Button>
-        ))}
-         <Button asChild variant="outline" className="rounded-full">
-            <Link href="/ai">
-                AI Insights
-            </Link>
-        </Button>
-      </div>
-
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {filteredProjects.map((project) => {
+        {featuredProjects.map((project) => {
           const projectImages = PlaceHolderImages.filter(p => p.id.startsWith(project.id));
           return (
             <Card key={project.title} className="flex flex-col overflow-hidden group">
@@ -137,6 +113,14 @@ export default function Projects() {
             </Card>
           );
         })}
+      </div>
+
+      <div className="text-center mt-12">
+        <Button asChild size="lg" variant="outline">
+          <Link href="/projects">
+            View All Projects <ArrowRight className="ml-2 h-4 w-4" />
+          </Link>
+        </Button>
       </div>
     </section>
   );
