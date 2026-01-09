@@ -68,7 +68,7 @@ export default function AboutPage() {
         </Button>
 
         {/* Hero Section */}
-        <section className="grid md:grid-cols-2 gap-12 items-center mb-24">
+        <section className="grid md:grid-cols-2 gap-12 items-center mb-16">
             <div className="md:order-2">
                 <h1 className="text-4xl md:text-5xl font-bold text-primary mb-4 font-headline">
                     About Me
@@ -82,8 +82,8 @@ export default function AboutPage() {
         </section>
 
         {/* The Journey Section */}
-        <section className="max-w-4xl mx-auto mb-24">
-             <h2 className="text-3xl font-bold text-center mb-12 font-headline">Exploring, Learning, and Finding Direction</h2>
+        <section className="max-w-4xl mx-auto mb-16">
+             <h2 className="text-3xl font-bold text-center mb-8 font-headline">Exploring, Learning, and Finding Direction</h2>
              <div className="space-y-6 text-lg text-muted-foreground text-center">
                 <p>My path wasn’t linear — and that’s something I value today. I started with graphics design, moved through web development, chatbot development, and eventually found my true passion in mobile app development.</p>
                 <p>This "jack of all trades" journey gave me a broad understanding of how digital products come together. Over time, clarity came: I discovered that what I enjoy the most — and where I perform best — is mobile app development, especially using <span className="font-semibold text-foreground">Flutter</span> and native <span className="font-semibold text-foreground">Android with Kotlin</span>.</p>
@@ -91,7 +91,7 @@ export default function AboutPage() {
         </section>
 
         {/* Problem Solver Highlight */}
-        <section className="my-24">
+        <section className="my-16">
             <div className="bg-secondary rounded-lg p-8 md:p-12 text-center">
                 <blockquote className="text-2xl md:text-3xl font-semibold italic text-secondary-foreground max-w-3xl mx-auto">
                     “I never really considered turning back — I understood early on that growth in tech comes with difficulty, and I embraced that reality.”
@@ -100,8 +100,8 @@ export default function AboutPage() {
         </section>
 
         {/* How I Build Products */}
-        <section className="max-w-4xl mx-auto mb-24">
-            <h2 className="text-3xl font-bold text-center mb-12 font-headline">How I Build Products</h2>
+        <section className="max-w-4xl mx-auto mb-16">
+            <h2 className="text-3xl font-bold text-center mb-8 font-headline">How I Build Products</h2>
             <div className="grid md:grid-cols-2 gap-8">
                 <Card className="glassmorphism">
                     <CardHeader>
@@ -127,8 +127,8 @@ export default function AboutPage() {
         </section>
 
         {/* What Makes Me Different */}
-        <section className="mb-24">
-            <h2 className="text-3xl font-bold text-center mb-12 font-headline">What Makes Me Different</h2>
+        <section className="mb-16">
+            <h2 className="text-3xl font-bold text-center mb-8 font-headline">What Makes Me Different</h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
                 <SkillCard icon={<Smartphone size={24}/>} title="Mobile Focus" description="My primary focus is crafting high-quality mobile apps with Flutter & Kotlin." />
                 <SkillCard icon={<Brush size={24}/>} title="Design Sense" description="I understand branding and UI, ensuring apps are not just functional but also beautiful." />
