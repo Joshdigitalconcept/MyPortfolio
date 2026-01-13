@@ -24,7 +24,7 @@ export default function About() {
             My journey into tech started early with web development and gradually expanded into chatbot development, AI prompt engineering, graphics design, and data-related learning. While I’ve explored multiple areas of technology, mobile development is where my passion and long-term focus truly lie.
           </p>
           <p>
-            With 4+ years of hands-on experience, I approach every project with a product mindset — combining clean UI, solid architecture, and real-world problem solving. My diverse background allows me to think beyond code and deliver solutions that are both functional and well-designed.
+            With 4+ years of hands-on experience in the tech world, I approach every project with a product mindset, combining clean UI, solid architecture, and real-world problem solving. My diverse background allows me to think beyond code and deliver solutions that are both functional and well-designed.
           </p>
            <div className="pt-4">
              <Button asChild>

@@ -466,7 +466,7 @@ export const testimonials = [
 export const journey = [
     {
         title: "The Spark: Curiosity & Creative Beginnings",
-        description: "I started my tech journey driven by curiosity and creativity — exploring how design and technology come together to communicate ideas and solve problems.",
+        description: "I started my tech journey driven by curiosity and creativity, exploring how design and technology come together to communicate ideas and solve problems.",
         focus: ["Creative Thinking", "Exploration"]
     },
     {
@@ -486,7 +486,7 @@ export const journey = [
     },
     {
         title: "Backend & Scale: Firebase & System Thinking",
-        description: "I began building scalable systems with Firebase — handling authentication, databases, real-time updates, and app logic that grows with users.",
+        description: "I began building scalable systems with Firebase, handling authentication, databases, real-time updates, and app logic that grows with users.",
         focus: ["Firebase", "Backend Logic", "Scalability"]
     },
     {
@@ -496,7 +496,7 @@ export const journey = [
     },
     {
         title: "Product Builder: End-to-End Solutions",
-        description: "Today, I work as a product-focused builder — combining design, development, AI, and strategy to deliver complete digital solutions.",
+        description: "Today, I work as a product-focused builder, combining design, development, AI, and strategy to deliver complete digital solutions.",
         focus: ["Product Thinking", "Full-Stack Solutions"]
     }
 ];
@@ -507,7 +507,7 @@ export const detailedJourney = [
         title: "Building the Foundations",
         description: (
             <>
-                <p>I began with graphics design, learning visual balance, branding, and communication. This phase shaped my eye for detail and taught me how users see and feel digital products—a skill that still influences how I build today.</p>
+                <p>I began with graphics design, learning visual balance, branding, and communication. This phase shaped my eye for detail and taught me how users see and feel digital products, a skill that still influences how I build today.</p>
                 <p className="mt-2">Simultaneously, I dove into basic web development, understanding structure, responsiveness, and layout.</p>
             </>
         ),

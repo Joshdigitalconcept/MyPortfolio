@@ -84,8 +84,8 @@ export default function AboutPage() {
         <section className="max-w-4xl mx-auto mb-4 md:mb-6 py-0">
              <h2 className="text-3xl font-bold text-center mb-8 font-headline">Exploring, Learning, and Finding Direction</h2>
              <div className="space-y-6 text-lg text-muted-foreground text-center">
-                <p>My path wasn’t linear — and that’s something I value today. I started with graphics design, moved through web development, chatbot development, and eventually found my true passion in mobile app development.</p>
-                <p>This "jack of all trades" journey gave me a broad understanding of how digital products come together. Over time, clarity came: I discovered that what I enjoy the most — and where I perform best — is mobile app development, especially using <span className="font-semibold text-foreground">Flutter</span> and native <span className="font-semibold text-foreground">Android with Kotlin</span>.</p>
+                <p>My path wasn’t linear, and that’s something I value today. I started with graphics design, moved through web development, chatbot development, and eventually found my true passion in mobile app development.</p>
+                <p>This "jack of all trades" journey gave me a broad understanding of how digital products come together. Over time, clarity came: I discovered that what I enjoy the most, and where I perform best, is mobile app development, especially using <span className="font-semibold text-foreground">Flutter</span> and native <span className="font-semibold text-foreground">Android with Kotlin</span>.</p>
              </div>
         </section>
 
@@ -93,7 +93,7 @@ export default function AboutPage() {
         <section className="my-4 md:my-6 py-0">
             <div className="bg-secondary rounded-lg p-8 md:p-12 text-center">
                 <blockquote className="text-2xl md:text-3xl font-semibold italic text-secondary-foreground max-w-3xl mx-auto">
-                    “I never really considered turning back — I understood early on that growth in tech comes with difficulty, and I embraced that reality.”
+                    “I never really considered turning back, I understood early on that growth in tech comes with difficulty, and I embraced that reality.”
                 </blockquote>
             </div>
         </section>

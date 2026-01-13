@@ -5,6 +5,28 @@ import { Toaster } from "@/components/ui/toaster"
 export const metadata: Metadata = {
   title: 'Josh Digital Concept | Digital Product Specialist',
   description: 'Fasinu Joshua is a digital product specialist creating complete solutions, from mobile apps and websites to AI chatbots and branding.',
+  openGraph: {
+    title: 'Josh Digital Concept | Digital Product Specialist',
+    description: 'Fasinu Joshua creates complete digital solutions, from mobile apps and websites to AI chatbots and branding.',
+    url: 'https://joshuaf.vercel.app/',
+    siteName: 'Josh Digital Concept',
+    images: [
+      {
+        url: 'https://i.ibb.co/twY8d1JS/563592045-1227797376036056-7953628862179679834-n.jpg',
+        width: 800,
+        height: 600,
+        alt: 'Fasinu Joshua - Digital Product Specialist',
+      },
+    ],
+    locale: 'en_US',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Josh Digital Concept | Digital Product Specialist',
+    description: 'Fasinu Joshua creates complete digital solutions, from mobile apps and websites to AI chatbots and branding.',
+    images: ['https://i.ibb.co/twY8d1JS/563592045-1227797376036056-7953628862179679834-n.jpg'],
+  },
 };
 
 export default function RootLayout({
