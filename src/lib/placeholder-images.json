@@ -25,6 +25,12 @@
       "imageHint": "apartment rental"
     },
     {
+      "id": "treasure-bot",
+      "description": "Thumbnail for Treasure Bot for Arc View Investment",
+      "imageUrl": "https://i.ibb.co/0jDvkk1V/Gemini-Generated-Image-lq6wvqlq6wvqlq6w.png",
+      "imageHint": "financial chatbot"
+    },
+    {
       "id": "chatbot-solutions",
       "description": "Screenshot 1 for AI Customer Support Chatbot",
       "imageUrl": "https://images.unsplash.com/photo-1694878982018-561e965dd981?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxjaGF0JTIwaW50ZXJmYWNlfGVufDB8fHx8MTc2Nzc2NjEyMnww&ixlib=rb-4.1.0&q=80&w=1080",
