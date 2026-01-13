@@ -131,6 +131,12 @@
       "description": "Thumbnail for Rainbow College Info Bot",
       "imageUrl": "https://i.ibb.co/RpJsgHKW/Gemini-Generated-Image-usys6pusys6pusys.png",
       "imageHint": "school chatbot"
+    },
+    {
+      "id": "tj-favour-bot",
+      "description": "Thumbnail for TJ Favour Training Bot",
+      "imageUrl": "https://i.ibb.co/dJx8J30v/Gemini-Generated-Image-4mpz7m4mpz7m4mpz.png",
+      "imageHint": "training chatbot"
     }
   ]
 }
