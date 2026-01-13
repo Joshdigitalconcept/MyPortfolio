@@ -98,7 +98,7 @@ export const services = [
         "SEO Optimization",
         "Performance Tuning"
     ],
-    tools: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vercel"],
+    tools: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vercel", "Firebase"],
     relatedProjectIds: ['stay-nest', 'tj-favour-global', 'jodams-optician'],
     whyMe: [
         "Expertise in the modern React ecosystem, especially Next.js for server-rendered performance.",
@@ -359,7 +359,6 @@ export const projects = [
     features: ['Large riddle database', 'Scoring system', 'Hint and answer reveals'],
     links: {
       github: '#',
-      live: '#',
     },
   },
     {
