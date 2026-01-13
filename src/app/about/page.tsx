@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 const CodeSnippet = () => (
-  <div className="bg-[#0D1117] rounded-lg shadow-lg overflow-hidden h-full">
+  <div className="bg-[#0D1117] rounded-lg shadow-lg overflow-x-auto h-full">
     <div className="flex items-center justify-between px-4 py-2 bg-[#161B22] border-b border-gray-700">
       <div className="flex items-center gap-2">
         <span className="h-3 w-3 rounded-full bg-red-500"></span>
@@ -21,7 +21,7 @@ const CodeSnippet = () => (
       <div></div>
     </div>
     <div className="p-4 font-code text-sm text-gray-300">
-      <pre><code>
+      <pre className="whitespace-pre-wrap"><code>
 <span className="text-purple-400">import</span> <span className="text-green-300">'package:flutter/material.dart'</span>;
 
 <span className="text-purple-400">class</span> <span className="text-yellow-300">ProfileCard</span> <span className="text-purple-400">extends</span> <span className="text-yellow-300">StatelessWidget</span> {'{'}
@@ -67,7 +67,7 @@ export default function AboutPage() {
         </Button>
 
         {/* Hero Section */}
-        <section className="grid md:grid-cols-2 gap-8 md:gap-12 items-center mb-8 md:mb-12">
+        <section className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center mb-4 md:mb-6">
             <div className="order-2 md:order-1">
                 <h1 className="text-4xl md:text-5xl font-bold text-primary mb-4 font-headline">
                     About Me
@@ -81,7 +81,7 @@ export default function AboutPage() {
         </section>
 
         {/* The Journey Section */}
-        <section className="max-w-4xl mx-auto mb-8 md:mb-12">
+        <section className="max-w-4xl mx-auto mb-4 md:mb-6 py-0">
              <h2 className="text-3xl font-bold text-center mb-8 font-headline">Exploring, Learning, and Finding Direction</h2>
              <div className="space-y-6 text-lg text-muted-foreground text-center">
                 <p>My path wasn’t linear — and that’s something I value today. I started with graphics design, moved through web development, chatbot development, and eventually found my true passion in mobile app development.</p>
@@ -90,7 +90,7 @@ export default function AboutPage() {
         </section>
 
         {/* Problem Solver Highlight */}
-        <section className="my-8 md:my-12">
+        <section className="my-4 md:my-6 py-0">
             <div className="bg-secondary rounded-lg p-8 md:p-12 text-center">
                 <blockquote className="text-2xl md:text-3xl font-semibold italic text-secondary-foreground max-w-3xl mx-auto">
                     “I never really considered turning back — I understood early on that growth in tech comes with difficulty, and I embraced that reality.”
@@ -99,7 +99,7 @@ export default function AboutPage() {
         </section>
 
         {/* How I Build Products */}
-        <section className="max-w-4xl mx-auto mb-8 md:mb-12">
+        <section className="max-w-4xl mx-auto mb-4 md:mb-6 py-0">
             <h2 className="text-3xl font-bold text-center mb-8 font-headline">How I Build Products</h2>
             <div className="grid md:grid-cols-2 gap-8">
                 <Card className="glassmorphism">
@@ -126,7 +126,7 @@ export default function AboutPage() {
         </section>
 
         {/* What Makes Me Different */}
-        <section className="mb-8 md:mb-12">
+        <section className="mb-4 md:mb-6 py-0">
             <h2 className="text-3xl font-bold text-center mb-8 font-headline">What Makes Me Different</h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
                 <SkillCard icon={<Smartphone size={24}/>} title="Mobile Focus" description="My primary focus is crafting high-quality mobile apps with Flutter & Kotlin." />
@@ -138,7 +138,7 @@ export default function AboutPage() {
         </section>
 
         {/* Current Focus */}
-        <footer className="text-center max-w-3xl mx-auto">
+        <footer className="text-center max-w-3xl mx-auto py-0">
             <h2 className="text-3xl font-bold text-center mb-6 font-headline">Current Focus & Future Direction</h2>
             <p className="text-lg text-muted-foreground mb-4">Right now, I’m deeply focused on advanced Flutter and native Android development with Kotlin, constantly improving architecture, performance, and scalability.</p>
             <p className="text-xl font-semibold text-foreground">My goal is clear: to grow as a highly skilled mobile app developer, building impactful applications that solve real problems and deliver real value.</p>
