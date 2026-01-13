@@ -259,7 +259,7 @@ export const projects = [
     title: 'Amanda Food Bank App',
     category: 'Mobile App',
     description: 'A comprehensive platform connecting buyers, sellers, and riders for a seamless food ordering and delivery experience.',
-    techStack: ['Flutter', 'Firebase Auth', 'Cloud Firestore', 'ImgBB API', 'Maps API'],
+    techStack: ['Flutter', 'Firebase Auth', 'Cloud Firestore', 'ImgBB API'],
     features: ['Real-time order tracking', 'In-app chat', 'Multi-role user system'],
     links: {
       github: '#',
@@ -271,7 +271,7 @@ export const projects = [
     title: 'StayNest',
     category: 'Website',
     description: 'An Airbnb-like platform where hosts can upload apartment listings and guests can reserve stays, charged per night.',
-    techStack: ['Next.js', 'React', 'TypeScript', 'Firebase', 'Tailwind CSS'],
+    techStack: ['TypeScript', 'Firebase', 'Tailwind CSS'],
     features: ['User authentication', 'Listing creation for hosts', 'Booking and reservation system', 'Real-time availability'],
     links: {
       github: '#',
@@ -307,7 +307,7 @@ export const projects = [
     title: 'Bokku Mart E-commerce Bot',
     category: 'AI/Chatbot',
     description: 'An e-commerce assistant for Bokku Mart that helps users find products, track orders, and answer frequently asked questions, integrated directly into their website.',
-    techStack: ['Snatchbot', 'Zoho Sales IQ'],
+    techStack: ['Snatchbot', 'Dialogflow', 'Telegram API'],
     features: ['Product search & recommendations', 'Order status lookup', 'Live agent handoff'],
     links: {
       github: '#',
@@ -343,7 +343,7 @@ export const projects = [
     title: 'TJ Favour Training Bot',
     category: 'AI/Chatbot',
     description: 'A course registration and information bot for TJ Favour Global, allowing potential students to inquire about courses, schedules, and sign up directly via chat.',
-    techStack: ['Dialogflow', 'Zoho Sales IQ'],
+    techStack: ['Dialogflow'],
     features: ['Course catalog browsing', 'Automated registration', 'Student support'],
     links: {
       github: '#',
@@ -355,7 +355,7 @@ export const projects = [
     title: 'Riddles Bot',
     category: 'AI/Chatbot',
     description: 'A fun and engaging Telegram bot that challenges users with a variety of riddles, tracks scores, and provides hints.',
-    techStack: ['Botpress', 'Telegram API'],
+    techStack: ['Botpress', 'Telegram API', 'Dialogflow'],
     features: ['Large riddle database', 'Scoring system', 'Hint and answer reveals'],
     links: {
       github: '#',
