@@ -388,8 +388,8 @@ export const projects = [
     id: 'calculator-app',
     title: 'Calculator App',
     category: 'Mobile App',
-    description: 'A simple, yet elegant calculator app built with Flutter as part of my skill-building and practice projects.',
-    techStack: ['Flutter', 'Dart'],
+    description: 'A simple, yet elegant calculator app built with Kotlin as part of my skill-building and practice projects.',
+    techStack: ['Kotlin'],
     features: ['Standard arithmetic operations', 'Clean, minimal UI', 'Responsive layout'],
     links: {
       github: '#',
