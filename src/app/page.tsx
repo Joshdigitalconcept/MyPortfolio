@@ -10,6 +10,8 @@ import Contact from '@/components/sections/contact';
 import Footer from '@/components/footer';
 
 export default function Page({ searchParams }: { searchParams?: { service?: string } }) {
+  const serviceInquiry = searchParams?.service;
+
   return (
     <div className="flex flex-col min-h-screen bg-background">
       <Header />
@@ -21,7 +23,7 @@ export default function Page({ searchParams }: { searchParams?: { service?: stri
         <Experience />
         <Testimonials />
         <Blog />
-        <Contact serviceInquiry={searchParams?.service} />
+        <Contact serviceInquiry={serviceInquiry} />
       </main>
       <Footer />
     </div>

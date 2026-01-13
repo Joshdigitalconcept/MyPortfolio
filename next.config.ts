@@ -37,6 +37,12 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  ...(process.env.NODE_ENV === 'development' && {
+      experimental: {
+          // This is needed to allow the Next.js dev server to accept requests from the Firebase Studio environment.
+          allowedDevOrigins: [`https://*.cloudworkstations.dev`],
+      }
+  })
 };
 
 export default nextConfig;
