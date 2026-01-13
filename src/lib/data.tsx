@@ -259,7 +259,7 @@ export const projects = [
     title: 'Amanda Food Bank App',
     category: 'Mobile App',
     description: 'A comprehensive platform connecting buyers, sellers, and riders for a seamless food ordering and delivery experience.',
-    techStack: ['Flutter', 'Firebase', 'Maps API'],
+    techStack: ['Flutter', 'Firebase Auth', 'Cloud Firestore', 'Maps API', 'ImgBB API'],
     features: ['Real-time order tracking', 'In-app chat', 'Multi-role user system'],
     links: {
       github: '#',
@@ -397,7 +397,7 @@ export const projects = [
   },
    {
     id: 'web-dev-academy',
-    title: 'Web Dev Academy App (In Progress)',
+    title: 'Web Dev Academy App',
     category: 'Mobile App',
     description: 'An in-progress academic application designed to teach the fundamentals of web development in an interactive way.',
     techStack: ['Flutter', 'Firebase'],
