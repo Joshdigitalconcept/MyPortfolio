@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     siteName: 'Josh Digital Concept',
     images: [
       {
-        url: 'https://i.ibb.co/twY8d1JS/563592045-1227797376036056-7953628862179679834-n.jpg',
+        url: 'https://i.ibb.co/Q3M707YK/563592045-1227797376036056-7953628862179679834-n-2.jpg',
         width: 800,
         height: 600,
         alt: 'Fasinu Joshua - Digital Product Specialist',
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Josh Digital Concept | Digital Product Specialist',
     description: 'Fasinu Joshua creates complete digital solutions, from mobile apps and websites to AI chatbots and branding.',
-    images: ['https://i.ibb.co/twY8d1JS/563592045-1227797376036056-7953628862179679834-n.jpg'],
+    images: ['https://i.ibb.co/Q3M707YK/563592045-1227797376036056-7953628862179679834-n-2.jpg'],
   },
 };
 
