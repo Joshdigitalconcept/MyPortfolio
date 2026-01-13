@@ -125,6 +125,12 @@
       "description": "Thumbnail for Bokku Mart E-commerce Bot",
       "imageUrl": "https://i.ibb.co/JWbJVKpj/Gemini-Generated-Image-3ephu53ephu53eph.png",
       "imageHint": "ecommerce chatbot"
+    },
+    {
+      "id": "rainbow-college-bot",
+      "description": "Thumbnail for Rainbow College Info Bot",
+      "imageUrl": "https://i.ibb.co/RpJsgHKW/Gemini-Generated-Image-usys6pusys6pusys.png",
+      "imageHint": "school chatbot"
     }
   ]
 }
