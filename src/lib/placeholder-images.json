@@ -49,6 +49,12 @@
       "imageHint": "artificial intelligence"
     },
     {
+      "id": "calculator-app",
+      "description": "Thumbnail for the Calculator App",
+      "imageUrl": "https://i.ibb.co/CpKgcvLG/Gemini-Generated-Image-9w0qpy9w0qpy9w0q.png",
+      "imageHint": "calculator app"
+    },
+    {
       "id": "testimonial-1",
       "description": "Avatar for Amina Musa",
       "imageUrl": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxuaWdlcmlhbiUyMHdvbWFufGVufDB8fHx8MTc2ODAxMjM4Nnww&ixlib=rb-4.1.0&q=80&w=1080",
@@ -75,7 +81,7 @@
     {
       "id": "testimonial-ben-onuorah",
       "description": "Avatar for Mr. Ben Onuorah",
-      "imageUrl": "https://images.unsplash.com/photo-1680990558282-bb7a91d185e1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtYWxlJTIwYXJ0aXN0fGVufDB8fHx8MTc2Nzc0NjYyOHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-16809990558282-bb7a91d185e1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtYWxlJTIwYXJ0aXN0fGVufDB8fHx8MTc2Nzc0NjYyOHww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "male artist"
     }
   ]
