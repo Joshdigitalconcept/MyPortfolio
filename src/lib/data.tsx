@@ -98,7 +98,7 @@ export const services = [
         "SEO Optimization",
         "Performance Tuning"
     ],
-    tools: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vercel", "Firebase"],
+    tools: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vercel"],
     relatedProjectIds: ['stay-nest', 'tj-favour-global', 'jodams-optician'],
     whyMe: [
         "Expertise in the modern React ecosystem, especially Next.js for server-rendered performance.",
