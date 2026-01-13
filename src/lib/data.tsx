@@ -259,7 +259,7 @@ export const projects = [
     title: 'Amanda Food Bank App',
     category: 'Mobile App',
     description: 'A comprehensive platform connecting buyers, sellers, and riders for a seamless food ordering and delivery experience.',
-    techStack: ['Flutter', 'Firebase Auth', 'Cloud Firestore', 'Maps API', 'ImgBB API'],
+    techStack: ['Flutter', 'Firebase Auth', 'Cloud Firestore', 'ImgBB API', 'Maps API'],
     features: ['Real-time order tracking', 'In-app chat', 'Multi-role user system'],
     links: {
       github: '#',
@@ -271,7 +271,7 @@ export const projects = [
     title: 'StayNest',
     category: 'Website',
     description: 'An Airbnb-like platform where hosts can upload apartment listings and guests can reserve stays, charged per night.',
-    techStack: ['Next.js', 'React', 'Firebase', 'Tailwind CSS'],
+    techStack: ['Next.js', 'React', 'TypeScript', 'Firebase', 'Tailwind CSS'],
     features: ['User authentication', 'Listing creation for hosts', 'Booking and reservation system', 'Real-time availability'],
     links: {
       github: '#',
