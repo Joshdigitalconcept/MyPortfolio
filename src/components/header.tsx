@@ -12,6 +12,7 @@ const navLinks = [
   { href: '/#about', label: 'About' },
   { href: '/#services', label: 'Services' },
   { href: '/projects', label: 'Projects' },
+  { href: '/designs', label: 'Design Works' },
   { href: '/certificate', label: 'Certificate' },
   { href: '/#contact', label: 'Contact' },
 ];
@@ -52,7 +53,7 @@ export default function Header() {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-2">
+          <nav className="hidden md:flex items-center gap-1">
             {navLinks.map((link) => (
               <Button key={link.href} asChild variant="ghost">
                 <Link href={link.href}>{link.label}</Link>
