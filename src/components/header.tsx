@@ -12,6 +12,7 @@ const navLinks = [
   { href: '/#about', label: 'About' },
   { href: '/#services', label: 'Services' },
   { href: '/projects', label: 'Projects' },
+  { href: '/resume', label: 'Resume' },
   { href: '/designs', label: 'Design Works' },
   { href: '/certificate', label: 'Certificate' },
   { href: '/#contact', label: 'Contact' },
@@ -101,3 +102,5 @@ export default function Header() {
     </header>
   );
 }
+
+    

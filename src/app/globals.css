@@ -143,4 +143,37 @@
   .context-menu-separator {
       @apply -mx-1 my-1 h-px bg-muted;
   }
+
+  @media print {
+    body {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .print\:hidden {
+      display: none;
+    }
+    .print\:shadow-none {
+      box-shadow: none;
+    }
+    .print\:p-0 {
+      padding: 0;
+    }
+    .print\:text-lg {
+      font-size: 1rem;
+      line-height: 1.5rem;
+    }
+    .print\:text-base {
+       font-size: 0.875rem;
+       line-height: 1.25rem;
+    }
+    .print\:py-4 {
+      padding-top: 1rem;
+      padding-bottom: 1rem;
+    }
+     .print\:bg-white {
+      background-color: #fff;
+    }
+  }
 }
+
+    
