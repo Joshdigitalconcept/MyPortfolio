@@ -66,6 +66,9 @@
     @apply bg-background text-foreground;
     scroll-behavior: smooth;
   }
+  .custom-cursor * {
+    cursor: none;
+  }
   section {
     @apply py-12 md:py-20;
   }
@@ -92,5 +95,34 @@
 
   .glassmorphism {
     @apply bg-card/50 backdrop-blur-lg border border-white/20;
+  }
+  
+  .cursor-dot {
+    width: 8px;
+    height: 8px;
+    background-color: hsl(var(--primary));
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    z-index: 9999;
+    transition: transform 0.1s ease-out;
+  }
+
+  .cursor-outline {
+    width: 40px;
+    height: 40px;
+    border: 2px solid hsl(var(--primary) / 0.5);
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    z-index: 9999;
+    transition: all 0.2s ease-out;
+  }
+  
+  .cursor-outline.hovering {
+    transform: translate(-50%, -50%) scale(1.5);
+    background-color: hsl(var(--primary) / 0.2);
   }
 }

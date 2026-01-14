@@ -1,6 +1,7 @@
 import type {Metadata} from 'next';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
+import CustomCursor from '@/components/custom-cursor';
 import Script from 'next/script';
 
 export const metadata: Metadata = {
@@ -36,7 +37,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="!scroll-smooth">
+    <html lang="en" className="!scroll-smooth custom-cursor">
       <head>
         <meta name="google-site-verification" content="yj_rbqV34jsqiNKqMJsB6R6OubBO6QbNplGZniHw3fE" />
         <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cg fill='none'%3E%3Cpath fill='%231E40AF' d='M62.5 70.833l25-20.833-25-20.834-4.167 6.25L75 50l-16.667 14.583 4.167 6.25zM37.5 70.833L12.5 50l25-20.833 4.167 6.25L25 50l16.667 14.583-4.167 6.25z'%3E%3C/path%3E%3C/g%3E%3C/svg%3E" type="image/svg+xml" />
@@ -57,6 +58,7 @@ export default function RootLayout({
         </Script>
       </head>
       <body className="font-body antialiased">
+        <CustomCursor />
         {children}
         <Toaster />
       </body>
