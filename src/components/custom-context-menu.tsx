@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
-import { Mail, Github, ArrowUp, Linkedin, Briefcase, Send } from 'lucide-react';
+import { Mail, Github, ArrowUp, Linkedin, Briefcase, Send, User, Download, Smartphone, BotMessageSquare, Globe, Brush } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { personalData } from '@/lib/data';
 import Link from 'next/link';
@@ -68,36 +68,51 @@ export default function CustomContextMenu() {
       style={{ top: position.y, left: position.x }}
       onClick={(e) => e.stopPropagation()} // Prevent closing when clicking inside
     >
+      <div className="context-menu-item group" onClick={() => handleScrollTo('#about')}>
+        <User className="mr-2 h-4 w-4 text-muted-foreground group-hover:text-accent-foreground" />
+        <span>About Me</span>
+      </div>
+       <div className="context-menu-separator"></div>
+       <div className="px-2 py-1.5 text-xs font-semibold text-muted-foreground">Projects</div>
       <div className="context-menu-item group" onClick={() => handleScrollTo('#projects')}>
-        <Briefcase className="mr-2 h-4 w-4 text-muted-foreground group-hover:text-accent-foreground" />
-        <span>Go to Projects</span>
+        <Smartphone className="mr-2 h-4 w-4 text-muted-foreground group-hover:text-accent-foreground" />
+        <span>Mobile App Projects</span>
+      </div>
+      <div className="context-menu-item group" onClick={() => handleScrollTo('#projects')}>
+        <BotMessageSquare className="mr-2 h-4 w-4 text-muted-foreground group-hover:text-accent-foreground" />
+        <span>Chatbot Solutions</span>
+      </div>
+      <div className="context-menu-item group" onClick={() => handleScrollTo('#projects')}>
+        <Globe className="mr-2 h-4 w-4 text-muted-foreground group-hover:text-accent-foreground" />
+        <span>Website Projects</span>
+      </div>
+      <div className="context-menu-item group" onClick={() => handleScrollTo('#projects')}>
+        <Brush className="mr-2 h-4 w-4 text-muted-foreground group-hover:text-accent-foreground" />
+        <span>Design Works</span>
+      </div>
+       <div className="context-menu-separator"></div>
+      <div className="context-menu-item group" onClick={() => toast({ title: 'Coming Soon!', description: 'CV download will be available shortly.' })}>
+        <Download className="mr-2 h-4 w-4 text-muted-foreground group-hover:text-accent-foreground" />
+        <span>Download CV</span>
       </div>
       <div className="context-menu-item group" onClick={() => handleScrollTo('#contact')}>
         <Send className="mr-2 h-4 w-4 text-muted-foreground group-hover:text-accent-foreground" />
         <span>Contact Me</span>
       </div>
-       <div className="context-menu-separator"></div>
+      <div className="context-menu-separator"></div>
       <div
-        className="context-menu-item group"
-        onClick={handleCopyEmail}
-      >
-        <Mail className="mr-2 h-4 w-4 text-muted-foreground group-hover:text-accent-foreground" />
-        <span>Copy Email</span>
-      </div>
-       <div className="context-menu-separator"></div>
-       <div
         className="context-menu-item group"
         onClick={() => handleOpenLink(personalData.socials.github)}
       >
         <Github className="mr-2 h-4 w-4 text-muted-foreground group-hover:text-accent-foreground" />
-        <span>View Source</span>
+        <span>Visit GitHub</span>
       </div>
        <div
         className="context-menu-item group"
         onClick={() => handleOpenLink(personalData.socials.linkedin)}
       >
         <Linkedin className="mr-2 h-4 w-4 text-muted-foreground group-hover:text-accent-foreground" />
-        <span>Follow on LinkedIn</span>
+        <span>Visit LinkedIn</span>
       </div>
       <div className="context-menu-separator"></div>
       <div
