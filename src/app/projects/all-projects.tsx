@@ -69,6 +69,11 @@ export default function AllProjects() {
           </Button>
         ))}
          <Button asChild variant="outline" className="rounded-full">
+            <Link href="/designs">
+                Designs
+            </Link>
+        </Button>
+         <Button asChild variant="outline" className="rounded-full">
             <Link href="/ai">
                 AI Insights
             </Link>
