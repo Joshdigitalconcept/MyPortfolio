@@ -11,24 +11,15 @@ export default function CustomContextMenu() {
   const { toast } = useToast();
   const [visible, setVisible] = useState(false);
   const [position, setPosition] = useState({ x: 0, y: 0 });
+  const [menuPosition, setMenuPosition] = useState({ x: 0, y: 0 });
   const menuRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
   const router = useRouter();
 
   const handleContextMenu = useCallback((event: MouseEvent) => {
     event.preventDefault();
-
-    const menuWidth = 220; // Corresponds to w-52 in globals.css
-    // Approximate height, can be refined
-    const menuHeight = menuRef.current?.offsetHeight || 300; 
-
-    const x = Math.min(event.clientX, window.innerWidth - menuWidth - 10);
-    const y = event.clientY > window.innerHeight - menuHeight - 10 
-      ? window.innerHeight - menuHeight - 10
-      : event.clientY;
-
-    setPosition({ x, y });
     setVisible(true);
+    setPosition({ x: event.clientX, y: event.clientY });
   }, []);
 
   const handleClick = useCallback(() => {
@@ -47,6 +38,26 @@ export default function CustomContextMenu() {
     };
   }, [handleContextMenu, handleClick]);
 
+  useEffect(() => {
+    if (visible && menuRef.current) {
+      const menuWidth = menuRef.current.offsetWidth;
+      const menuHeight = menuRef.current.offsetHeight;
+      const { innerWidth, innerHeight } = window;
+
+      let x = position.x;
+      let y = position.y;
+
+      if (x + menuWidth > innerWidth) {
+        x = innerWidth - menuWidth - 5;
+      }
+      if (y + menuHeight > innerHeight) {
+        y = innerHeight - menuHeight - 5;
+      }
+      
+      setMenuPosition({ x, y });
+    }
+  }, [visible, position]);
+
   const cvLink = "https://docs.google.com/document/d/e/2PACX-1vTtKmtIDzksePJUVDEPDT0KkQTZxftrMv-OCMTQ3LVkzc7Trz7quIULoS-eMOwaOPGL5litOz_LwGxV/pub";
 
   const handleOpenLink = (url: string) => {
@@ -54,7 +65,11 @@ export default function CustomContextMenu() {
   };
 
   const handleNavigate = (path: string) => {
-    router.push(path);
+    if (pathname === path) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+        router.push(path);
+    }
   };
   
   const handleScrollTo = (selector: string) => {
@@ -76,7 +91,12 @@ export default function CustomContextMenu() {
     <div
       ref={menuRef}
       className="context-menu"
-      style={{ top: position.y, left: position.x }}
+      style={{ 
+        top: menuPosition.y, 
+        left: menuPosition.x,
+        // Initially render off-screen to measure, then move into place
+        visibility: menuPosition.x === 0 ? 'hidden' : 'visible'
+      }}
       onClick={(e) => e.stopPropagation()} // Prevent closing when clicking inside
     >
       <div className="context-menu-item group" onClick={() => handleNavigate('/about')}>
