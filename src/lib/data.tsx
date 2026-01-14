@@ -99,7 +99,7 @@ export const services = [
         "Performance Tuning"
     ],
     tools: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vercel", "Firebase"],
-    relatedProjectIds: ['stay-nest', 'tj-favour-global', 'jodams-optician'],
+    relatedProjectIds: ['stay-nest', 'training-center-website', 'optician-website'],
     whyMe: [
         "Expertise in the modern React ecosystem, especially Next.js for server-rendered performance.",
         "A keen eye for design and user experience.",
@@ -124,7 +124,7 @@ export const services = [
         "Natural Language Processing (NLP)"
     ],
     tools: ["Dialogflow", "Botpress", "Snatchbot", "Chatling", "Zoho Sales IQ", "Genkit / LLMs"],
-    relatedProjectIds: ['treasure-bot', 'learn-academia-bot', 'bokku-mart-bot', 'dowen-college-bot', 'rainbow-college-bot', 'tj-favour-bot', 'riddles-bot'],
+    relatedProjectIds: ['investment-assistant-bot', 'education-bot', 'ecommerce-bot', 'admissions-bot', 'school-info-bot', 'training-bot', 'riddles-bot'],
     whyMe: [
         "Ability to build chatbots that do more than just answer questions—they can perform actions.",
         "Experience in creating natural, context-aware conversational flows.",
@@ -256,7 +256,7 @@ export const skillCategories = [
 export const projects = [
   {
     id: 'amanda-food-bank',
-    title: 'Amanda Food Bank App',
+    title: 'Food Delivery App',
     category: 'Mobile App',
     description: 'A comprehensive platform connecting buyers, sellers, and riders for a seamless food ordering and delivery experience.',
     techStack: ['Flutter', 'Firebase Auth', 'Cloud Firestore', 'ImgBB API'],
@@ -268,7 +268,7 @@ export const projects = [
   },
    {
     id: 'stay-nest',
-    title: 'StayNest',
+    title: 'Vacation Rental Platform',
     category: 'Website',
     description: 'An Airbnb-like platform where hosts can upload apartment listings and guests can reserve stays, charged per night.',
     techStack: ['TypeScript', 'Firebase', 'Tailwind CSS'],
@@ -279,10 +279,10 @@ export const projects = [
     },
   },
   {
-    id: 'treasure-bot',
-    title: 'Treasure Bot for Arc View Investment',
+    id: 'investment-assistant-bot',
+    title: 'Investment Assistant Bot',
     category: 'AI/Chatbot',
-    description: 'An intelligent financial assistant named "Treasure" for Arc View Investment, designed to answer client queries about investment products, services, and account information.',
+    description: 'An intelligent financial assistant designed to help clients with investment products, services, and account information.',
     techStack: ['Dialogflow', 'Node.js'],
     features: ['24/7 client support', 'Investment product information', 'Secure data handling'],
     links: {
@@ -291,10 +291,10 @@ export const projects = [
     },
   },
   {
-    id: 'learn-academia-bot',
-    title: 'Learn Academia Telegram Bot',
+    id: 'education-bot',
+    title: 'Educational Telegram Bot',
     category: 'AI/Chatbot',
-    description: 'A Telegram-based educational bot for Learn Academia, delivering course materials, quizzes, and automated assistance to students on-demand.',
+    description: 'A Telegram-based educational bot, delivering course materials, quizzes, and automated assistance to students on-demand.',
     techStack: ['Botpress', 'Telegram API'],
     features: ['Automated lesson delivery', 'Interactive quizzes', 'Student progress tracking'],
     links: {
@@ -303,10 +303,10 @@ export const projects = [
     },
   },
   {
-    id: 'bokku-mart-bot',
-    title: 'Bokku Mart E-commerce Bot',
+    id: 'ecommerce-bot',
+    title: 'E-commerce Assistant Bot',
     category: 'AI/Chatbot',
-    description: 'An e-commerce assistant for Bokku Mart that helps users find products, track orders, and answer frequently asked questions, integrated directly into their website.',
+    description: 'An e-commerce assistant that helps users find products, track orders, and answer frequently asked questions, integrated directly into a website.',
     techStack: ['Snatchbot', 'Dialogflow', 'Telegram API'],
     features: ['Product search & recommendations', 'Order status lookup', 'Live agent handoff'],
     links: {
@@ -315,10 +315,10 @@ export const projects = [
     },
   },
     {
-    id: 'dowen-college-bot',
-    title: 'Dowen College Admissions Bot',
+    id: 'admissions-bot',
+    title: 'Admissions & Info Bot',
     category: 'AI/Chatbot',
-    description: 'An admissions and information bot for Dowen College, helping prospective parents and students get instant answers about enrollment, fees, and curriculum.',
+    description: 'An admissions and information bot for an educational institution, helping prospective parents and students get instant answers about enrollment, fees, and curriculum.',
     techStack: ['Dialogflow', 'Website Integration'],
     features: ['Admissions process guidance', 'FAQ automation', 'Lead capture form'],
     links: {
@@ -327,10 +327,10 @@ export const projects = [
     },
   },
   {
-    id: 'rainbow-college-bot',
-    title: 'Rainbow College Info Bot',
+    id: 'school-info-bot',
+    title: 'School Info Bot',
     category: 'AI/Chatbot',
-    description: 'A friendly chatbot for Rainbow College to engage with website visitors, providing information about school programs, events, and campus life.',
+    description: 'A friendly chatbot to engage with website visitors, providing information about school programs, events, and campus life.',
     techStack: ['Chatling', 'Dialogflow'],
     features: ['Event schedules', 'Program details', 'Virtual campus tour guide'],
     links: {
@@ -339,10 +339,10 @@ export const projects = [
     },
   },
   {
-    id: 'tj-favour-bot',
-    title: 'TJ Favour Training Bot',
+    id: 'training-bot',
+    title: 'Training Course Bot',
     category: 'AI/Chatbot',
-    description: 'A course registration and information bot for TJ Favour Global, allowing potential students to inquire about courses, schedules, and sign up directly via chat.',
+    description: 'A course registration and information bot, allowing potential students to inquire about courses, schedules, and sign up directly via chat.',
     techStack: ['Dialogflow'],
     features: ['Course catalog browsing', 'Automated registration', 'Student support'],
     links: {
@@ -362,8 +362,8 @@ export const projects = [
     },
   },
     {
-    id: 'tj-favour-global',
-    title: 'TJ Favour Global Website',
+    id: 'training-center-website',
+    title: 'Training Center Website',
     category: 'Website',
     description: 'A professional portfolio website for a computer and music training center, designed to attract new students.',
     techStack: ['Next.js', 'React', 'Tailwind CSS'],
@@ -407,8 +407,8 @@ export const projects = [
     },
   },
    {
-    id: 'jodams-optician',
-    title: 'Jodams Optician Website',
+    id: 'optician-website',
+    title: 'Optician Clinic Website',
     category: 'Website',
     description: 'A clean, professional website for an optician clinic, featuring service information and appointment booking.',
     techStack: ['React', 'CSS'],
@@ -432,32 +432,32 @@ export const projects = [
 
 export const testimonials = [
   {
-    name: 'Mr. David Mba',
-    role: 'CEO, Strategic Business Techspace',
+    name: 'David M.',
+    role: 'CEO, Tech Startup',
     feedback: 'As a chatbot development teacher, I’ve seen many students, but Joshua’s dedication is outstanding. He has a natural talent for grasping complex AI concepts and applying them to build practical, effective chatbot solutions. A true asset to any team.',
     imageId: 'testimonial-david-mba',
   },
   {
-    name: 'Mr. Ben Onuorah',
-    role: 'Founder, TEA',
+    name: 'Ben O.',
+    role: 'Founder, Ed-Tech Platform',
     feedback: 'Joshua was one of my most impressive Python students. His ability to learn quickly and his artistic eye give him a unique edge in tech. He understands both the logic and the aesthetics of building great products.',
     imageId: 'testimonial-ben-onuorah',
   },
   {
-    name: 'Amina Musa',
-    role: 'Founder, KwikServe Logistics',
+    name: 'Amina M.',
+    role: 'Founder, Logistics Company',
     feedback: 'Josh is a phenomenal talent. He took our vision and built a complete solution—app, website, and branding—that exceeded our expectations. His expertise in Firebase is a game-changer.',
     imageId: 'testimonial-1',
   },
   {
-    name: 'Chidi Okoro',
-    role: 'CTO, TechSavvy Nigeria',
-    feedback: 'The AI chatbot solution Josh built for us has revolutionized our support system. He was professional, communicative, and delivered a high-quality, intelligent product that works perfectly for our Nigerian user base.',
+    name: 'Chidi O.',
+    role: 'CTO, Tech Solutions Inc.',
+    feedback: 'The AI chatbot solution Josh built for us has revolutionized our support system. He was professional, communicative, and delivered a high-quality, intelligent product that works perfectly for our user base.',
     imageId: 'testimonial-2',
   },
   {
-    name: 'Tola Adeyemi',
-    role: 'CEO, InnovateLagos',
+    name: 'Tola A.',
+    role: 'CEO, Innovation Hub',
     feedback: 'Working with Josh was a pleasure. He is a true problem-solver and his design sense is impeccable. He handled our entire digital presence, and the results have been outstanding.',
     imageId: 'testimonial-3',
   },
@@ -602,3 +602,6 @@ export const designImages = [
   "https://i.ibb.co/8LWFGDcd/declaration-4.png",
   "https://i.ibb.co/3yxZ0PMw/Gemini-Generated-Image-ic9icdic9icdic9i.png"
 ];
+
+
+    
