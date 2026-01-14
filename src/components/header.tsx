@@ -8,7 +8,14 @@ import { Menu, Code } from 'lucide-react';
 import { personalData } from '@/lib/data.tsx';
 import { cn } from '@/lib/utils';
 
-const navLinks = [
+const desktopNavLinks = [
+  { href: '/#about', label: 'About' },
+  { href: '/#services', label: 'Services' },
+  { href: '/projects', label: 'Projects' },
+  { href: '/#contact', label: 'Contact' },
+];
+
+const mobileNavLinks = [
   { href: '/#about', label: 'About' },
   { href: '/#services', label: 'Services' },
   { href: '/projects', label: 'Projects' },
@@ -55,7 +62,7 @@ export default function Header() {
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center gap-1">
-            {navLinks.map((link) => (
+            {desktopNavLinks.map((link) => (
               <Button key={link.href} asChild variant="ghost">
                 <Link href={link.href}>{link.label}</Link>
               </Button>
@@ -84,7 +91,7 @@ export default function Header() {
                       <Code className="h-6 w-6" />
                       <span>{personalData.brandName}</span>
                     </Link>
-                    {navLinks.map((link) => (
+                    {mobileNavLinks.map((link) => (
                       <Link key={link.href} href={link.href} className="text-lg font-medium hover:text-primary" onClick={closeMobileMenu}>
                         {link.label}
                       </Link>
@@ -102,5 +109,3 @@ export default function Header() {
     </header>
   );
 }
-
-    
