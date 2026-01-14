@@ -2,6 +2,7 @@ import type {Metadata} from 'next';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
 import CustomCursor from '@/components/custom-cursor';
+import CustomContextMenu from '@/components/custom-context-menu';
 import Script from 'next/script';
 
 export const metadata: Metadata = {
@@ -59,6 +60,7 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased">
         <CustomCursor />
+        <CustomContextMenu />
         {children}
         <Toaster />
       </body>
