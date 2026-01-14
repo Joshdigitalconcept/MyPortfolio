@@ -1,6 +1,5 @@
 'use client';
 
-import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
   ArrowLeft,
@@ -25,11 +24,6 @@ import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { personalData } from '@/lib/data';
 import { Separator } from '@/components/ui/separator';
 
-
-export const metadata: Metadata = {
-  title: 'Resume | Fasinu Joshua',
-  description: 'The professional resume of Fasinu Joshua, a Mid-level Flutter Developer with expertise in building scalable mobile applications.',
-};
 
 const Section: React.FC<{ title: string; icon: React.ReactNode; children: React.ReactNode; className?: string }> = ({ title, icon, children, className }) => (
   <section className={`py-6 print:py-4 ${className}`}>
@@ -213,5 +207,3 @@ export default function ResumePage() {
     </div>
   );
 }
-
-    
