@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
-import { Mail, Github, ArrowUp, Linkedin, Briefcase, Send, User, Download, Smartphone, BotMessageSquare, Globe, Brush, FileText } from 'lucide-react';
+import { Mail, Github, ArrowUp, Linkedin, Briefcase, Send, User, Download, Smartphone, BotMessageSquare, Globe, Brush, FileText, FolderKanban } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { personalData } from '@/lib/data';
 import { usePathname } from 'next/navigation';
@@ -78,18 +78,9 @@ export default function CustomContextMenu() {
         <span>About Me</span>
       </div>
        <div className="context-menu-separator"></div>
-       <div className="px-2 py-1.5 text-xs font-semibold text-muted-foreground">Projects</div>
       <div className="context-menu-item group" onClick={() => handleNavigate('/projects')}>
-        <Smartphone className="mr-2 h-4 w-4 text-muted-foreground group-hover:text-accent-foreground" />
-        <span>Mobile App Projects</span>
-      </div>
-       <div className="context-menu-item group" onClick={() => handleNavigate('/projects')}>
-        <BotMessageSquare className="mr-2 h-4 w-4 text-muted-foreground group-hover:text-accent-foreground" />
-        <span>Chatbot Solutions</span>
-      </div>
-       <div className="context-menu-item group" onClick={() => handleNavigate('/projects')}>
-        <Globe className="mr-2 h-4 w-4 text-muted-foreground group-hover:text-accent-foreground" />
-        <span>Website Projects</span>
+        <FolderKanban className="mr-2 h-4 w-4 text-muted-foreground group-hover:text-accent-foreground" />
+        <span>View Projects</span>
       </div>
       <div className="context-menu-item group" onClick={() => handleNavigate('/designs')}>
         <Brush className="mr-2 h-4 w-4 text-muted-foreground group-hover:text-accent-foreground" />
