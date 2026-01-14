@@ -11,7 +11,7 @@ import { cn } from '@/lib/utils';
 const desktopNavLinks = [
   { href: '/#about', label: 'About' },
   { href: '/#services', label: 'Services' },
-  { href: '/projects', label: 'Projects' },
+  { href: '/projects', label: 'View Projects' },
   { href: '/#contact', label: 'Contact' },
 ];
 
