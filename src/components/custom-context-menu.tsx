@@ -4,12 +4,15 @@ import { useState, useEffect, useCallback } from 'react';
 import { Mail, Github, ArrowUp, Linkedin, Briefcase, Send, User, Download, Smartphone, BotMessageSquare, Globe, Brush } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { personalData } from '@/lib/data';
-import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 
 export default function CustomContextMenu() {
   const { toast } = useToast();
   const [visible, setVisible] = useState(false);
   const [position, setPosition] = useState({ x: 0, y: 0 });
+  const pathname = usePathname();
+  const router = useRouter();
 
   const handleContextMenu = useCallback((event: MouseEvent) => {
     // Prevent the default context menu
@@ -52,9 +55,14 @@ export default function CustomContextMenu() {
   };
 
   const handleScrollTo = (selector: string) => {
-    const element = document.querySelector(selector);
-    if (element) {
-        element.scrollIntoView({ behavior: 'smooth' });
+    const isHomePage = pathname === '/';
+    if (isHomePage) {
+        const element = document.querySelector(selector);
+        if (element) {
+            element.scrollIntoView({ behavior: 'smooth' });
+        }
+    } else {
+        router.push(`/${selector}`);
     }
   };
 
@@ -86,7 +94,7 @@ export default function CustomContextMenu() {
         <Globe className="mr-2 h-4 w-4 text-muted-foreground group-hover:text-accent-foreground" />
         <span>Website Projects</span>
       </div>
-      <div className="context-menu-item group" onClick={() => handleScrollTo('#projects')}>
+      <div className="context-menu-item group" onClick={() => router.push('/designs')}>
         <Brush className="mr-2 h-4 w-4 text-muted-foreground group-hover:text-accent-foreground" />
         <span>Design Works</span>
       </div>
