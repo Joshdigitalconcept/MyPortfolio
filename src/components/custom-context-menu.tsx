@@ -50,6 +50,8 @@ export default function CustomContextMenu() {
     });
   };
 
+  const cvLink = "https://docs.google.com/document/d/e/2PACX-1vTtKmtIDzksePJUVDEPDT0KkQTZxftrMv-OCMTQ3LVkzc7Trz7quIULoS-eMOwaOPGL5litOz_LwGxV/pub";
+
   const handleOpenLink = (url: string) => {
     window.open(url, '_blank');
   };
@@ -99,7 +101,7 @@ export default function CustomContextMenu() {
         <span>Design Works</span>
       </div>
        <div className="context-menu-separator"></div>
-      <div className="context-menu-item group" onClick={() => toast({ title: 'Coming Soon!', description: 'CV download will be available shortly.' })}>
+      <div className="context-menu-item group" onClick={() => handleOpenLink(cvLink)}>
         <Download className="mr-2 h-4 w-4 text-muted-foreground group-hover:text-accent-foreground" />
         <span>Download CV</span>
       </div>
