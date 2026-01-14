@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { Mail, Github, ArrowUp, Linkedin, Briefcase, Send, User, Download, Smartphone, BotMessageSquare, Globe, Brush, FileText, FolderKanban } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { personalData } from '@/lib/data';
@@ -11,16 +11,21 @@ export default function CustomContextMenu() {
   const { toast } = useToast();
   const [visible, setVisible] = useState(false);
   const [position, setPosition] = useState({ x: 0, y: 0 });
+  const menuRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
   const router = useRouter();
 
   const handleContextMenu = useCallback((event: MouseEvent) => {
-    // Prevent the default context menu
     event.preventDefault();
 
-    // Prevent menu from appearing off-screen
-    const x = Math.min(event.clientX, window.innerWidth - 220);
-    const y = Math.min(event.clientY, window.innerHeight - 220);
+    const menuWidth = 220; // Corresponds to w-52 in globals.css
+    // Approximate height, can be refined
+    const menuHeight = menuRef.current?.offsetHeight || 300; 
+
+    const x = Math.min(event.clientX, window.innerWidth - menuWidth - 10);
+    const y = event.clientY > window.innerHeight - menuHeight - 10 
+      ? window.innerHeight - menuHeight - 10
+      : event.clientY;
 
     setPosition({ x, y });
     setVisible(true);
@@ -69,6 +74,7 @@ export default function CustomContextMenu() {
 
   return (
     <div
+      ref={menuRef}
       className="context-menu"
       style={{ top: position.y, left: position.x }}
       onClick={(e) => e.stopPropagation()} // Prevent closing when clicking inside
@@ -117,7 +123,7 @@ export default function CustomContextMenu() {
       <div className="context-menu-separator"></div>
       <div
         className="context-menu-item group"
-        onClick={() => handleScrollTo('#hero')}
+        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
       >
         <ArrowUp className="mr-2 h-4 w-4 text-muted-foreground group-hover:text-accent-foreground" />
         <span>Back to Top</span>
