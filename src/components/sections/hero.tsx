@@ -13,7 +13,7 @@ import { cn } from '@/lib/utils';
 import { BirthdayContext } from '@/context/birthday-context';
 
 const profileImage = PlaceHolderImages.find(p => p.id === 'profile');
-const dynamicWords = ["apps", "websites", "AI chatbots", "compelling brands"];
+const baseDynamicWords = ["apps", "websites", "AI chatbots", "compelling brands"];
 
 export default function Hero() {
   const [isProfileImageLoaded, setIsProfileImageLoaded] = useState(false);
@@ -21,6 +21,10 @@ export default function Hero() {
   const [text, setText] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
   const { birthdayMode } = useContext(BirthdayContext);
+
+  const dynamicWords = isBirthday() && birthdayMode 
+    ? [...baseDynamicWords, "Today, I’m celebrating growth 🎉"] 
+    : baseDynamicWords;
 
   useEffect(() => {
     const typingSpeed = 150;
@@ -48,7 +52,7 @@ export default function Hero() {
     const timeout = setTimeout(handleTyping, isDeleting ? deletingSpeed : typingSpeed);
 
     return () => clearTimeout(timeout);
-  }, [text, isDeleting, wordIndex]);
+  }, [text, isDeleting, wordIndex, dynamicWords]);
 
   return (
     <section id="hero" className="relative overflow-hidden">

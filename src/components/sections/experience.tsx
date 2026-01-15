@@ -1,12 +1,15 @@
 'use client';
 
+import { useContext } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { journey } from '@/lib/data.tsx';
 import { Badge } from '../ui/badge';
 import { cn } from '@/lib/utils';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Star } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '../ui/button';
+import { isBirthday } from '@/lib/birthday';
+import { BirthdayContext } from '@/context/birthday-context';
 
 function Curve({ direction }: { direction: 'left' | 'right' }) {
   return (
@@ -35,12 +38,27 @@ function TimelineNode() {
 }
 
 export default function Experience() {
+  const { birthdayMode } = useContext(BirthdayContext);
+  const showBirthdayHighlight = isBirthday() && birthdayMode;
+
   return (
-    <section id="experience" className="bg-secondary">
+    <section id="experience" className="bg-secondary relative">
+       {showBirthdayHighlight && (
+          <div className="absolute inset-0 animated-gradient -z-10 opacity-20" />
+       )}
       <div className="container mx-auto px-4">
-        <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 font-headline">
-          My Journey
-        </h2>
+        <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold font-headline">
+              My Journey
+            </h2>
+            {showBirthdayHighlight && (
+                 <Badge className="mt-4 gap-2 birthday-glow">
+                    <Star className="h-4 w-4" />
+                    Birthday Highlight
+                 </Badge>
+            )}
+        </div>
+
 
         <div className="relative max-w-4xl mx-auto">
           {/* The central timeline stem */}
