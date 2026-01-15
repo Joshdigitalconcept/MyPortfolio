@@ -1,8 +1,7 @@
 
 'use client';
 
-import { useState, useEffect } from 'react';
-import { useFormState } from 'react-dom';
+import { useState, useEffect, useActionState } from 'react';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -29,11 +28,9 @@ const initialState = {
 export default function Feedback() {
   const [open, setOpen] = useState(false);
   const { toast } = useToast();
-  const [state, formAction] = useFormState(submitFeedbackForm, initialState);
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [state, formAction, isSubmitting] = useActionState(submitFeedbackForm, initialState);
 
   useEffect(() => {
-    setIsSubmitting(false);
     if (state.success) {
       toast({
         title: 'Success!',
@@ -50,13 +47,6 @@ export default function Feedback() {
         });
     }
   }, [state, toast]);
-
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    setIsSubmitting(true);
-    const formData = new FormData(event.currentTarget);
-    formAction(formData);
-  };
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -77,7 +67,7 @@ export default function Feedback() {
             Have a suggestion or found a bug? Let me know. I appreciate your thoughts!
           </DialogDescription>
         </DialogHeader>
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form action={formAction} className="space-y-4">
           <div className="space-y-2">
             <Label htmlFor="feedback">Feedback</Label>
             <Textarea
