@@ -1,11 +1,13 @@
 'use client';
 
-import { useState, useEffect, useCallback, useRef } from 'react';
-import { Mail, Github, ArrowUp, Linkedin, Briefcase, Send, User, Download, Smartphone, BotMessageSquare, Globe, Brush, FileText, FolderKanban } from 'lucide-react';
+import { useState, useEffect, useCallback, useRef, useContext } from 'react';
+import { Mail, Github, ArrowUp, Linkedin, Briefcase, Send, User, Download, Smartphone, BotMessageSquare, Globe, Brush, FileText, FolderKanban, Gift } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { personalData } from '@/lib/data';
 import { usePathname } from 'next/navigation';
 import { useRouter } from 'next/navigation';
+import { isBirthday } from '@/lib/birthday';
+import { BirthdayContext } from '@/context/birthday-context';
 
 export default function CustomContextMenu() {
   const { toast } = useToast();
@@ -15,6 +17,8 @@ export default function CustomContextMenu() {
   const menuRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
   const router = useRouter();
+  const { birthdayMode } = useContext(BirthdayContext);
+  const showBirthdayFeatures = isBirthday() && birthdayMode;
 
   const handleContextMenu = useCallback((event: MouseEvent) => {
     event.preventDefault();
@@ -83,6 +87,13 @@ export default function CustomContextMenu() {
     }
   };
 
+  const handleBirthdayClick = () => {
+    toast({
+        title: "🎂 It's My Birthday!",
+        description: "Another year older, another year better 🚀"
+    });
+  }
+
   if (!visible) {
     return null;
   }
@@ -94,10 +105,9 @@ export default function CustomContextMenu() {
       style={{ 
         top: menuPosition.y, 
         left: menuPosition.x,
-        // Initially render off-screen to measure, then move into place
         visibility: menuPosition.x === 0 ? 'hidden' : 'visible'
       }}
-      onClick={(e) => e.stopPropagation()} // Prevent closing when clicking inside
+      onClick={(e) => e.stopPropagation()}
     >
       <div className="context-menu-item group" onClick={() => handleNavigate('/about')}>
         <User className="mr-2 h-4 w-4 text-muted-foreground group-hover:text-accent-foreground" />
@@ -140,6 +150,17 @@ export default function CustomContextMenu() {
         <Linkedin className="mr-2 h-4 w-4 text-muted-foreground group-hover:text-accent-foreground" />
         <span>Visit LinkedIn</span>
       </div>
+
+      {showBirthdayFeatures && (
+        <>
+            <div className="context-menu-separator"></div>
+            <div className="context-menu-item group" onClick={handleBirthdayClick}>
+                <Gift className="mr-2 h-4 w-4 text-muted-foreground group-hover:text-accent-foreground" />
+                <span>It's My Birthday</span>
+            </div>
+        </>
+      )}
+
       <div className="context-menu-separator"></div>
       <div
         className="context-menu-item group"
