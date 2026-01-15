@@ -1,8 +1,7 @@
 'use client';
 
-import { useContext, useEffect, useState, useCallback } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import { cn } from '@/lib/utils';
-import { BirthdayContext } from '@/context/birthday-context';
 import BirthdayBanner from '@/components/birthday-banner';
 import BirthdayParticles from '@/components/birthday-particles';
 import CustomCursor from '@/components/custom-cursor';
@@ -17,7 +16,6 @@ export default function ClientLayout({
 }: {
     children: React.ReactNode;
 }) {
-    const { birthdayMode, setBirthdayMode } = useContext(BirthdayContext);
     const showBirthdayFeatures = isBirthday();
     const { toast } = useToast();
     const [showConfetti, setShowConfetti] = useState(false);
@@ -25,6 +23,7 @@ export default function ClientLayout({
     // Keyboard shortcut for "happybirthday"
     const secretCode = 'happybirthday';
     const [input, setInput] = useState('');
+    const [displayInput, setDisplayInput] = useState('');
 
     const onHappyBirthday = useCallback(() => {
         toast({
@@ -37,17 +36,32 @@ export default function ClientLayout({
 
     useEffect(() => {
         const handleKeyDown = (event: KeyboardEvent) => {
-            const key = event.key.toLowerCase();
-            const newInput = input + key;
+            // Ignore if a text input is focused
+            if (event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement) {
+                return;
+            }
 
-            if (secretCode.startsWith(newInput)) {
-                setInput(newInput);
-                if (newInput === secretCode) {
-                    onHappyBirthday();
-                    setInput(''); // Reset
+            const key = event.key.toLowerCase();
+            if (/^[a-z]$/.test(key)) { // Only process alphabetic keys
+                const newInput = input + key;
+
+                if (secretCode.startsWith(newInput)) {
+                    setInput(newInput);
+                    setDisplayInput(newInput);
+                    if (newInput === secretCode) {
+                        onHappyBirthday();
+                        setInput(''); // Reset
+                        setDisplayInput('');
+                    }
+                } else {
+                    // Reset if the typed key doesn't match the sequence
+                    setInput(key === secretCode[0] ? key : '');
+                    setDisplayInput(key === secretCode[0] ? key : '');
                 }
             } else {
-                setInput(key === secretCode[0] ? key : '');
+                // Reset if non-alphabetic key is pressed
+                setInput('');
+                setDisplayInput('');
             }
         };
 
@@ -57,16 +71,21 @@ export default function ClientLayout({
 
 
     useEffect(() => {
-        if (showBirthdayFeatures && birthdayMode) {
+        if (showBirthdayFeatures) {
             document.body.classList.add('birthday-mode-active');
         } else {
             document.body.classList.remove('birthday-mode-active');
         }
-    }, [birthdayMode, showBirthdayFeatures]);
+    }, [showBirthdayFeatures]);
 
     return (
         <body className="font-body antialiased">
-            {(showBirthdayFeatures && birthdayMode) || showConfetti ? (
+            {displayInput && (
+                <div className="secret-code-display">
+                    {displayInput}
+                </div>
+            )}
+            {showBirthdayFeatures || showConfetti ? (
                 <>
                     {showBirthdayFeatures && <BirthdayBanner />}
                     <BirthdayParticles />

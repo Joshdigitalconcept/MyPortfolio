@@ -3,7 +3,6 @@ import { personalData } from '@/lib/data.tsx';
 import { Github, Linkedin, Mail } from 'lucide-react';
 import { Button } from './ui/button';
 import { isBirthday } from '@/lib/birthday';
-import BirthdayToggle from './birthday-toggle';
 
 export default function Footer() {
   const showBirthdayLine = isBirthday();
@@ -22,7 +21,6 @@ export default function Footer() {
             )}
           </div>
           <div className="flex items-center gap-2">
-            {showBirthdayLine && <BirthdayToggle />}
             {personalData.socials.github && (
               <Button asChild variant="ghost" size="icon">
                 <a href={personalData.socials.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">

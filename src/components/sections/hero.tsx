@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useContext } from 'react';
+import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -10,7 +10,6 @@ import { personalData } from '@/lib/data.tsx';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { isBirthday } from '@/lib/birthday';
 import { cn } from '@/lib/utils';
-import { BirthdayContext } from '@/context/birthday-context';
 
 const profileImage = PlaceHolderImages.find(p => p.id === 'profile');
 const baseDynamicWords = ["apps", "websites", "AI chatbots", "compelling brands"];
@@ -20,9 +19,9 @@ export default function Hero() {
   const [wordIndex, setWordIndex] = useState(0);
   const [text, setText] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
-  const { birthdayMode } = useContext(BirthdayContext);
+  const showBirthdayFeatures = isBirthday();
 
-  const dynamicWords = isBirthday() && birthdayMode 
+  const dynamicWords = showBirthdayFeatures 
     ? [...baseDynamicWords, "Today, I’m celebrating growth 🎉"] 
     : baseDynamicWords;
 
@@ -62,7 +61,7 @@ export default function Hero() {
           <div className="space-y-6 text-center md:text-left">
             <h1 className={cn(
               "text-4xl md:text-6xl font-extrabold tracking-tight font-headline",
-              isBirthday() && birthdayMode && "birthday-glow"
+              showBirthdayFeatures && "birthday-glow"
             )}>
               From Idea to Impact:
               <span className="block text-primary">Digital Solutions That Deliver.</span>

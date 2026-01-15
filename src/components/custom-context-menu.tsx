@@ -1,13 +1,12 @@
 'use client';
 
-import { useState, useEffect, useCallback, useRef, useContext } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { Mail, Github, ArrowUp, Linkedin, Briefcase, Send, User, Download, Smartphone, BotMessageSquare, Globe, Brush, FileText, FolderKanban, Gift } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { personalData } from '@/lib/data';
 import { usePathname } from 'next/navigation';
 import { useRouter } from 'next/navigation';
 import { isBirthday } from '@/lib/birthday';
-import { BirthdayContext } from '@/context/birthday-context';
 
 export default function CustomContextMenu() {
   const { toast } = useToast();
@@ -17,8 +16,7 @@ export default function CustomContextMenu() {
   const menuRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
   const router = useRouter();
-  const { birthdayMode } = useContext(BirthdayContext);
-  const showBirthdayFeatures = isBirthday() && birthdayMode;
+  const showBirthdayFeatures = isBirthday();
 
   const handleContextMenu = useCallback((event: MouseEvent) => {
     event.preventDefault();

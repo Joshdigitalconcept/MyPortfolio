@@ -1,8 +1,7 @@
 'use client';
 
-import { useState, useEffect, useContext } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
-import { BirthdayContext } from '@/context/birthday-context';
+import { useState, useEffect } from 'react';
+import { AnimatePresence } from 'framer-motion';
 import { isBirthday } from '@/lib/birthday';
 import {
   AlertDialog,
@@ -19,10 +18,10 @@ import { Button } from '@/components/ui/button';
 
 export default function BirthdayBanner() {
   const [isVisible, setIsVisible] = useState(false);
-  const { birthdayMode } = useContext(BirthdayContext);
+  const showBirthdayFeatures = isBirthday();
 
   useEffect(() => {
-    if (!isBirthday() || !birthdayMode) {
+    if (!showBirthdayFeatures) {
       setIsVisible(false);
       return;
     }
@@ -31,7 +30,7 @@ export default function BirthdayBanner() {
       setIsVisible(true);
       sessionStorage.setItem('birthdayBannerShown', 'true');
     }
-  }, [birthdayMode]);
+  }, [showBirthdayFeatures]);
 
   const handleClose = () => {
     setIsVisible(false);
@@ -39,7 +38,7 @@ export default function BirthdayBanner() {
 
   return (
     <AnimatePresence>
-      {isVisible && birthdayMode && (
+      {isVisible && showBirthdayFeatures && (
           <AlertDialog open={isVisible} onOpenChange={setIsVisible}>
               <AlertDialogContent>
                   <AlertDialogHeader>

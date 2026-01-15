@@ -1,6 +1,5 @@
 'use client';
 
-import { useContext } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { journey } from '@/lib/data.tsx';
 import { Badge } from '../ui/badge';
@@ -9,7 +8,6 @@ import { ArrowRight, Star } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '../ui/button';
 import { isBirthday } from '@/lib/birthday';
-import { BirthdayContext } from '@/context/birthday-context';
 
 function Curve({ direction }: { direction: 'left' | 'right' }) {
   return (
@@ -38,8 +36,7 @@ function TimelineNode() {
 }
 
 export default function Experience() {
-  const { birthdayMode } = useContext(BirthdayContext);
-  const showBirthdayHighlight = isBirthday() && birthdayMode;
+  const showBirthdayHighlight = isBirthday();
 
   return (
     <section id="experience" className={cn("relative", showBirthdayHighlight ? "bg-secondary" : "bg-background")}>

@@ -176,6 +176,15 @@
     z-index: -1;
   }
 
+  .secret-code-display {
+    @apply fixed top-4 left-1/2 -translate-x-1/2 z-[10002] px-4 py-2 bg-background/80 backdrop-blur-sm rounded-lg shadow-lg text-lg font-code tracking-widest border border-primary/20;
+    animation: secret-code-fade-in 0.3s ease-out;
+  }
+
+  @keyframes secret-code-fade-in {
+      from { opacity: 0; transform: translate(-50%, -10px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+  }
 
   @media print {
     body {

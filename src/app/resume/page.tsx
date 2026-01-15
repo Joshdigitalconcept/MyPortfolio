@@ -1,6 +1,5 @@
 'use client';
 
-import { useState, useEffect, useContext } from 'react';
 import Link from 'next/link';
 import {
   ArrowLeft,
@@ -26,7 +25,6 @@ import { personalData } from '@/lib/data';
 import { Separator } from '@/components/ui/separator';
 import { isBirthday } from '@/lib/birthday';
 import { cn } from '@/lib/utils';
-import { BirthdayContext } from '@/context/birthday-context';
 
 const Section: React.FC<{ title: string; icon: React.ReactNode; children: React.ReactNode; className?: string }> = ({ title, icon, children, className }) => (
   <section className={`py-6 print:py-4 ${className}`}>
@@ -48,7 +46,7 @@ const SkillsSection: React.FC<{ title: string; skills: string[] }> = ({ title, s
 );
 
 export default function ResumePage() {
-  const { birthdayMode } = useContext(BirthdayContext);
+  const showBirthdayFeatures = isBirthday();
 
   const cvLink = "https://docs.google.com/document/d/e/2PACX-1vTtKmtIDzksePJUVDEPDT0KkQTZxftrMv-OCMTQ3LVkzc7Trz7quIULoS-eMOwaOPGL5litOz_LwGxV/pub";
 
@@ -76,7 +74,7 @@ export default function ResumePage() {
             <div className="text-center md:text-left">
               <h1 className={cn(
                 "text-4xl md:text-5xl font-extrabold text-primary font-headline tracking-tight",
-                isBirthday() && birthdayMode && "birthday-glow"
+                showBirthdayFeatures && "birthday-glow"
               )}>FASINU JOSHUA</h1>
               <p className="text-xl text-muted-foreground mt-1">Mid Flutter Developer</p>
             </div>

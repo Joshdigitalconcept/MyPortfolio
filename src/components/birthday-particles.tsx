@@ -1,8 +1,7 @@
 'use client';
 
-import { useState, useEffect, useContext } from 'react';
+import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { BirthdayContext } from '@/context/birthday-context';
 import { isBirthday } from '@/lib/birthday';
 
 const NUM_PARTICLES = 30; // Increased particle count
@@ -53,13 +52,12 @@ const Particle = () => {
 
 export default function BirthdayParticles() {
     const [isClient, setIsClient] = useState(false);
-    const { birthdayMode } = useContext(BirthdayContext);
 
     useEffect(() => {
         setIsClient(true);
     }, []);
 
-    if (!isClient || !isBirthday() || !birthdayMode) {
+    if (!isClient || !isBirthday()) {
         return null;
     }
 

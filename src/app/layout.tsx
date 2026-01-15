@@ -1,6 +1,5 @@
 import type {Metadata} from 'next';
 import './globals.css';
-import { BirthdayProvider } from '@/context/birthday-context';
 import ClientLayout from './client-layout';
 import Script from 'next/script';
 
@@ -58,11 +57,9 @@ export default function RootLayout({
           `}
         </Script>
       </head>
-      <BirthdayProvider>
-        <ClientLayout>
-            {children}
-        </ClientLayout>
-      </BirthdayProvider>
+      <ClientLayout>
+          {children}
+      </ClientLayout>
     </html>
   );
 }
