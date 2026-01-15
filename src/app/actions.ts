@@ -76,3 +76,56 @@ export async function submitContactForm(
     };
   }
 }
+
+const feedbackSchema = z.object({
+    feedback: z.string().min(10, { message: 'Feedback must be at least 10 characters.' }),
+    name: z.string().optional(),
+});
+
+export async function submitFeedbackForm(
+  prevState: FormState,
+  formData: FormData
+): Promise<FormState> {
+  const validatedFields = feedbackSchema.safeParse({
+    feedback: formData.get('feedback'),
+    name: formData.get('name'),
+  });
+
+  if (!validatedFields.success) {
+    return {
+      errors: validatedFields.error.flatten().fieldErrors as any,
+      message: 'Please check your input and try again.',
+      success: false,
+    };
+  }
+
+  const { name, feedback } = validatedFields.data;
+
+  try {
+    // Here you would typically save the feedback to a database.
+    // For now, we'll just log it to the console.
+    console.log('New Feedback Received:');
+    console.log('Name:', name || 'Anonymous');
+    console.log('Feedback:', feedback);
+
+    // This would be the Firebase integration:
+    // await addDoc(collection(db, 'feedback'), {
+    //   name: name || 'Anonymous',
+    //   feedback,
+    //   timestamp: serverTimestamp(),
+    // });
+
+    return {
+      message: 'Thank you for your feedback!',
+      success: true,
+      errors: null,
+    };
+  } catch (error) {
+    console.error('Error submitting feedback:', error);
+    return {
+      message: 'An unexpected error occurred. Please try again later.',
+      success: false,
+      errors: null,
+    };
+  }
+}

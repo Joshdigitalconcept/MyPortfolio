@@ -4,6 +4,7 @@ import { Toaster } from "@/components/ui/toaster"
 import CustomCursor from '@/components/custom-cursor';
 import CustomContextMenu from '@/components/custom-context-menu';
 import Script from 'next/script';
+import Feedback from '@/components/feedback';
 
 export const metadata: Metadata = {
   title: 'Josh Digital Concept | Digital Product Specialist',
@@ -63,6 +64,7 @@ export default function RootLayout({
         <CustomContextMenu />
         {children}
         <Toaster />
+        <Feedback />
       </body>
     </html>
   );
