@@ -5,40 +5,50 @@ import { motion } from 'framer-motion';
 import { BirthdayContext } from '@/context/birthday-context';
 import { isBirthday } from '@/lib/birthday';
 
-const NUM_PARTICLES = 20;
+const NUM_PARTICLES = 30; // Increased particle count
+const a_day_in_the_life = [
+    'hsl(var(--chart-1))',
+    'hsl(var(--chart-2))',
+    'hsl(var(--chart-3))',
+    'hsl(var(--chart-4))',
+    'hsl(var(--chart-5))',
+    'hsl(var(--primary))'
+];
 
-const Particle = ({ id }: { id: number }) => {
-  const [size] = useState(Math.random() * 25 + 15);
-  const [initialX] = useState(Math.random() * 100);
-  const [initialY] = useState(Math.random() * 100);
-  const [duration] = useState(Math.random() * 15 + 10);
-  const [delay] = useState(Math.random() * 5);
-  const [opacity] = useState(Math.random() * 0.5 + 0.3);
+const Particle = () => {
+    const [size] = useState(Math.random() * 15 + 10);
+    const [initialX] = useState(Math.random() * 100);
+    const [duration] = useState(Math.random() * 10 + 8);
+    const [delay] = useState(Math.random() * 10);
+    const [color] = useState(a_day_in_the_life[Math.floor(Math.random() * a_day_in_the_life.length)]);
+    const [borderRadius] = useState(`${Math.random() * 40 + 10}% ${Math.random() * 40 + 10}%`);
 
-  return (
-    <motion.div
-      className="particle"
-      style={{
-        width: size,
-        height: size,
-        left: `${initialX}vw`,
-        top: `${initialY}vh`,
-        opacity: 0,
-      }}
-      animate={{
-        y: ['0vh', '-100vh', '0vh'],
-        x: ['0vw', `${Math.random() * 20 - 10}vw`, '0vw'],
-        opacity: [0, opacity, 0],
-      }}
-      transition={{
-        duration,
-        delay,
-        repeat: Infinity,
-        repeatType: 'loop',
-        ease: 'linear',
-      }}
-    />
-  );
+    return (
+        <motion.div
+            className="particle"
+            style={{
+                width: size,
+                height: size,
+                left: `${initialX}vw`,
+                top: '110vh', // Start from below the viewport
+                backgroundColor: color,
+                borderRadius,
+            }}
+            animate={{
+                y: '-120vh', // Animate to above the viewport
+                x: `${Math.random() * 20 - 10}vw`,
+                rotate: Math.random() * 360,
+                opacity: [0, 1, 1, 0],
+            }}
+            transition={{
+                duration,
+                delay,
+                repeat: Infinity,
+                repeatType: 'loop',
+                ease: 'linear',
+            }}
+        />
+    );
 };
 
 export default function BirthdayParticles() {
@@ -53,11 +63,11 @@ export default function BirthdayParticles() {
         return null;
     }
 
-  return (
-    <div className="fixed inset-0 pointer-events-none z-0">
-      {Array.from({ length: NUM_PARTICLES }).map((_, i) => (
-        <Particle key={i} id={i} />
-      ))}
-    </div>
-  );
+    return (
+        <div className="fixed inset-0 pointer-events-none z-[-1]">
+            {Array.from({ length: NUM_PARTICLES }).map((_, i) => (
+                <Particle key={i} />
+            ))}
+        </div>
+    );
 }

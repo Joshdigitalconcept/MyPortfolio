@@ -171,8 +171,7 @@
 
   .particle {
     position: fixed;
-    border-radius: 50%;
-    background-color: hsl(var(--primary));
+    opacity: 0.7;
     pointer-events: none;
     z-index: -1;
   }
@@ -209,5 +208,3 @@
     }
   }
 }
-
-    

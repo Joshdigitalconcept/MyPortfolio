@@ -1,17 +1,8 @@
 import type {Metadata} from 'next';
 import './globals.css';
-import { Toaster } from "@/components/ui/toaster"
-import CustomCursor from '@/components/custom-cursor';
-import CustomContextMenu from '@/components/custom-context-menu';
-import Script from 'next/script';
-import Feedback from '@/components/feedback';
-import BirthdayBanner from '@/components/birthday-banner';
-import BirthdayParticles from '@/components/birthday-particles';
-import { isBirthday } from '@/lib/birthday';
-import { BirthdayProvider, BirthdayContext } from '@/context/birthday-context';
-import { useContext } from 'react';
-import { cn } from '@/lib/utils';
+import { BirthdayProvider } from '@/context/birthday-context';
 import ClientLayout from './client-layout';
+import Script from 'next/script';
 
 export const metadata: Metadata = {
   title: 'Josh Digital Concept | Digital Product Specialist',
