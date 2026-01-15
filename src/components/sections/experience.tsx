@@ -42,7 +42,7 @@ export default function Experience() {
   const showBirthdayHighlight = isBirthday() && birthdayMode;
 
   return (
-    <section id="experience" className="bg-secondary relative">
+    <section id="experience" className={cn("relative", showBirthdayHighlight ? "bg-secondary" : "bg-background")}>
        {showBirthdayHighlight && (
           <div className="absolute inset-0 animated-gradient -z-10 opacity-20" />
        )}
