@@ -6,6 +6,7 @@ import CustomContextMenu from '@/components/custom-context-menu';
 import Script from 'next/script';
 import Feedback from '@/components/feedback';
 import BirthdayBanner from '@/components/birthday-banner';
+import BirthdayParticles from '@/components/birthday-particles';
 import { isBirthday } from '@/lib/birthday';
 
 export const metadata: Metadata = {
@@ -64,7 +65,12 @@ export default function RootLayout({
         </Script>
       </head>
       <body className="font-body antialiased">
-        {showBirthdayFeatures && <BirthdayBanner />}
+        {showBirthdayFeatures && (
+          <>
+            <BirthdayBanner />
+            <BirthdayParticles />
+          </>
+        )}
         <CustomCursor />
         <CustomContextMenu />
         {children}

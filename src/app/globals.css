@@ -157,6 +157,14 @@
     }
   }
 
+  .particle {
+    position: fixed;
+    border-radius: 50%;
+    background-color: hsl(var(--primary));
+    pointer-events: none;
+    z-index: -1;
+  }
+
 
   @media print {
     body {
