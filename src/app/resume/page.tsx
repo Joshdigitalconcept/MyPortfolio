@@ -1,5 +1,6 @@
 'use client';
 
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import {
   ArrowLeft,
@@ -23,7 +24,8 @@ import { Badge } from '@/components/ui/badge';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { personalData } from '@/lib/data';
 import { Separator } from '@/components/ui/separator';
-
+import { isBirthday } from '@/lib/birthday';
+import { cn } from '@/lib/utils';
 
 const Section: React.FC<{ title: string; icon: React.ReactNode; children: React.ReactNode; className?: string }> = ({ title, icon, children, className }) => (
   <section className={`py-6 print:py-4 ${className}`}>
@@ -45,6 +47,11 @@ const SkillsSection: React.FC<{ title: string; skills: string[] }> = ({ title, s
 );
 
 export default function ResumePage() {
+  const [showBirthdayGlow, setShowBirthdayGlow] = useState(false);
+
+  useEffect(() => {
+    setShowBirthdayGlow(isBirthday());
+  }, []);
 
   const cvLink = "https://docs.google.com/document/d/e/2PACX-1vTtKmtIDzksePJUVDEPDT0KkQTZxftrMv-OCMTQ3LVkzc7Trz7quIULoS-eMOwaOPGL5litOz_LwGxV/pub";
 
@@ -70,7 +77,10 @@ export default function ResumePage() {
           {/* Header */}
           <header className="flex flex-col md:flex-row items-start md:items-center justify-between">
             <div className="text-center md:text-left">
-              <h1 className="text-4xl md:text-5xl font-extrabold text-primary font-headline tracking-tight">FASINU JOSHUA</h1>
+              <h1 className={cn(
+                "text-4xl md:text-5xl font-extrabold text-primary font-headline tracking-tight",
+                showBirthdayGlow && "birthday-glow"
+              )}>FASINU JOSHUA</h1>
               <p className="text-xl text-muted-foreground mt-1">Mid Flutter Developer</p>
             </div>
              <div className="w-full md:w-auto mt-6 md:mt-0">

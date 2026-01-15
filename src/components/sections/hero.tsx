@@ -8,6 +8,8 @@ import { Card } from '@/components/ui/card';
 import { ArrowRight, LoaderCircle } from 'lucide-react';
 import { personalData } from '@/lib/data.tsx';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { isBirthday } from '@/lib/birthday';
+import { cn } from '@/lib/utils';
 
 const profileImage = PlaceHolderImages.find(p => p.id === 'profile');
 const dynamicWords = ["apps", "websites", "AI chatbots", "compelling brands"];
@@ -17,6 +19,11 @@ export default function Hero() {
   const [wordIndex, setWordIndex] = useState(0);
   const [text, setText] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
+  const [showBirthdayGlow, setShowBirthdayGlow] = useState(false);
+
+  useEffect(() => {
+    setShowBirthdayGlow(isBirthday());
+  }, []);
 
   useEffect(() => {
     const typingSpeed = 150;
@@ -52,7 +59,10 @@ export default function Hero() {
       <div className="container mx-auto px-4 py-20 md:py-28">
         <div className="grid md:grid-cols-2 gap-12 items-center">
           <div className="space-y-6 text-center md:text-left">
-            <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight font-headline">
+            <h1 className={cn(
+              "text-4xl md:text-6xl font-extrabold tracking-tight font-headline",
+              showBirthdayGlow && "birthday-glow"
+            )}>
               From Idea to Impact:
               <span className="block text-primary">Digital Solutions That Deliver.</span>
             </h1>
