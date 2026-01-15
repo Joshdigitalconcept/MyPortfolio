@@ -72,10 +72,13 @@ export default function ResumePage() {
           {/* Header */}
           <header className="flex flex-col md:flex-row items-start md:items-center justify-between">
             <div className="text-center md:text-left">
-              <h1 className={cn(
-                "text-4xl md:text-5xl font-extrabold text-primary font-headline tracking-tight",
-                showBirthdayFeatures && "birthday-glow"
-              )}>FASINU JOSHUA</h1>
+              <div className="flex flex-col sm:flex-row items-center gap-4">
+                  <h1 className={cn(
+                    "text-4xl md:text-5xl font-extrabold text-primary font-headline tracking-tight",
+                    showBirthdayFeatures && "birthday-glow"
+                  )}>FASINU JOSHUA</h1>
+                  {showBirthdayFeatures && <Badge className="animated-gradient text-primary-foreground">🎉 Updated on my birthday</Badge>}
+              </div>
               <p className="text-xl text-muted-foreground mt-1">Mid Flutter Developer</p>
             </div>
              <div className="w-full md:w-auto mt-6 md:mt-0">

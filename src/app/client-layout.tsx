@@ -73,6 +73,7 @@ export default function ClientLayout({
     useEffect(() => {
         if (showBirthdayFeatures) {
             document.body.classList.add('birthday-mode-active');
+            console.log("🎉 It’s my birthday today. Thanks for checking my work!");
         } else {
             document.body.classList.remove('birthday-mode-active');
         }
