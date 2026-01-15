@@ -1,19 +1,26 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useContext } from 'react';
 import { X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { BirthdayContext } from '@/context/birthday-context';
+import { isBirthday } from '@/lib/birthday';
+
 
 export default function BirthdayBanner() {
   const [isVisible, setIsVisible] = useState(false);
+  const { birthdayMode } = useContext(BirthdayContext);
 
   useEffect(() => {
-    // Show the banner only once per session
+    if (!isBirthday() || !birthdayMode) {
+      setIsVisible(false);
+      return;
+    }
     const bannerShown = sessionStorage.getItem('birthdayBannerShown');
     if (!bannerShown) {
       setIsVisible(true);
     }
-  }, []);
+  }, [birthdayMode]);
 
   const handleClose = () => {
     setIsVisible(false);
@@ -22,7 +29,7 @@ export default function BirthdayBanner() {
 
   return (
     <AnimatePresence>
-      {isVisible && (
+      {isVisible && birthdayMode && (
         <motion.div
           initial={{ opacity: 0, height: 0 }}
           animate={{ opacity: 1, height: 'auto' }}

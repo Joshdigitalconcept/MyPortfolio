@@ -8,6 +8,10 @@ import Feedback from '@/components/feedback';
 import BirthdayBanner from '@/components/birthday-banner';
 import BirthdayParticles from '@/components/birthday-particles';
 import { isBirthday } from '@/lib/birthday';
+import { BirthdayProvider, BirthdayContext } from '@/context/birthday-context';
+import { useContext } from 'react';
+import { cn } from '@/lib/utils';
+import ClientLayout from './client-layout';
 
 export const metadata: Metadata = {
   title: 'Josh Digital Concept | Digital Product Specialist',
@@ -41,7 +45,6 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const showBirthdayFeatures = isBirthday();
 
   return (
     <html lang="en" className="!scroll-smooth custom-cursor">
@@ -64,19 +67,11 @@ export default function RootLayout({
           `}
         </Script>
       </head>
-      <body className="font-body antialiased">
-        {showBirthdayFeatures && (
-          <>
-            <BirthdayBanner />
-            <BirthdayParticles />
-          </>
-        )}
-        <CustomCursor />
-        <CustomContextMenu />
-        {children}
-        <Toaster />
-        <Feedback />
-      </body>
+      <BirthdayProvider>
+        <ClientLayout>
+            {children}
+        </ClientLayout>
+      </BirthdayProvider>
     </html>
   );
 }

@@ -72,6 +72,18 @@
   section {
     @apply py-12 md:py-20;
   }
+
+  body.birthday-mode-active {
+    background-image: linear-gradient(
+      -45deg,
+      hsl(var(--background)),
+      hsl(var(--secondary)),
+      hsl(var(--muted)),
+      hsl(var(--background))
+    );
+    background-size: 400% 400%;
+    animation: gradient 25s ease infinite;
+  }
 }
 
 @layer utilities {

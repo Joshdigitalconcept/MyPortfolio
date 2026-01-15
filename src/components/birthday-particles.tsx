@@ -1,17 +1,19 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useContext } from 'react';
 import { motion } from 'framer-motion';
+import { BirthdayContext } from '@/context/birthday-context';
+import { isBirthday } from '@/lib/birthday';
 
 const NUM_PARTICLES = 20;
 
 const Particle = ({ id }: { id: number }) => {
-  const [size] = useState(Math.random() * 15 + 10);
+  const [size] = useState(Math.random() * 25 + 15);
   const [initialX] = useState(Math.random() * 100);
   const [initialY] = useState(Math.random() * 100);
   const [duration] = useState(Math.random() * 15 + 10);
   const [delay] = useState(Math.random() * 5);
-  const [opacity] = useState(Math.random() * 0.5 + 0.2);
+  const [opacity] = useState(Math.random() * 0.5 + 0.3);
 
   return (
     <motion.div
@@ -41,12 +43,13 @@ const Particle = ({ id }: { id: number }) => {
 
 export default function BirthdayParticles() {
     const [isClient, setIsClient] = useState(false);
+    const { birthdayMode } = useContext(BirthdayContext);
 
     useEffect(() => {
         setIsClient(true);
     }, []);
 
-    if (!isClient) {
+    if (!isClient || !isBirthday() || !birthdayMode) {
         return null;
     }
 
