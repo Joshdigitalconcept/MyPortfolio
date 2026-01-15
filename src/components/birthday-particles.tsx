@@ -6,12 +6,12 @@ import { motion } from 'framer-motion';
 const NUM_PARTICLES = 20;
 
 const Particle = ({ id }: { id: number }) => {
-  const [size] = useState(Math.random() * 8 + 4);
+  const [size] = useState(Math.random() * 15 + 10);
   const [initialX] = useState(Math.random() * 100);
   const [initialY] = useState(Math.random() * 100);
   const [duration] = useState(Math.random() * 15 + 10);
   const [delay] = useState(Math.random() * 5);
-  const [opacity] = useState(Math.random() * 0.4 + 0.1);
+  const [opacity] = useState(Math.random() * 0.5 + 0.2);
 
   return (
     <motion.div
