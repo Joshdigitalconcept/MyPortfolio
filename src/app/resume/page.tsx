@@ -47,8 +47,7 @@ const SkillsSection: React.FC<{ title: string; skills: string[] }> = ({ title, s
 
 export default function ResumePage() {
   const showBirthdayFeatures = isBirthday();
-
-  const cvLink = "https://docs.google.com/document/d/e/2PACX-1vTtKmtIDzksePJUVDEPDT0KkQTZxftrMv-OCMTQ3LVkzc7Trz7quIULoS-eMOwaOPGL5litOz_LwGxV/pub";
+  const cvLink = process.env.NEXT_PUBLIC_CV_LINK || "#";
 
   return (
     <div className="min-h-screen bg-background text-foreground print:bg-white">

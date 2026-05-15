@@ -60,9 +60,10 @@ export default function CustomContextMenu() {
     }
   }, [visible, position]);
 
-  const cvLink = "https://docs.google.com/document/d/e/2PACX-1vTtKmtIDzksePJUVDEPDT0KkQTZxftrMv-OCMTQ3LVkzc7Trz7quIULoS-eMOwaOPGL5litOz_LwGxV/pub";
+  const cvLink = process.env.NEXT_PUBLIC_CV_LINK || "#";
 
   const handleOpenLink = (url: string) => {
+    if (url === "#") return;
     window.open(url, '_blank');
   };
 
