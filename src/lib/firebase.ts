@@ -10,20 +10,22 @@ const firebaseConfig = {
   appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
 };
 
-let app: FirebaseApp | null = null;
-let db: Firestore | null = null;
+let app: FirebaseApp | undefined;
+let db: Firestore | undefined;
 
-// Ensure we only initialize Firebase if we have a configuration
-// This prevents errors during build time or when env vars are missing
-if (typeof window !== "undefined" || process.env.NEXT_PUBLIC_FIREBASE_API_KEY) {
-    if (getApps().length > 0) {
-        app = getApp();
-    } else if (firebaseConfig.apiKey) {
-        app = initializeApp(firebaseConfig);
-    }
-
-    if (app) {
+// Initialize Firebase only if the API Key is present.
+// This prevents the "No Firebase App [DEFAULT]" error during builds or missing config.
+if (firebaseConfig.apiKey) {
+    try {
+        if (getApps().length > 0) {
+            app = getApp();
+        } else {
+            app = initializeApp(firebaseConfig);
+        }
         db = getFirestore(app);
+    } catch (error) {
+        // Silently fail or log the error to avoid crashing the app
+        console.warn("Firebase could not be initialized. Check your environment variables.", error);
     }
 }
 
