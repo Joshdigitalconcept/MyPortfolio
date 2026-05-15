@@ -47,8 +47,8 @@ export default function ContactForm({ serviceInquiry }: { serviceInquiry?: strin
 
     if (!serviceId || !templateId || !publicKey) {
       toast({
-        title: 'Error',
-        description: 'Email service is not configured. Please contact the administrator.',
+        title: 'Configuration Missing',
+        description: 'Email service is not yet configured. Please check your environment variables.',
         variant: 'destructive',
       });
       setIsSubmitting(false);
@@ -71,7 +71,7 @@ export default function ContactForm({ serviceInquiry }: { serviceInquiry?: strin
       console.error('EmailJS error:', error);
       toast({
         title: 'Error',
-        description: 'An unexpected error occurred. Please try again later.',
+        description: 'An unexpected error occurred while sending your message. Please try again later.',
         variant: 'destructive',
       });
     } finally {

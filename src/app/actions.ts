@@ -1,10 +1,6 @@
-
 'use server';
 
 import { z } from 'zod';
-// To enable Firebase integration, uncomment the following lines
-// and ensure your Firebase project is configured in src/lib/firebase.ts
-// and environment variables are set.
 import { db } from '@/lib/firebase';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 
@@ -45,22 +41,15 @@ export async function submitContactForm(
   const { name, email, message } = validatedFields.data;
 
   try {
-    // ---- Firebase Integration Start ----
-    // To enable, uncomment the code block below
-    
-    // await addDoc(collection(db, 'contacts'), {
-    //   name,
-    //   email,
-    //   message,
-    //   timestamp: serverTimestamp(),
-    // });
-    
-    // For demonstration purposes, we'll just log to the console.
-    console.log('Form submitted successfully and saved to Firestore:');
-    console.log('Name:', name);
-    console.log('Email:', email);
-    console.log('Message:', message);
-    // ---- Firebase Integration End ----
+    // Save to Firestore if database is available
+    if (db) {
+        await addDoc(collection(db, 'contacts'), {
+          name,
+          email,
+          message,
+          timestamp: serverTimestamp(),
+        });
+    }
 
     return {
       message: 'Thank you! Your message has been sent successfully.',
@@ -70,7 +59,7 @@ export async function submitContactForm(
   } catch (error) {
     console.error('Error submitting form:', error);
     return {
-      message: 'An unexpected error occurred. Please try again later.',
+      message: 'An unexpected error occurred while saving your message.',
       success: false,
       errors: null,
     };
@@ -102,18 +91,13 @@ export async function submitFeedbackForm(
   const { name, feedback } = validatedFields.data;
 
   try {
-    // Here you would typically save the feedback to a database.
-    // For now, we'll just log it to the console.
-    console.log('New Feedback Received:');
-    console.log('Name:', name || 'Anonymous');
-    console.log('Feedback:', feedback);
-
-    // This would be the Firebase integration:
-    // await addDoc(collection(db, 'feedback'), {
-    //   name: name || 'Anonymous',
-    //   feedback,
-    //   timestamp: serverTimestamp(),
-    // });
+    if (db) {
+        await addDoc(collection(db, 'feedback'), {
+          name: name || 'Anonymous',
+          feedback,
+          timestamp: serverTimestamp(),
+        });
+    }
 
     return {
       message: 'Thank you for your feedback!',
@@ -123,7 +107,7 @@ export async function submitFeedbackForm(
   } catch (error) {
     console.error('Error submitting feedback:', error);
     return {
-      message: 'An unexpected error occurred. Please try again later.',
+      message: 'An unexpected error occurred while saving your feedback.',
       success: false,
       errors: null,
     };

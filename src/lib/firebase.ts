@@ -1,16 +1,5 @@
-// To use Firebase services, you'll need to set up a project in the Firebase console.
-// 1. Create a Firebase project at https://console.firebase.google.com/
-// 2. In your project, go to Project settings > General, and register a new web app.
-// 3. Copy the firebaseConfig object provided.
-// 4. Create a .env.local file in the root of your project.
-// 5. Add your Firebase config values to .env.local, prefixed with NEXT_PUBLIC_.
-//    For example:
-//    NEXT_PUBLIC_FIREBASE_API_KEY="your-api-key"
-//    NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN="your-auth-domain"
-//    ...and so on for all keys.
-
-import { initializeApp, getApps, getApp } from "firebase/app";
-import { getFirestore } from "firebase/firestore";
+import { initializeApp, getApps, getApp, FirebaseApp } from "firebase/app";
+import { getFirestore, Firestore } from "firebase/firestore";
 
 const firebaseConfig = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
@@ -21,8 +10,21 @@ const firebaseConfig = {
   appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
 };
 
-// Initialize Firebase
-const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
-const db = getFirestore(app);
+let app: FirebaseApp | null = null;
+let db: Firestore | null = null;
+
+// Ensure we only initialize Firebase if we have a configuration
+// This prevents errors during build time or when env vars are missing
+if (typeof window !== "undefined" || process.env.NEXT_PUBLIC_FIREBASE_API_KEY) {
+    if (getApps().length > 0) {
+        app = getApp();
+    } else if (firebaseConfig.apiKey) {
+        app = initializeApp(firebaseConfig);
+    }
+
+    if (app) {
+        db = getFirestore(app);
+    }
+}
 
 export { db, app };
