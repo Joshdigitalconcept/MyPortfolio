@@ -13,10 +13,12 @@ export default function CustomCursor() {
     };
 
     const handleMouseOver = (e: MouseEvent) => {
+      const target = e.target as HTMLElement;
       if (
-        (e.target instanceof HTMLAnchorElement) ||
-        (e.target instanceof HTMLButtonElement) ||
-        (e.target instanceof SVGElement && e.target.closest('button, a'))
+        target.closest('button') || 
+        target.closest('a') || 
+        target.closest('[role="button"]') ||
+        target.style.cursor === 'pointer'
       ) {
         setIsHovering(true);
       } else {
@@ -24,8 +26,8 @@ export default function CustomCursor() {
       }
     };
 
-    window.addEventListener('mousemove', updatePosition);
-    document.addEventListener('mouseover', handleMouseOver);
+    window.addEventListener('mousemove', updatePosition, { passive: true });
+    document.addEventListener('mouseover', handleMouseOver, { passive: true });
 
     return () => {
       window.removeEventListener('mousemove', updatePosition);

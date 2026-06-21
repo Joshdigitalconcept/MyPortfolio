@@ -82,7 +82,7 @@ export default function ClientLayout({
     return (
         <body className="font-body antialiased">
             {displayInput && (
-                <div className="secret-code-display">
+                <div className="secret-code-display pointer-events-none">
                     {displayInput}
                 </div>
             )}
