@@ -12,7 +12,7 @@ import { Card, CardHeader, CardTitle, CardContent, CardFooter } from '@/componen
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { Badge } from '@/components/ui/badge';
-import { ArrowLeft, Save, Plus, X, LoaderCircle } from 'lucide-react';
+import { ArrowLeft, Save, Plus, X, LoaderCircle, Upload, Image as ImageIcon } from 'lucide-react';
 import Link from 'next/link';
 
 export default function EditProjectPage() {
@@ -35,6 +35,7 @@ export default function EditProjectPage() {
     description: '',
     github: '',
     live: '',
+    imageUrl: '',
   });
   
   const [techInput, setTechInput] = useState('');
@@ -42,6 +43,7 @@ export default function EditProjectPage() {
   const [featureInput, setFeatureInput] = useState('');
   const [features, setFeatures] = useState<string[]>([]);
   const [isSaving, setIsSaving] = useState(false);
+  const [isUploading, setIsUploading] = useState(false);
 
   useEffect(() => {
     if (!authLoading && !user) router.push('/admin/login');
@@ -55,11 +57,45 @@ export default function EditProjectPage() {
         description: project.description || '',
         github: project.links?.github || project.github || '',
         live: project.links?.live || project.live || '',
+        imageUrl: project.imageUrl || '',
       });
       setTechStack(project.techStack || []);
       setFeatures(project.features || []);
     }
   }, [project]);
+
+  const uploadImage = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    const apiKey = process.env.NEXT_PUBLIC_IMGBB_API_KEY;
+
+    if (!file || !apiKey) {
+      if (!apiKey) toast({ title: 'Error', description: 'ImgBB API key is missing.', variant: 'destructive' });
+      return;
+    }
+
+    setIsUploading(true);
+    const data = new FormData();
+    data.append('image', file);
+
+    try {
+      const response = await fetch(`https://api.imgbb.com/1/upload?key=${apiKey}`, {
+        method: 'POST',
+        body: data,
+      });
+      const result = await response.json();
+      if (result.success) {
+        setFormData({ ...formData, imageUrl: result.data.url });
+        toast({ title: 'Image Uploaded', description: 'The cover image has been updated.' });
+      } else {
+        throw new Error(result.error?.message || 'Upload failed');
+      }
+    } catch (error) {
+      console.error(error);
+      toast({ title: 'Upload Failed', description: 'Could not upload image to ImgBB.', variant: 'destructive' });
+    } finally {
+      setIsUploading(false);
+    }
+  };
 
   const addTech = () => {
     if (techInput.trim() && !techStack.includes(techInput.trim())) {
@@ -140,6 +176,35 @@ export default function EditProjectPage() {
                 </div>
               </div>
 
+              {/* Image Upload */}
+              <div className="space-y-4">
+                <Label>Cover Image</Label>
+                <div className="flex flex-col md:flex-row gap-4 items-start md:items-center">
+                  <div className="relative w-full md:w-48 h-32 rounded-lg border-2 border-dashed border-primary/20 flex items-center justify-center bg-muted/30 overflow-hidden">
+                    {formData.imageUrl ? (
+                      <img src={formData.imageUrl} alt="Preview" className="w-full h-full object-cover" />
+                    ) : (
+                      <ImageIcon className="w-8 h-8 text-muted-foreground" />
+                    )}
+                    {isUploading && (
+                      <div className="absolute inset-0 bg-background/50 flex items-center justify-center">
+                        <LoaderCircle className="w-6 h-6 animate-spin text-primary" />
+                      </div>
+                    )}
+                  </div>
+                  <div className="flex-1 w-full space-y-2">
+                    <Input 
+                      type="file" 
+                      accept="image/*" 
+                      onChange={uploadImage} 
+                      className="cursor-pointer"
+                      disabled={isUploading}
+                    />
+                    <p className="text-xs text-muted-foreground">Update via ImgBB. Max file size: 32MB.</p>
+                  </div>
+                </div>
+              </div>
+
               <div className="space-y-2">
                 <Label htmlFor="description">Full Description</Label>
                 <Textarea 
@@ -214,7 +279,7 @@ export default function EditProjectPage() {
               </div>
             </CardContent>
             <CardFooter>
-              <Button type="submit" className="w-full md:w-auto" disabled={isSaving}>
+              <Button type="submit" className="w-full md:w-auto" disabled={isSaving || isUploading}>
                 {isSaving ? <LoaderCircle className="mr-2 h-4 w-4 animate-spin" /> : <Save className="mr-2 h-4 w-4" />}
                 Save Changes
               </Button>

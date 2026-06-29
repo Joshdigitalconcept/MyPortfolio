@@ -11,6 +11,7 @@
         "description": { "type": "string", "description": "Detailed description of the project." },
         "techStack": { "type": "array", "items": { "type": "string" }, "description": "List of technologies used." },
         "features": { "type": "array", "items": { "type": "string" }, "description": "Key features of the project." },
+        "imageUrl": { "type": "string", "format": "uri", "description": "The URL of the project's cover image." },
         "links": {
           "type": "object",
           "properties": {

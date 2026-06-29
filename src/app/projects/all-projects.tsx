@@ -64,7 +64,10 @@ export default function AllProjects() {
       isDynamic: true,
       links: { github: p.github, live: p.live }
     }));
-    return [...dynamic, ...staticProjects.map(p => ({ ...p, isDynamic: false }))];
+    // Merge database projects with code-based projects, removing duplicates by title
+    const combined = [...dynamic, ...staticProjects.map(p => ({ ...p, isDynamic: false }))];
+    const unique = Array.from(new Map(combined.map(item => [item.title, item])).values());
+    return unique;
   }, [dynamicProjects]);
 
   const categories = useMemo(() => {
@@ -102,19 +105,23 @@ export default function AllProjects() {
       </div>
 
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {filteredProjects.map((project) => {
+        {filteredProjects.map((project: any) => {
           const projectImages = PlaceHolderImages.filter(p => p.id.startsWith(project.id));
+          const displayImage = project.imageUrl || (projectImages.length > 0 ? projectImages[0].imageUrl : null);
+          const imageHint = projectImages.length > 0 ? projectImages[0].imageHint : "project thumbnail";
+
           return (
-            <Card key={project.id + (project.isDynamic ? '-dyn' : '-stat')} className="flex flex-col overflow-hidden group">
+            <Card key={project.id || project.title} className="flex flex-col overflow-hidden group">
               <div className="relative h-48 w-full overflow-hidden bg-muted">
-                {projectImages.length > 0 ? (
-                  <Image
-                    src={projectImages[0].imageUrl}
-                    alt={project.title}
-                    fill
-                    className="object-cover transition-transform duration-300 group-hover:scale-105"
-                    data-ai-hint={projectImages[0].imageHint}
-                  />
+                {displayImage ? (
+                  <div className="relative w-full h-full">
+                    <img
+                      src={displayImage}
+                      alt={project.title}
+                      className="object-cover w-full h-full transition-transform duration-300 group-hover:scale-105"
+                      data-ai-hint={imageHint}
+                    />
+                  </div>
                 ) : (
                   <div className="w-full h-full flex items-center justify-center text-muted-foreground/50">
                     <LayoutDashboard className="w-12 h-12" />
@@ -131,12 +138,12 @@ export default function AllProjects() {
                 </div>
               </CardHeader>
               <CardContent className="flex-grow">
-                <CardDescription>{project.description}</CardDescription>
+                <CardDescription className="line-clamp-4">{project.description}</CardDescription>
                 {project.features && project.features.length > 0 && (
                   <>
                     <h4 className="font-semibold mt-4 mb-2">Key Features:</h4>
                     <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
-                        {project.features.map((feature: string) => <li key={feature}>{feature}</li>)}
+                        {project.features.slice(0, 3).map((feature: string) => <li key={feature}>{feature}</li>)}
                     </ul>
                   </>
                 )}
