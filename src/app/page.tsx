@@ -15,6 +15,7 @@ export default async function Page({
 }: { 
   searchParams: Promise<{ service?: string }> 
 }) {
+  // Correctly awaiting searchParams for Next.js 15
   const params = await searchParams;
   const serviceInquiry = params.service;
 

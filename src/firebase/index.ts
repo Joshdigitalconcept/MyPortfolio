@@ -11,32 +11,20 @@ export function initializeFirebase(): {
 } {
   const config = getFirebaseConfig();
   
+  // If config is missing, return nulls instead of throwing errors
   if (!config) {
+    console.warn('Firebase configuration missing. Check your environment variables.');
     return { firebaseApp: null, firestore: null, auth: null };
   }
 
   try {
     const firebaseApp = getApps().length > 0 ? getApp() : initializeApp(config);
-    
-    let firestore: Firestore | null = null;
-    try {
-      firestore = getFirestore(firebaseApp);
-    } catch (e) {
-      console.warn('Firestore initialization skipped:', e);
-    }
-
-    let auth: Auth | null = null;
-    try {
-      auth = getAuth(firebaseApp);
-    } catch (e) {
-      console.warn('Auth initialization skipped:', e);
-    }
+    const firestore = getFirestore(firebaseApp);
+    const auth = getAuth(firebaseApp);
 
     return { firebaseApp, firestore, auth };
   } catch (error) {
-    // We catch the error but don't re-throw it to prevent crashing the whole app
-    // if configuration is present but invalid (e.g. during dev/build).
-    console.warn('Firebase initialization error caught:', error);
+    console.error('Firebase initialization error:', error);
     return { firebaseApp: null, firestore: null, auth: null };
   }
 }
