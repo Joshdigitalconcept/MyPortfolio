@@ -17,12 +17,26 @@ export function initializeFirebase(): {
 
   try {
     const firebaseApp = getApps().length > 0 ? getApp() : initializeApp(config);
-    const firestore = getFirestore(firebaseApp);
-    const auth = getAuth(firebaseApp);
+    
+    let firestore: Firestore | null = null;
+    try {
+      firestore = getFirestore(firebaseApp);
+    } catch (e) {
+      console.warn('Firestore initialization skipped:', e);
+    }
+
+    let auth: Auth | null = null;
+    try {
+      auth = getAuth(firebaseApp);
+    } catch (e) {
+      console.warn('Auth initialization skipped:', e);
+    }
 
     return { firebaseApp, firestore, auth };
   } catch (error) {
-    console.error('Firebase initialization error:', error);
+    // We catch the error but don't re-throw it to prevent crashing the whole app
+    // if configuration is present but invalid (e.g. during dev/build).
+    console.warn('Firebase initialization error caught:', error);
     return { firebaseApp: null, firestore: null, auth: null };
   }
 }
