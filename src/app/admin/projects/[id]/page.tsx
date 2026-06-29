@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useEffect, useMemo } from 'react';
@@ -13,7 +12,23 @@ import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { Badge } from '@/components/ui/badge';
 import { ArrowLeft, Save, Plus, X, LoaderCircle, Upload, Image as ImageIcon } from 'lucide-react';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import Link from 'next/link';
+
+const CATEGORIES = [
+  'Mobile App',
+  'Website',
+  'AI/Chatbot',
+  'Design',
+  'Prompt Engineering',
+  'Other'
+];
 
 export default function EditProjectPage() {
   const { user, loading: authLoading } = useUser();
@@ -167,12 +182,19 @@ export default function EditProjectPage() {
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="category">Category</Label>
-                  <Input 
-                    id="category" 
+                  <Select 
                     value={formData.category} 
-                    onChange={(e) => setFormData({...formData, category: e.target.value})} 
-                    required 
-                  />
+                    onValueChange={(value) => setFormData({...formData, category: value})}
+                  >
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select a category" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {CATEGORIES.map(cat => (
+                        <SelectItem key={cat} value={cat}>{cat}</SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
                 </div>
               </div>
 

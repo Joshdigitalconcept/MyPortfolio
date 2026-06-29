@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -13,7 +12,23 @@ import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { Badge } from '@/components/ui/badge';
 import { ArrowLeft, Save, Plus, X, LoaderCircle, Upload, Image as ImageIcon } from 'lucide-react';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import Link from 'next/link';
+
+const CATEGORIES = [
+  'Mobile App',
+  'Website',
+  'AI/Chatbot',
+  'Design',
+  'Prompt Engineering',
+  'Other'
+];
 
 export default function NewProjectPage() {
   const { user, loading: authLoading } = useUser();
@@ -46,7 +61,7 @@ export default function NewProjectPage() {
     const apiKey = process.env.NEXT_PUBLIC_IMGBB_API_KEY;
 
     if (!file || !apiKey) {
-      if (!apiKey) toast({ title: 'Error', description: 'ImgBB API key is missing.', variant: 'destructive' });
+      if (!apiKey) toast({ title: 'Error', description: 'ImgBB API key is missing. Add it to environment variables.', variant: 'destructive' });
       return;
     }
 
@@ -144,13 +159,19 @@ export default function NewProjectPage() {
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="category">Category</Label>
-                  <Input 
-                    id="category" 
-                    placeholder="e.g. Mobile App, Website"
+                  <Select 
                     value={formData.category} 
-                    onChange={(e) => setFormData({...formData, category: e.target.value})} 
-                    required 
-                  />
+                    onValueChange={(value) => setFormData({...formData, category: value})}
+                  >
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select a category" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {CATEGORIES.map(cat => (
+                        <SelectItem key={cat} value={cat}>{cat}</SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
                 </div>
               </div>
 
