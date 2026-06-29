@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState, useCallback } from 'react';
+import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import BirthdayBanner from '@/components/birthday-banner';
 import BirthdayParticles from '@/components/birthday-particles';
@@ -18,7 +19,9 @@ export default function ClientLayout({
 }) {
     const showBirthdayFeatures = isBirthday();
     const { toast } = useToast();
+    const pathname = usePathname();
     const [showConfetti, setShowConfetti] = useState(false);
+    const [isNavigating, setIsNavigating] = useState(false);
 
     // Keyboard shortcut for "happybirthday"
     const secretCode = 'happybirthday';
@@ -34,15 +37,38 @@ export default function ClientLayout({
         setTimeout(() => setShowConfetti(false), 4000); // Show confetti for 4 seconds
     }, [toast]);
 
+    // Handle navigation loading bar
+    useEffect(() => {
+        setIsNavigating(false); // Reset when path changes
+    }, [pathname]);
+
+    useEffect(() => {
+        const handleLinkClick = (e: MouseEvent) => {
+            const target = e.target as HTMLElement;
+            const link = target.closest('a');
+            if (link && link.href && !link.href.includes('#') && !link.target) {
+                // If it's an internal navigation link
+                const currentUrl = new URL(window.location.href);
+                const targetUrl = new URL(link.href, window.location.href);
+                
+                if (currentUrl.pathname !== targetUrl.pathname) {
+                    setIsNavigating(true);
+                }
+            }
+        };
+
+        document.addEventListener('click', handleLinkClick);
+        return () => document.removeEventListener('click', handleLinkClick);
+    }, []);
+
     useEffect(() => {
         const handleKeyDown = (event: KeyboardEvent) => {
-            // Ignore if a text input is focused
             if (event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement) {
                 return;
             }
 
             const key = event.key.toLowerCase();
-            if (/^[a-z]$/.test(key)) { // Only process alphabetic keys
+            if (/^[a-z]$/.test(key)) {
                 const newInput = input + key;
 
                 if (secretCode.startsWith(newInput)) {
@@ -50,16 +76,14 @@ export default function ClientLayout({
                     setDisplayInput(newInput);
                     if (newInput === secretCode) {
                         onHappyBirthday();
-                        setInput(''); // Reset
+                        setInput('');
                         setDisplayInput('');
                     }
                 } else {
-                    // Reset if the typed key doesn't match the sequence
                     setInput(key === secretCode[0] ? key : '');
                     setDisplayInput(key === secretCode[0] ? key : '');
                 }
             } else {
-                // Reset if non-alphabetic key is pressed
                 setInput('');
                 setDisplayInput('');
             }
@@ -68,7 +92,6 @@ export default function ClientLayout({
         window.addEventListener('keydown', handleKeyDown);
         return () => window.removeEventListener('keydown', handleKeyDown);
     }, [input, onHappyBirthday]);
-
 
     useEffect(() => {
         if (showBirthdayFeatures) {
@@ -81,11 +104,14 @@ export default function ClientLayout({
 
     return (
         <body className="font-body antialiased">
+            {isNavigating && <div className="top-loader" aria-hidden="true" />}
+            
             {displayInput && (
                 <div className="secret-code-display pointer-events-none">
                     {displayInput}
                 </div>
             )}
+            
             {showBirthdayFeatures || showConfetti ? (
                 <>
                     {showBirthdayFeatures && <BirthdayBanner />}

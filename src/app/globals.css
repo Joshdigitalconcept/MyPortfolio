@@ -104,15 +104,9 @@
   }
 
   @keyframes gradient {
-    0% {
-      background-position: 0% 50%;
-    }
-    50% {
-      background-position: 100% 50%;
-    }
-    100% {
-      background-position: 0% 50%;
-    }
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
   }
 
   .glassmorphism {
@@ -131,6 +125,10 @@
     transition: transform 0.1s ease-out;
   }
 
+  .cursor-dot.clicking {
+    transform: translate(-50%, -50%) scale(0.5);
+  }
+
   .cursor-outline {
     width: 40px;
     height: 40px;
@@ -145,9 +143,27 @@
   
   .cursor-outline.hovering {
     transform: translate(-50%, -50%) scale(1.5);
+    background-color: hsl(var(--primary) / 0.1);
+  }
+
+  .cursor-outline.clicking {
+    transform: translate(-50%, -50%) scale(0.8);
+    border-color: hsl(var(--primary));
     background-color: hsl(var(--primary) / 0.2);
   }
   
+  .top-loader {
+    @apply fixed top-0 left-0 h-1 bg-primary z-[100002] w-full;
+    animation: top-loader-anim 2s linear infinite;
+    box-shadow: 0 0 10px hsl(var(--primary));
+  }
+
+  @keyframes top-loader-anim {
+    0% { transform: translateX(-100%); }
+    50% { transform: translateX(0); }
+    100% { transform: translateX(100%); }
+  }
+
   .context-menu {
       @apply fixed z-[10000] w-52 rounded-md border bg-popover p-1 text-popover-foreground shadow-md transition-opacity;
       animation: context-menu-fade-in 0.1s ease-out;
@@ -194,36 +210,5 @@
   @keyframes secret-code-fade-in {
       from { opacity: 0; transform: translate(-50%, -10px); }
       to { opacity: 1; transform: translate(-50%, 0); }
-  }
-
-  @media print {
-    body {
-      -webkit-print-color-adjust: exact;
-      print-color-adjust: exact;
-    }
-    .print\:hidden {
-      display: none;
-    }
-    .print\:shadow-none {
-      box-shadow: none;
-    }
-    .print\:p-0 {
-      padding: 0;
-    }
-    .print\:text-lg {
-      font-size: 1rem;
-      line-height: 1.5rem;
-    }
-    .print\:text-base {
-       font-size: 0.875rem;
-       line-height: 1.25rem;
-    }
-    .print\:py-4 {
-      padding-top: 1rem;
-      padding-bottom: 1rem;
-    }
-     .print\:bg-white {
-      background-color: #fff;
-    }
   }
 }
