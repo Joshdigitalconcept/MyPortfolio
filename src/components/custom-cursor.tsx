@@ -6,8 +6,11 @@ import { cn } from '@/lib/utils';
 export default function CustomCursor() {
   const [position, setPosition] = useState({ x: 0, y: 0 });
   const [isHovering, setIsHovering] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
+    setIsMounted(true);
+    
     const updatePosition = (e: MouseEvent) => {
       setPosition({ x: e.clientX, y: e.clientY });
     };
@@ -18,7 +21,9 @@ export default function CustomCursor() {
         target.closest('button') || 
         target.closest('a') || 
         target.closest('[role="button"]') ||
-        target.style.cursor === 'pointer'
+        target.closest('input') ||
+        target.closest('textarea') ||
+        (target.style && target.style.cursor === 'pointer')
       ) {
         setIsHovering(true);
       } else {
@@ -34,6 +39,8 @@ export default function CustomCursor() {
       document.removeEventListener('mouseover', handleMouseOver);
     };
   }, []);
+
+  if (!isMounted) return null;
 
   return (
     <>

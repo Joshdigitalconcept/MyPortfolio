@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useEffect, useActionState } from 'react';
@@ -45,17 +44,6 @@ export default function Feedback() {
   const [state, formAction, isSubmitting] = useActionState(submitFeedbackForm, initialState);
 
   useEffect(() => {
-    const hasBeenShown = sessionStorage.getItem(SESSION_SHOWN_KEY);
-    if (!hasBeenShown) {
-      const timer = setTimeout(() => {
-        setOpen(true);
-        sessionStorage.setItem(SESSION_SHOWN_KEY, 'true');
-      }, 2000);
-      return () => clearTimeout(timer);
-    }
-  }, []);
-
-  useEffect(() => {
     if (state.success) {
       toast({
         title: 'Success!',
@@ -93,7 +81,8 @@ export default function Feedback() {
           <Button
             variant="default"
             size="icon"
-            className="fixed bottom-6 right-6 h-14 w-14 rounded-full shadow-lg z-50 animate-pulse"
+            className="fixed bottom-6 right-6 h-14 w-14 rounded-full shadow-lg z-50 animate-bounce"
+            onClick={() => sessionStorage.setItem(SESSION_SHOWN_KEY, 'true')}
           >
             <MessageSquarePlus className="h-7 w-7" />
             <span className="sr-only">Provide Feedback</span>
