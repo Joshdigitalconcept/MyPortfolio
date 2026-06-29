@@ -1,3 +1,4 @@
+
 import Header from '@/components/header';
 import Hero from '@/components/sections/hero';
 import About from '@/components/sections/about';
@@ -9,8 +10,13 @@ import Blog from '@/components/sections/blog';
 import Contact from '@/components/sections/contact';
 import Footer from '@/components/footer';
 
-export default function Page({ searchParams }: { searchParams?: { service?: string } }) {
-  const serviceInquiry = searchParams?.service;
+export default async function Page({ 
+  searchParams 
+}: { 
+  searchParams: Promise<{ service?: string }> 
+}) {
+  const params = await searchParams;
+  const serviceInquiry = params.service;
 
   return (
     <div className="flex flex-col min-h-screen bg-background">

@@ -1,7 +1,9 @@
+
 import type {Metadata} from 'next';
 import './globals.css';
 import ClientLayout from './client-layout';
 import Script from 'next/script';
+import { FirebaseClientProvider } from '@/firebase/client-provider';
 
 export const metadata: Metadata = {
   title: 'Josh Digital Concept | Digital Product Specialist',
@@ -62,9 +64,11 @@ export default function RootLayout({
           </>
         )}
       </head>
-      <ClientLayout>
-          {children}
-      </ClientLayout>
+      <FirebaseClientProvider>
+        <ClientLayout>
+            {children}
+        </ClientLayout>
+      </FirebaseClientProvider>
     </html>
   );
 }

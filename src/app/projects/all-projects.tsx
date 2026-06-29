@@ -1,13 +1,16 @@
+
 'use client';
 
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import Image from 'next/image';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { projects } from '@/lib/data.tsx';
+import { projects as staticProjects } from '@/lib/data.tsx';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { Github, ExternalLink, Info } from 'lucide-react';
+import { Github, ExternalLink, Info, LayoutDashboard } from 'lucide-react';
+import { useCollection, useFirestore } from '@/firebase';
+import { collection, query, orderBy } from 'firebase/firestore';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -19,9 +22,6 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog"
 import Link from 'next/link';
-
-const allCategories = Array.from(new Set(projects.map(p => p.category)));
-const filters = ['All', ...allCategories];
 
 function RequestInfoDialog({ triggerButton }: { triggerButton: React.ReactNode }) {
   return (
@@ -47,18 +47,39 @@ function RequestInfoDialog({ triggerButton }: { triggerButton: React.ReactNode }
   );
 }
 
-
 export default function AllProjects() {
   const [activeFilter, setActiveFilter] = useState('All');
+  const firestore = useFirestore();
+
+  const dynamicProjectsQuery = useMemo(() => {
+    if (!firestore) return null;
+    return query(collection(firestore, 'projects'), orderBy('createdAt', 'desc'));
+  }, [firestore]);
+
+  const { data: dynamicProjects } = useCollection(dynamicProjectsQuery);
+
+  const allProjects = useMemo(() => {
+    const dynamic = (dynamicProjects || []).map((p: any) => ({
+      ...p,
+      isDynamic: true,
+      links: { github: p.github, live: p.live }
+    }));
+    return [...dynamic, ...staticProjects.map(p => ({ ...p, isDynamic: false }))];
+  }, [dynamicProjects]);
+
+  const categories = useMemo(() => {
+    const cats = Array.from(new Set(allProjects.map(p => p.category)));
+    return ['All', ...cats];
+  }, [allProjects]);
 
   const filteredProjects = activeFilter === 'All'
-    ? projects
-    : projects.filter(p => p.category === activeFilter);
+    ? allProjects
+    : allProjects.filter(p => p.category === activeFilter);
 
   return (
     <div>
       <div className="flex justify-center flex-wrap gap-2 mb-8">
-        {filters.map(filter => (
+        {categories.map(filter => (
           <Button
             key={filter}
             variant={activeFilter === filter ? 'default' : 'secondary'}
@@ -84,9 +105,9 @@ export default function AllProjects() {
         {filteredProjects.map((project) => {
           const projectImages = PlaceHolderImages.filter(p => p.id.startsWith(project.id));
           return (
-            <Card key={project.title} className="flex flex-col overflow-hidden group">
-              <div className="relative h-48 w-full overflow-hidden">
-                {projectImages.length > 0 && (
+            <Card key={project.id + (project.isDynamic ? '-dyn' : '-stat')} className="flex flex-col overflow-hidden group">
+              <div className="relative h-48 w-full overflow-hidden bg-muted">
+                {projectImages.length > 0 ? (
                   <Image
                     src={projectImages[0].imageUrl}
                     alt={project.title}
@@ -94,26 +115,34 @@ export default function AllProjects() {
                     className="object-cover transition-transform duration-300 group-hover:scale-105"
                     data-ai-hint={projectImages[0].imageHint}
                   />
+                ) : (
+                  <div className="w-full h-full flex items-center justify-center text-muted-foreground/50">
+                    <LayoutDashboard className="w-12 h-12" />
+                  </div>
                 )}
                 <Badge variant="default" className="absolute top-2 right-2">{project.category}</Badge>
               </div>
               <CardHeader>
                 <CardTitle>{project.title}</CardTitle>
                 <div className="flex flex-wrap gap-2 pt-2">
-                  {project.techStack.map(tech => (
+                  {project.techStack?.map((tech: string) => (
                     <Badge key={tech} variant="secondary">{tech}</Badge>
                   ))}
                 </div>
               </CardHeader>
               <CardContent className="flex-grow">
                 <CardDescription>{project.description}</CardDescription>
-                <h4 className="font-semibold mt-4 mb-2">Key Features:</h4>
-                <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
-                    {project.features.map(feature => <li key={feature}>{feature}</li>)}
-                </ul>
+                {project.features && project.features.length > 0 && (
+                  <>
+                    <h4 className="font-semibold mt-4 mb-2">Key Features:</h4>
+                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
+                        {project.features.map((feature: string) => <li key={feature}>{feature}</li>)}
+                    </ul>
+                  </>
+                )}
               </CardContent>
               <CardFooter className="gap-2">
-                 {project.links.github && (
+                 {project.links?.github && (
                     <RequestInfoDialog
                       triggerButton={
                         <Button variant="outline" size="sm">
@@ -122,7 +151,7 @@ export default function AllProjects() {
                       }
                     />
                   )}
-                  {project.links.live && (
+                  {project.links?.live && (
                     <RequestInfoDialog
                       triggerButton={
                         <Button size="sm">

@@ -1,12 +1,16 @@
+
 'use client';
 
+import { useMemo } from 'react';
 import Image from 'next/image';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { projects } from '@/lib/data.tsx';
+import { projects as staticProjects } from '@/lib/data.tsx';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { Github, ExternalLink, Info, ArrowRight } from 'lucide-react';
+import { Github, ExternalLink, Info, ArrowRight, LayoutDashboard } from 'lucide-react';
+import { useCollection, useFirestore } from '@/firebase';
+import { collection, query, orderBy, limit } from 'firebase/firestore';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -45,9 +49,25 @@ function RequestInfoDialog({ triggerButton }: { triggerButton: React.ReactNode }
   );
 }
 
-
 export default function Projects() {
-  const featuredProjects = projects.slice(0, FEATURED_PROJECT_COUNT);
+  const firestore = useFirestore();
+
+  const dynamicProjectsQuery = useMemo(() => {
+    if (!firestore) return null;
+    return query(collection(firestore, 'projects'), orderBy('createdAt', 'desc'), limit(FEATURED_PROJECT_COUNT));
+  }, [firestore]);
+
+  const { data: dynamicProjects } = useCollection(dynamicProjectsQuery);
+
+  // Combine static and dynamic projects
+  const allProjects = useMemo(() => {
+    const dynamic = (dynamicProjects || []).map((p: any) => ({
+      ...p,
+      isDynamic: true,
+      links: { github: p.github, live: p.live }
+    }));
+    return [...dynamic, ...staticProjects.map(p => ({ ...p, isDynamic: false }))].slice(0, FEATURED_PROJECT_COUNT);
+  }, [dynamicProjects]);
 
   return (
     <section id="projects" className="container mx-auto px-4">
@@ -59,12 +79,12 @@ export default function Projects() {
       </div>
 
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {featuredProjects.map((project) => {
+        {allProjects.map((project) => {
           const projectImages = PlaceHolderImages.filter(p => p.id.startsWith(project.id));
           return (
-            <Card key={project.title} className="flex flex-col overflow-hidden group">
-              <div className="relative h-48 w-full overflow-hidden">
-                {projectImages.length > 0 && (
+            <Card key={project.id + (project.isDynamic ? '-dyn' : '-stat')} className="flex flex-col overflow-hidden group">
+              <div className="relative h-48 w-full overflow-hidden bg-muted">
+                {projectImages.length > 0 ? (
                   <Image
                     src={projectImages[0].imageUrl}
                     alt={project.title}
@@ -72,26 +92,34 @@ export default function Projects() {
                     className="object-cover transition-transform duration-300 group-hover:scale-105"
                     data-ai-hint={projectImages[0].imageHint}
                   />
+                ) : (
+                  <div className="w-full h-full flex items-center justify-center text-muted-foreground/50">
+                    <LayoutDashboard className="w-12 h-12" />
+                  </div>
                 )}
                 <Badge variant="default" className="absolute top-2 right-2">{project.category}</Badge>
               </div>
               <CardHeader>
                 <CardTitle>{project.title}</CardTitle>
                 <div className="flex flex-wrap gap-2 pt-2">
-                  {project.techStack.map(tech => (
+                  {project.techStack?.map((tech: string) => (
                     <Badge key={tech} variant="secondary">{tech}</Badge>
                   ))}
                 </div>
               </CardHeader>
               <CardContent className="flex-grow">
-                <CardDescription>{project.description}</CardDescription>
-                <h4 className="font-semibold mt-4 mb-2">Key Features:</h4>
-                <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
-                    {project.features.map(feature => <li key={feature}>{feature}</li>)}
-                </ul>
+                <CardDescription className="line-clamp-3">{project.description}</CardDescription>
+                {project.features && project.features.length > 0 && (
+                  <>
+                    <h4 className="font-semibold mt-4 mb-2">Key Features:</h4>
+                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
+                        {project.features.slice(0, 3).map((feature: string) => <li key={feature}>{feature}</li>)}
+                    </ul>
+                  </>
+                )}
               </CardContent>
               <CardFooter className="gap-2">
-                 {project.links.github && (
+                 {project.links?.github && (
                     <RequestInfoDialog
                       triggerButton={
                         <Button variant="outline" size="sm">
@@ -100,7 +128,7 @@ export default function Projects() {
                       }
                     />
                   )}
-                  {project.links.live && (
+                  {project.links?.live && (
                     <RequestInfoDialog
                       triggerButton={
                         <Button size="sm">

@@ -1,0 +1,35 @@
+
+{
+  "entities": {
+    "Project": {
+      "title": "Project",
+      "description": "A portfolio project entity.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "The name of the project." },
+        "category": { "type": "string", "description": "Category of the project (e.g., Mobile App, Website)." },
+        "description": { "type": "string", "description": "Detailed description of the project." },
+        "techStack": { "type": "array", "items": { "type": "string" }, "description": "List of technologies used." },
+        "features": { "type": "array", "items": { "type": "string" }, "description": "Key features of the project." },
+        "links": {
+          "type": "object",
+          "properties": {
+            "github": { "type": "string", "format": "uri" },
+            "live": { "type": "string", "format": "uri" }
+          }
+        },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "description"]
+    }
+  },
+  "auth": {
+    "providers": ["password"]
+  },
+  "firestore": {
+    "/projects/{projectId}": {
+      "schema": "Project",
+      "description": "Collection of projects managed by the admin."
+    }
+  }
+}
