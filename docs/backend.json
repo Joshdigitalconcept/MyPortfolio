@@ -24,7 +24,7 @@
     }
   },
   "auth": {
-    "providers": ["password"]
+    "providers": ["google.com"]
   },
   "firestore": {
     "/projects/{projectId}": {
