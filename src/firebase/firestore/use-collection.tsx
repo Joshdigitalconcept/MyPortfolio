@@ -6,7 +6,8 @@ import {
   Query, 
   onSnapshot, 
   QuerySnapshot, 
-  DocumentData 
+  DocumentData,
+  FirestoreError 
 } from 'firebase/firestore';
 import { errorEmitter } from '@/firebase/error-emitter';
 import { FirestorePermissionError } from '@/firebase/errors';
@@ -35,16 +36,18 @@ export function useCollection<T = DocumentData>(query: Query<T> | null) {
         setLoading(false);
         setError(null);
       },
-      async (err) => {
+      async (err: FirestoreError) => {
         console.error('Firestore useCollection error:', err);
         
-        // Emit a rich error to trigger the dev overlay
-        const permissionError = new FirestorePermissionError({
-          path: 'Collection Query (Read Access)',
-          operation: 'list',
-        });
+        // Only emit specialized permission error if it's actually a permission denial
+        if (err.code === 'permission-denied') {
+          const permissionError = new FirestorePermissionError({
+            path: 'Collection Query',
+            operation: 'list',
+          });
+          errorEmitter.emit('permission-error', permissionError);
+        }
 
-        errorEmitter.emit('permission-error', permissionError);
         setError(err);
         setLoading(false);
       }
