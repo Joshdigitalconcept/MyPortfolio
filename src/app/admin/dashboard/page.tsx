@@ -8,10 +8,12 @@ import { collection, query, orderBy, deleteDoc, doc, addDoc, serverTimestamp } f
 import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle, CardContent, CardFooter, CardDescription } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Plus, LogOut, LayoutDashboard, Trash2, Edit, Globe, Save, LoaderCircle } from 'lucide-react';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { Plus, LogOut, LayoutDashboard, Trash2, Edit, Globe, Save, LoaderCircle, AlertTriangle, Database } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { signOut } from 'firebase/auth';
 import { projects as hardcodedProjects } from '@/lib/data.tsx';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { errorEmitter } from '@/firebase/error-emitter';
 import { FirestorePermissionError } from '@/firebase/errors';
 import Link from 'next/link';
@@ -28,7 +30,7 @@ export default function AdminDashboard() {
     return query(collection(firestore, 'projects'), orderBy('createdAt', 'desc'));
   }, [firestore]);
 
-  const { data: dynamicProjects, loading: projectsLoading } = useCollection(projectsQuery);
+  const { data: dynamicProjects, loading: projectsLoading, error: firestoreError } = useCollection(projectsQuery);
 
   useEffect(() => {
     if (!authLoading && !user) {
@@ -43,12 +45,13 @@ export default function AdminDashboard() {
   };
 
   const handleDelete = (id: string) => {
-    if (!firestore || !confirm('Are you sure you want to delete this project?')) return;
+    if (!firestore) return;
+    if (!confirm('Are you sure you want to delete this project? Persisted data will be removed forever.')) return;
     
     const docRef = doc(firestore, 'projects', id);
     deleteDoc(docRef)
       .then(() => {
-        toast({ title: 'Deleted', description: 'Project removed.' });
+        toast({ title: 'Deleted', description: 'Project removed from Firestore.' });
       })
       .catch(async (err) => {
         errorEmitter.emit('permission-error', new FirestorePermissionError({
@@ -59,18 +62,30 @@ export default function AdminDashboard() {
   };
 
   const syncProjectToDb = (project: any) => {
-    if (!firestore) return;
+    if (!firestore) {
+      toast({ 
+        title: 'Not Connected', 
+        description: 'Firebase is not configured. Please check your environment variables.',
+        variant: 'destructive'
+      });
+      return;
+    }
+    
     setIsSyncing(project.id);
+    
+    // Find the placeholder image for this project to sync it as well
+    const placeholder = PlaceHolderImages.find(p => p.id === project.id);
     
     const colRef = collection(firestore, 'projects');
     const projectData = {
       title: project.title,
       category: project.category,
       description: project.description,
-      techStack: project.techStack,
+      techStack: project.techStack || [],
       features: project.features || [],
       github: project.links?.github || '',
       live: project.links?.live || '',
+      imageUrl: placeholder?.imageUrl || '',
       createdAt: serverTimestamp(),
       syncedFromHardcoded: true
     };
@@ -97,7 +112,7 @@ export default function AdminDashboard() {
     );
   }, [dynamicProjects]);
 
-  if (authLoading) return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
+  if (authLoading) return <div className="min-h-screen flex items-center justify-center">Authenticating...</div>;
   if (!user) return null;
 
   return (
@@ -120,13 +135,23 @@ export default function AdminDashboard() {
       </header>
 
       <main className="container mx-auto px-4 py-8 space-y-12">
+        {!firestore && (
+           <Alert variant="destructive" className="mb-8">
+            <AlertTriangle className="h-4 w-4" />
+            <AlertTitle>Firebase Not Connected</AlertTitle>
+            <AlertDescription>
+              The database service is unavailable. Please ensure your Firebase Environment Variables are correctly set in Vercel.
+            </AlertDescription>
+          </Alert>
+        )}
+
         <section>
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
             <div>
               <h1 className="text-3xl font-bold font-headline">Database Projects</h1>
               <p className="text-muted-foreground">Projects currently stored in Firestore.</p>
             </div>
-            <Button asChild>
+            <Button asChild disabled={!firestore}>
               <Link href="/admin/projects/new">
                 <Plus className="mr-2 h-4 w-4" /> Add Project
               </Link>
@@ -134,7 +159,10 @@ export default function AdminDashboard() {
           </div>
 
           {projectsLoading ? (
-            <div className="text-center py-20">Fetching projects...</div>
+            <div className="text-center py-20 flex flex-col items-center gap-4">
+              <LoaderCircle className="w-8 h-8 animate-spin text-primary" />
+              <p>Fetching projects from Firestore...</p>
+            </div>
           ) : dynamicProjects && dynamicProjects.length > 0 ? (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               {dynamicProjects.map((project: any) => (
@@ -168,8 +196,9 @@ export default function AdminDashboard() {
             </div>
           ) : (
             <div className="text-center py-20 border-2 border-dashed rounded-lg bg-muted/30">
-              <Globe className="w-12 h-12 text-muted-foreground/30 mx-auto mb-4" />
-              <h3 className="text-xl font-semibold mb-2">Database is empty</h3>
+              <Database className="w-12 h-12 text-muted-foreground/30 mx-auto mb-4" />
+              <h3 className="text-xl font-semibold mb-2">No projects found in database</h3>
+              <p className="text-muted-foreground">Sync your hardcoded projects or create a new one to get started.</p>
             </div>
           )}
         </section>
@@ -177,8 +206,8 @@ export default function AdminDashboard() {
         {unsyncedHardcoded.length > 0 && (
           <section className="pt-12 border-t">
              <div className="mb-8">
-              <h2 className="text-2xl font-bold font-headline">Hardcoded Projects</h2>
-              <p className="text-muted-foreground">Ready to sync to Firestore.</p>
+              <h2 className="text-2xl font-bold font-headline">Unsynced Code Projects</h2>
+              <p className="text-muted-foreground">These projects exist in your code but not yet in your database.</p>
             </div>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {unsyncedHardcoded.map((project) => (
@@ -192,14 +221,14 @@ export default function AdminDashboard() {
                         onClick={() => syncProjectToDb(project)} 
                         className="w-full" 
                         variant="secondary"
-                        disabled={isSyncing === project.id}
+                        disabled={isSyncing === project.id || !firestore}
                       >
                         {isSyncing === project.id ? (
                           <LoaderCircle className="mr-2 h-4 w-4 animate-spin" />
                         ) : (
                           <Save className="mr-2 h-4 w-4" />
                         )}
-                        Sync to Database
+                        Sync to Firestore
                       </Button>
                     </CardFooter>
                   </Card>

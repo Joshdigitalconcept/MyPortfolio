@@ -8,6 +8,8 @@ import {
   DocumentSnapshot, 
   DocumentData 
 } from 'firebase/firestore';
+import { errorEmitter } from '@/firebase/error-emitter';
+import { FirestorePermissionError } from '@/firebase/errors';
 
 export function useDoc<T = DocumentData>(docRef: DocumentReference<T> | null) {
   const [data, setData] = useState<T | null>(null);
@@ -17,6 +19,7 @@ export function useDoc<T = DocumentData>(docRef: DocumentReference<T> | null) {
   useEffect(() => {
     if (!docRef) {
       setLoading(false);
+      setData(null);
       return;
     }
 
@@ -30,9 +33,17 @@ export function useDoc<T = DocumentData>(docRef: DocumentReference<T> | null) {
           setData(null);
         }
         setLoading(false);
+        setError(null);
       },
-      (err) => {
+      async (err) => {
         console.error('Firestore useDoc error:', err);
+        
+        const permissionError = new FirestorePermissionError({
+          path: docRef.path,
+          operation: 'get',
+        });
+
+        errorEmitter.emit('permission-error', permissionError);
         setError(err);
         setLoading(false);
       }

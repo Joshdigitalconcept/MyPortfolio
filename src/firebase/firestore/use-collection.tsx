@@ -8,6 +8,8 @@ import {
   QuerySnapshot, 
   DocumentData 
 } from 'firebase/firestore';
+import { errorEmitter } from '@/firebase/error-emitter';
+import { FirestorePermissionError } from '@/firebase/errors';
 
 export function useCollection<T = DocumentData>(query: Query<T> | null) {
   const [data, setData] = useState<T[] | null>(null);
@@ -17,6 +19,7 @@ export function useCollection<T = DocumentData>(query: Query<T> | null) {
   useEffect(() => {
     if (!query) {
       setLoading(false);
+      setData(null);
       return;
     }
 
@@ -30,9 +33,17 @@ export function useCollection<T = DocumentData>(query: Query<T> | null) {
         }));
         setData(docs);
         setLoading(false);
+        setError(null);
       },
-      (err) => {
+      async (err) => {
         console.error('Firestore useCollection error:', err);
+        
+        const permissionError = new FirestorePermissionError({
+          path: 'Collection Query',
+          operation: 'list',
+        });
+
+        errorEmitter.emit('permission-error', permissionError);
         setError(err);
         setLoading(false);
       }

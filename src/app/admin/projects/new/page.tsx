@@ -12,9 +12,10 @@ import { Card, CardHeader, CardTitle, CardContent, CardFooter } from '@/componen
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { Badge } from '@/components/ui/badge';
-import { ArrowLeft, Save, Plus, X, LoaderCircle, Image as ImageIcon } from 'lucide-react';
+import { ArrowLeft, Save, Plus, X, LoaderCircle, Image as ImageIcon, AlertCircle } from 'lucide-react';
 import { errorEmitter } from '@/firebase/error-emitter';
 import { FirestorePermissionError } from '@/firebase/errors';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import {
   Select,
   SelectContent,
@@ -63,8 +64,14 @@ export default function NewProjectPage() {
     const file = e.target.files?.[0];
     const apiKey = process.env.NEXT_PUBLIC_IMGBB_API_KEY;
 
-    if (!file || !apiKey) {
-      if (!apiKey) toast({ title: 'Error', description: 'ImgBB API key is missing.', variant: 'destructive' });
+    if (!file) return;
+    
+    if (!apiKey) {
+      toast({ 
+        title: 'Upload Disabled', 
+        description: 'ImgBB API key is missing from environment variables.', 
+        variant: 'destructive' 
+      });
       return;
     }
 
@@ -85,7 +92,7 @@ export default function NewProjectPage() {
         throw new Error(result.error?.message || 'Upload failed');
       }
     } catch (error) {
-      toast({ title: 'Upload Failed', variant: 'destructive' });
+      toast({ title: 'Upload Failed', description: 'Could not upload to ImgBB.', variant: 'destructive' });
     } finally {
       setIsUploading(false);
     }
@@ -115,7 +122,10 @@ export default function NewProjectPage() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!firestore) return;
+    if (!firestore) {
+      toast({ title: 'Error', description: 'Firebase not connected.', variant: 'destructive' });
+      return;
+    }
 
     setIsSaving(true);
     const colRef = collection(firestore, 'projects');
@@ -128,7 +138,7 @@ export default function NewProjectPage() {
 
     addDoc(colRef, projectData)
       .then(() => {
-        toast({ title: 'Project Created' });
+        toast({ title: 'Project Created', description: 'Your project has been saved to Firestore.' });
         router.push('/admin/dashboard');
       })
       .catch(async (err) => {
@@ -147,8 +157,18 @@ export default function NewProjectPage() {
     <div className="min-h-screen bg-background py-12 px-4">
       <div className="max-w-4xl mx-auto">
         <Button asChild variant="ghost" className="mb-6">
-          <Link href="/admin/dashboard"><ArrowLeft className="mr-2 h-4 w-4" /> Back</Link>
+          <Link href="/admin/dashboard"><ArrowLeft className="mr-2 h-4 w-4" /> Back to Dashboard</Link>
         </Button>
+
+        {!firestore && (
+           <Alert variant="destructive" className="mb-8">
+            <AlertCircle className="h-4 w-4" />
+            <AlertTitle>Configuration Required</AlertTitle>
+            <AlertDescription>
+              Firebase is not connected. You cannot publish projects until environment variables are set.
+            </AlertDescription>
+          </Alert>
+        )}
 
         <Card className="glassmorphism border-primary/20">
           <CardHeader>
@@ -185,7 +205,7 @@ export default function NewProjectPage() {
               </div>
 
               <div className="space-y-4">
-                <Label>Cover Image</Label>
+                <Label>Cover Image (via ImgBB)</Label>
                 <div className="flex flex-col md:flex-row gap-4 items-start md:items-center">
                   <div className="relative w-full md:w-48 h-32 rounded-lg border-2 border-dashed flex items-center justify-center bg-muted/30 overflow-hidden">
                     {formData.imageUrl ? (
@@ -199,7 +219,10 @@ export default function NewProjectPage() {
                       </div>
                     )}
                   </div>
-                  <Input type="file" accept="image/*" onChange={uploadImage} disabled={isUploading} />
+                  <div className="flex-1 space-y-2">
+                    <Input type="file" accept="image/*" onChange={uploadImage} disabled={isUploading} />
+                    <p className="text-xs text-muted-foreground">Max file size 32MB. Uploaded to ImgBB and saved in Firestore.</p>
+                  </div>
                 </div>
               </div>
 
@@ -218,7 +241,7 @@ export default function NewProjectPage() {
                 <div className="space-y-4">
                   <Label>Tech Stack</Label>
                   <div className="flex gap-2">
-                    <Input value={techInput} onChange={(e) => setTechInput(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), addTech())} />
+                    <Input value={techInput} onChange={(e) => setTechInput(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), addTech())} placeholder="e.g. Flutter" />
                     <Button type="button" size="icon" onClick={addTech}><Plus className="h-4 w-4" /></Button>
                   </div>
                   <div className="flex flex-wrap gap-2">
@@ -230,7 +253,7 @@ export default function NewProjectPage() {
                 <div className="space-y-4">
                   <Label>Features</Label>
                   <div className="flex gap-2">
-                    <Input value={featureInput} onChange={(e) => setFeatureInput(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), addFeature())} />
+                    <Input value={featureInput} onChange={(e) => setFeatureInput(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), addFeature())} placeholder="e.g. Push Notifications" />
                     <Button type="button" size="icon" onClick={addFeature}><Plus className="h-4 w-4" /></Button>
                   </div>
                   <div className="flex flex-wrap gap-2">
@@ -244,18 +267,27 @@ export default function NewProjectPage() {
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="space-y-2">
                   <Label htmlFor="github">GitHub Link</Label>
-                  <Input id="github" value={formData.github} onChange={(e) => setFormData({...formData, github: e.target.value})} />
+                  <Input id="github" value={formData.github} onChange={(e) => setFormData({...formData, github: e.target.value})} placeholder="https://github.com/..." />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="live">Live Link</Label>
-                  <Input id="live" value={formData.live} onChange={(e) => setFormData({...formData, live: e.target.value})} />
+                  <Input id="live" value={formData.live} onChange={(e) => setFormData({...formData, live: e.target.value})} placeholder="https://..." />
                 </div>
               </div>
             </CardContent>
             <CardFooter>
-              <Button type="submit" disabled={isSaving || isUploading}>
-                {isSaving ? <LoaderCircle className="mr-2 h-4 w-4 animate-spin" /> : <Save className="mr-2 h-4 w-4" />}
-                Publish Project
+              <Button type="submit" disabled={isSaving || isUploading || !firestore} className="w-full md:w-auto">
+                {isSaving ? (
+                  <>
+                    <LoaderCircle className="mr-2 h-4 w-4 animate-spin" />
+                    Publishing...
+                  </>
+                ) : (
+                  <>
+                    <Save className="mr-2 h-4 w-4" />
+                    Publish Project
+                  </>
+                )}
               </Button>
             </CardFooter>
           </form>
