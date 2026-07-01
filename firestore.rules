@@ -3,15 +3,17 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     // Helper function to check if the user is the authorized admin
-    // Using .lower() for a case-insensitive email comparison
     function isAdmin() {
       return request.auth != null && 
+             request.auth.token.email != null &&
              request.auth.token.email.lower() == "fasinujoshua0@gmail.com";
     }
 
     // Projects: Publicly readable, only admin can write
     match /projects/{projectId} {
+      // 'read' covers 'get' and 'list'
       allow read: if true;
+      // 'write' covers 'create', 'update', and 'delete'
       allow write: if isAdmin();
     }
     

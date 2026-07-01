@@ -69,7 +69,7 @@ export default function NewProjectPage() {
     if (!apiKey) {
       toast({ 
         title: 'Upload Disabled', 
-        description: 'ImgBB API key is missing from environment variables.', 
+        description: 'ImgBB API key is missing from your environment variables.', 
         variant: 'destructive' 
       });
       return;
@@ -87,12 +87,12 @@ export default function NewProjectPage() {
       const result = await response.json();
       if (result.success) {
         setFormData({ ...formData, imageUrl: result.data.url });
-        toast({ title: 'Image Uploaded' });
+        toast({ title: 'Upload Successful', description: 'Image hosted on ImgBB.' });
       } else {
         throw new Error(result.error?.message || 'Upload failed');
       }
     } catch (error) {
-      toast({ title: 'Upload Failed', description: 'Could not upload to ImgBB.', variant: 'destructive' });
+      toast({ title: 'Upload Failed', description: 'Could not connect to ImgBB.', variant: 'destructive' });
     } finally {
       setIsUploading(false);
     }
@@ -123,7 +123,7 @@ export default function NewProjectPage() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!firestore) {
-      toast({ title: 'Error', description: 'Firebase not connected.', variant: 'destructive' });
+      toast({ title: 'Connection Error', description: 'Database instance not found.', variant: 'destructive' });
       return;
     }
 
@@ -138,16 +138,16 @@ export default function NewProjectPage() {
 
     addDoc(colRef, projectData)
       .then(() => {
-        toast({ title: 'Project Created', description: 'Your project has been saved to Firestore.' });
+        toast({ title: 'Published!', description: 'Your new project is now live.' });
         router.push('/admin/dashboard');
       })
       .catch(async (err) => {
+        setIsSaving(false);
         errorEmitter.emit('permission-error', new FirestorePermissionError({
           path: colRef.path,
           operation: 'create',
           requestResourceData: projectData
         }));
-        setIsSaving(false);
       });
   };
 
@@ -163,9 +163,9 @@ export default function NewProjectPage() {
         {!firestore && (
            <Alert variant="destructive" className="mb-8">
             <AlertCircle className="h-4 w-4" />
-            <AlertTitle>Configuration Required</AlertTitle>
+            <AlertTitle>Write Access Restricted</AlertTitle>
             <AlertDescription>
-              Firebase is not connected. You cannot publish projects until environment variables are set.
+              Firebase is not fully connected. Check your .env file or Vercel settings.
             </AlertDescription>
           </Alert>
         )}
@@ -205,7 +205,7 @@ export default function NewProjectPage() {
               </div>
 
               <div className="space-y-4">
-                <Label>Cover Image (via ImgBB)</Label>
+                <Label>Cover Image</Label>
                 <div className="flex flex-col md:flex-row gap-4 items-start md:items-center">
                   <div className="relative w-full md:w-48 h-32 rounded-lg border-2 border-dashed flex items-center justify-center bg-muted/30 overflow-hidden">
                     {formData.imageUrl ? (
@@ -221,7 +221,7 @@ export default function NewProjectPage() {
                   </div>
                   <div className="flex-1 space-y-2">
                     <Input type="file" accept="image/*" onChange={uploadImage} disabled={isUploading} />
-                    <p className="text-xs text-muted-foreground">Max file size 32MB. Uploaded to ImgBB and saved in Firestore.</p>
+                    <p className="text-xs text-muted-foreground">Images are uploaded to ImgBB. Max 32MB.</p>
                   </div>
                 </div>
               </div>
@@ -266,11 +266,11 @@ export default function NewProjectPage() {
 
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <Label htmlFor="github">GitHub Link</Label>
+                  <Label htmlFor="github">GitHub URL</Label>
                   <Input id="github" value={formData.github} onChange={(e) => setFormData({...formData, github: e.target.value})} placeholder="https://github.com/..." />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="live">Live Link</Label>
+                  <Label htmlFor="live">Live URL</Label>
                   <Input id="live" value={formData.live} onChange={(e) => setFormData({...formData, live: e.target.value})} placeholder="https://..." />
                 </div>
               </div>

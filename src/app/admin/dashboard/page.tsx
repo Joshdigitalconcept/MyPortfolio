@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle, CardContent, CardFooter, CardDescription } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { Plus, LogOut, LayoutDashboard, Trash2, Edit, Save, LoaderCircle, AlertTriangle, Database, CheckCircle2, XCircle, ShieldCheck, User } from 'lucide-react';
+import { Plus, LogOut, LayoutDashboard, Trash2, Edit, Save, LoaderCircle, AlertTriangle, Database, CheckCircle2, XCircle, ShieldCheck, User, RefreshCcw } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { signOut } from 'firebase/auth';
 import { projects as hardcodedProjects } from '@/lib/data.tsx';
@@ -27,21 +27,23 @@ export default function AdminDashboard() {
   const { toast } = useToast();
   const [isSyncing, setIsSyncing] = useState<string | null>(null);
 
+  // Case-insensitive check
   const isAuthorized = user?.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase();
 
   useEffect(() => {
-    if (!authLoading && (!user || user.email !== ADMIN_EMAIL)) {
+    if (!authLoading && (!user || user.email?.toLowerCase() !== ADMIN_EMAIL.toLowerCase())) {
       if (user && auth) signOut(auth);
       router.push('/admin/login');
     }
   }, [user, authLoading, router, auth]);
 
   const projectsQuery = useMemo(() => {
+    // If not authorized locally, don't even try the query to avoid noise
     if (!firestore || !isAuthorized) return null;
     return query(collection(firestore, 'projects'), orderBy('createdAt', 'desc'));
   }, [firestore, isAuthorized]);
 
-  const { data: dynamicProjects, loading: projectsLoading } = useCollection(projectsQuery);
+  const { data: dynamicProjects, loading: projectsLoading, error: projectsError } = useCollection(projectsQuery);
 
   const isFirebaseConnected = !!firestore;
 
@@ -72,7 +74,7 @@ export default function AdminDashboard() {
     if (!firestore) {
       toast({ 
         title: 'Not Connected', 
-        description: 'Firebase keys are missing.',
+        description: 'Firebase configuration is missing.',
         variant: 'destructive'
       });
       return;
@@ -81,7 +83,7 @@ export default function AdminDashboard() {
     if (!isAuthorized) {
       toast({ 
         title: 'Permission Denied', 
-        description: `Your email (${user?.email}) is not authorized.`,
+        description: `Account ${user?.email} is not authorized for writes.`,
         variant: 'destructive'
       });
       return;
@@ -102,7 +104,6 @@ export default function AdminDashboard() {
       live: project.links?.live || '',
       imageUrl: placeholder?.imageUrl || '',
       createdAt: serverTimestamp(),
-      syncedFromHardcoded: true
     };
 
     addDoc(colRef, projectData)
@@ -127,8 +128,8 @@ export default function AdminDashboard() {
     );
   }, [dynamicProjects]);
 
-  if (authLoading) return <div className="min-h-screen flex items-center justify-center">Authenticating...</div>;
-  if (!user || user.email !== ADMIN_EMAIL) return null;
+  if (authLoading) return <div className="min-h-screen flex items-center justify-center">Verifying credentials...</div>;
+  if (!user || user.email?.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) return null;
 
   return (
     <div className="min-h-screen bg-background">
@@ -150,15 +151,15 @@ export default function AdminDashboard() {
       </header>
 
       <main className="container mx-auto px-4 py-8 space-y-8">
-        {/* Connection Status Section */}
+        {/* Status Indicators */}
         <section className="grid grid-cols-1 md:grid-cols-4 gap-4">
             <Card className={isFirebaseConnected ? "border-green-500/20 bg-green-500/5" : "border-red-500/20 bg-red-500/5"}>
                 <CardHeader className="p-4 flex flex-row items-center gap-3 space-y-0">
                     {isFirebaseConnected ? <CheckCircle2 className="text-green-500" size={20} /> : <XCircle className="text-red-500" size={20} />}
                     <div>
-                        <CardTitle className="text-xs font-bold uppercase tracking-wider">Database</CardTitle>
+                        <CardTitle className="text-xs font-bold uppercase tracking-wider">Firebase Config</CardTitle>
                         <CardDescription className="text-[10px]">
-                            {isFirebaseConnected ? "Connected" : "Disconnected"}
+                            {isFirebaseConnected ? "Keys Detected" : "Keys Missing"}
                         </CardDescription>
                     </div>
                 </CardHeader>
@@ -168,9 +169,9 @@ export default function AdminDashboard() {
                 <CardHeader className="p-4 flex flex-row items-center gap-3 space-y-0">
                     <ShieldCheck className={isAuthorized ? "text-green-500" : "text-red-500"} size={20} />
                     <div>
-                        <CardTitle className="text-xs font-bold uppercase tracking-wider">Privileges</CardTitle>
+                        <CardTitle className="text-xs font-bold uppercase tracking-wider">Access Level</CardTitle>
                         <CardDescription className="text-[10px]">
-                            {isAuthorized ? "Full Access" : "Read Only"}
+                            {isAuthorized ? "Authorized Admin" : "Restricted Access"}
                         </CardDescription>
                     </div>
                 </CardHeader>
@@ -192,32 +193,47 @@ export default function AdminDashboard() {
                 <CardHeader className="p-4 flex flex-row items-center gap-3 space-y-0">
                     <Database className="text-primary" size={20} />
                     <div>
-                        <CardTitle className="text-xs font-bold uppercase tracking-wider">Storage</CardTitle>
+                        <CardTitle className="text-xs font-bold uppercase tracking-wider">Live Items</CardTitle>
                         <CardDescription className="text-[10px]">
-                            {(dynamicProjects?.length || 0)} Cloud Items
+                            {(dynamicProjects?.length || 0)} Cloud Records
                         </CardDescription>
                     </div>
                 </CardHeader>
             </Card>
         </section>
 
+        {projectsError && (
+            <Alert variant="destructive">
+                <AlertTriangle className="h-4 w-4" />
+                <AlertTitle>Sync Issue Detected</AlertTitle>
+                <AlertDescription>
+                    The database is currently restricting access. This usually means the Security Rules haven't finished deploying or your email doesn't match the allowed admin list.
+                </AlertDescription>
+            </Alert>
+        )}
+
         <section>
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
             <div>
               <h1 className="text-3xl font-bold font-headline">Cloud Projects</h1>
-              <p className="text-muted-foreground text-sm">Active projects in your live database.</p>
+              <p className="text-muted-foreground text-sm">Active records in your live Firestore database.</p>
             </div>
-            <Button asChild disabled={!isAuthorized}>
-              <Link href="/admin/projects/new">
-                <Plus className="mr-2 h-4 w-4" /> Add New Project
-              </Link>
-            </Button>
+            <div className="flex gap-2">
+                 <Button onClick={() => window.location.reload()} variant="outline" size="icon" title="Refresh Page">
+                    <RefreshCcw className="h-4 w-4" />
+                </Button>
+                <Button asChild disabled={!isAuthorized}>
+                    <Link href="/admin/projects/new">
+                        <Plus className="mr-2 h-4 w-4" /> Add New Project
+                    </Link>
+                </Button>
+            </div>
           </div>
 
           {projectsLoading ? (
             <div className="text-center py-20 flex flex-col items-center gap-4">
               <LoaderCircle className="w-8 h-8 animate-spin text-primary" />
-              <p>Fetching cloud data...</p>
+              <p>Fetching database state...</p>
             </div>
           ) : dynamicProjects && dynamicProjects.length > 0 ? (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -254,8 +270,8 @@ export default function AdminDashboard() {
           ) : (
             <div className="text-center py-20 border-2 border-dashed rounded-lg bg-muted/30">
               <Database className="w-12 h-12 text-muted-foreground/30 mx-auto mb-4" />
-              <h3 className="text-xl font-semibold mb-2">Live database is empty</h3>
-              <p className="text-muted-foreground text-sm">Sync your local projects below to populate the database.</p>
+              <h3 className="text-xl font-semibold mb-2">Cloud Storage Empty</h3>
+              <p className="text-muted-foreground text-sm">No projects found in Firestore. Use the sync section below to populate.</p>
             </div>
           )}
         </section>
@@ -263,8 +279,8 @@ export default function AdminDashboard() {
         {unsyncedHardcoded.length > 0 && (
           <section className="pt-8 border-t">
              <div className="mb-8">
-              <h2 className="text-2xl font-bold font-headline">Sync Code-to-Cloud</h2>
-              <p className="text-muted-foreground text-sm">These projects exist in your local code. Click sync to save them permanently to Firestore.</p>
+              <h2 className="text-2xl font-bold font-headline">Sync Code to Cloud</h2>
+              <p className="text-muted-foreground text-sm">Hardcoded projects not yet present in your database.</p>
             </div>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {unsyncedHardcoded.map((project) => (
@@ -285,7 +301,7 @@ export default function AdminDashboard() {
                         ) : (
                           <Save className="mr-2 h-4 w-4" />
                         )}
-                        {isSyncing === project.id ? 'Saving...' : 'Sync to Cloud'}
+                        {isSyncing === project.id ? 'Syncing...' : 'Sync to Cloud'}
                       </Button>
                     </CardFooter>
                   </Card>
