@@ -3,13 +3,15 @@
 
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { signInWithPopup, GoogleAuthProvider } from 'firebase/auth';
+import { signInWithPopup, GoogleAuthProvider, signOut } from 'firebase/auth';
 import { useUser } from '@/firebase';
 import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle, CardContent, CardFooter } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
 import { LoaderCircle, Lock } from 'lucide-react';
 import Link from 'next/link';
+
+const ADMIN_EMAIL = "fasinujoshua0@gmail.com";
 
 export default function AdminLoginPage() {
   const [isLoggingIn, setIsLoggingIn] = useState(false);
@@ -19,9 +21,14 @@ export default function AdminLoginPage() {
 
   useEffect(() => {
     if (user) {
-      router.push('/admin/dashboard');
+      if (user.email === ADMIN_EMAIL) {
+        router.push('/admin/dashboard');
+      } else {
+        // Log out unauthorized users who might have reached here
+        if (auth) signOut(auth);
+      }
     }
-  }, [user, router]);
+  }, [user, router, auth]);
 
   const handleGoogleLogin = async () => {
     if (!auth) {
@@ -37,12 +44,23 @@ export default function AdminLoginPage() {
     const provider = new GoogleAuthProvider();
     
     try {
-      await signInWithPopup(auth, provider);
-      toast({
-        title: 'Welcome back, Admin!',
-        description: 'Redirecting to your dashboard...',
-      });
-      router.push('/admin/dashboard');
+      const result = await signInWithPopup(auth, provider);
+      const signedInUser = result.user;
+
+      if (signedInUser.email !== ADMIN_EMAIL) {
+        await signOut(auth);
+        toast({
+          title: 'Access Denied',
+          description: `The account ${signedInUser.email} is not authorized for this portal.`,
+          variant: 'destructive',
+        });
+      } else {
+        toast({
+          title: 'Welcome back, Admin!',
+          description: 'Redirecting to your dashboard...',
+        });
+        router.push('/admin/dashboard');
+      }
     } catch (error: any) {
       console.error('Login error:', error);
       toast({

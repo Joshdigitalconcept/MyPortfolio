@@ -27,21 +27,23 @@ export default function AdminDashboard() {
   const { toast } = useToast();
   const [isSyncing, setIsSyncing] = useState<string | null>(null);
 
+  const isAuthorized = user?.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase();
+
+  useEffect(() => {
+    if (!authLoading && (!user || user.email !== ADMIN_EMAIL)) {
+      if (user && auth) signOut(auth);
+      router.push('/admin/login');
+    }
+  }, [user, authLoading, router, auth]);
+
   const projectsQuery = useMemo(() => {
-    if (!firestore) return null;
+    if (!firestore || !isAuthorized) return null;
     return query(collection(firestore, 'projects'), orderBy('createdAt', 'desc'));
-  }, [firestore]);
+  }, [firestore, isAuthorized]);
 
   const { data: dynamicProjects, loading: projectsLoading } = useCollection(projectsQuery);
 
-  const isAuthorized = user?.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase();
   const isFirebaseConnected = !!firestore;
-
-  useEffect(() => {
-    if (!authLoading && !user) {
-      router.push('/admin/login');
-    }
-  }, [user, authLoading, router]);
 
   const handleLogout = async () => {
     if (!auth) return;
@@ -50,7 +52,7 @@ export default function AdminDashboard() {
   };
 
   const handleDelete = (id: string) => {
-    if (!firestore) return;
+    if (!firestore || !isAuthorized) return;
     if (!confirm('Are you sure you want to delete this project? Persisted data will be removed forever.')) return;
     
     const docRef = doc(firestore, 'projects', id);
@@ -126,7 +128,7 @@ export default function AdminDashboard() {
   }, [dynamicProjects]);
 
   if (authLoading) return <div className="min-h-screen flex items-center justify-center">Authenticating...</div>;
-  if (!user) return null;
+  if (!user || user.email !== ADMIN_EMAIL) return null;
 
   return (
     <div className="min-h-screen bg-background">
@@ -198,16 +200,6 @@ export default function AdminDashboard() {
                 </CardHeader>
             </Card>
         </section>
-
-        {!isAuthorized && isFirebaseConnected && (
-            <Alert variant="destructive">
-                <AlertTriangle className="h-4 w-4" />
-                <AlertTitle>Account Not Authorized</AlertTitle>
-                <AlertDescription>
-                    You are signed in as <strong>{user.email}</strong>. This account does not have write permissions in Firestore. Please sign out and use <strong>{ADMIN_EMAIL}</strong>.
-                </AlertDescription>
-            </Alert>
-        )}
 
         <section>
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">

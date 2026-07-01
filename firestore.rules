@@ -4,7 +4,9 @@ service cloud.firestore {
   match /databases/{database}/documents {
     // Helper function to check if the user is the authorized admin
     function isAdmin() {
-      return request.auth != null && request.auth.token.email == "fasinujoshua0@gmail.com";
+      return request.auth != null && 
+             request.auth.token.email_verified == true &&
+             request.auth.token.email == "fasinujoshua0@gmail.com";
     }
 
     // Projects: Publicly readable, only admin can write
