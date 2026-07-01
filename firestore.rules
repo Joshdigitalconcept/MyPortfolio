@@ -6,15 +6,13 @@ service cloud.firestore {
     function isAdmin() {
       return request.auth != null && 
              request.auth.token.email != null &&
-             request.auth.token.email.lower() == "fasinujoshua0@gmail.com";
+             request.auth.token.email == "fasinujoshua0@gmail.com";
     }
 
     // Projects: Publicly readable, only admin can write
     match /projects/{projectId} {
-      // 'read' covers 'get' and 'list'
       allow read: if true;
-      // 'write' covers 'create', 'update', and 'delete'
-      allow write: if isAdmin();
+      allow create, update, delete: if isAdmin();
     }
     
     // Contacts: Public can create, only admin can manage
