@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
@@ -9,7 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle, CardContent, CardFooter, CardDescription } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { Plus, LogOut, LayoutDashboard, Trash2, Edit, Globe, Save, LoaderCircle, AlertTriangle, Database } from 'lucide-react';
+import { Plus, LogOut, LayoutDashboard, Trash2, Edit, Save, LoaderCircle, AlertTriangle, Database, CheckCircle2, XCircle, ShieldCheck } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { signOut } from 'firebase/auth';
 import { projects as hardcodedProjects } from '@/lib/data.tsx';
@@ -17,6 +16,8 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { errorEmitter } from '@/firebase/error-emitter';
 import { FirestorePermissionError } from '@/firebase/errors';
 import Link from 'next/link';
+
+const ADMIN_EMAIL = "fasinujoshua0@gmail.com";
 
 export default function AdminDashboard() {
   const { user, loading: authLoading, auth } = useUser();
@@ -30,7 +31,10 @@ export default function AdminDashboard() {
     return query(collection(firestore, 'projects'), orderBy('createdAt', 'desc'));
   }, [firestore]);
 
-  const { data: dynamicProjects, loading: projectsLoading, error: firestoreError } = useCollection(projectsQuery);
+  const { data: dynamicProjects, loading: projectsLoading } = useCollection(projectsQuery);
+
+  const isAuthorized = user?.email === ADMIN_EMAIL;
+  const isFirebaseConnected = !!firestore;
 
   useEffect(() => {
     if (!authLoading && !user) {
@@ -65,7 +69,16 @@ export default function AdminDashboard() {
     if (!firestore) {
       toast({ 
         title: 'Not Connected', 
-        description: 'Firebase is not configured. Please check your environment variables.',
+        description: 'Firebase keys are missing. Data cannot be saved to the cloud.',
+        variant: 'destructive'
+      });
+      return;
+    }
+
+    if (!isAuthorized) {
+      toast({ 
+        title: 'Permission Denied', 
+        description: `Only ${ADMIN_EMAIL} can write to the database.`,
         variant: 'destructive'
       });
       return;
@@ -73,7 +86,6 @@ export default function AdminDashboard() {
     
     setIsSyncing(project.id);
     
-    // Find the placeholder image for this project to sync it as well
     const placeholder = PlaceHolderImages.find(p => p.id === project.id);
     
     const colRef = collection(firestore, 'projects');
@@ -90,9 +102,10 @@ export default function AdminDashboard() {
       syncedFromHardcoded: true
     };
 
+    // We do not await here to allow optimistic UI updates
     addDoc(colRef, projectData)
       .then(() => {
-        toast({ title: 'Synced!', description: `${project.title} saved to database.` });
+        toast({ title: 'Success!', description: `${project.title} is now in the cloud.` });
         setIsSyncing(null);
       })
       .catch(async (err) => {
@@ -134,26 +147,76 @@ export default function AdminDashboard() {
         </div>
       </header>
 
-      <main className="container mx-auto px-4 py-8 space-y-12">
-        {!firestore && (
-           <Alert variant="destructive" className="mb-8">
+      <main className="container mx-auto px-4 py-8 space-y-8">
+        {/* Connection Status Section */}
+        <section className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <Card className={isFirebaseConnected ? "border-green-500/20 bg-green-500/5" : "border-red-500/20 bg-red-500/5"}>
+                <CardHeader className="p-4 flex flex-row items-center gap-3 space-y-0">
+                    {isFirebaseConnected ? <CheckCircle2 className="text-green-500" /> : <XCircle className="text-red-500" />}
+                    <div>
+                        <CardTitle className="text-sm font-bold">Firebase Connection</CardTitle>
+                        <CardDescription className="text-xs">
+                            {isFirebaseConnected ? "Keys active & valid" : "Missing Environment Variables"}
+                        </CardDescription>
+                    </div>
+                </CardHeader>
+            </Card>
+
+            <Card className={isAuthorized ? "border-green-500/20 bg-green-500/5" : "border-red-500/20 bg-red-500/5"}>
+                <CardHeader className="p-4 flex flex-row items-center gap-3 space-y-0">
+                    <ShieldCheck className={isAuthorized ? "text-green-500" : "text-red-500"} />
+                    <div>
+                        <CardTitle className="text-sm font-bold">Admin Privileges</CardTitle>
+                        <CardDescription className="text-xs">
+                            {isAuthorized ? "Full write access" : "Unauthorized Email"}
+                        </CardDescription>
+                    </div>
+                </CardHeader>
+            </Card>
+
+            <Card className="border-primary/20 bg-primary/5">
+                <CardHeader className="p-4 flex flex-row items-center gap-3 space-y-0">
+                    <Database className="text-primary" />
+                    <div>
+                        <CardTitle className="text-sm font-bold">Project Count</CardTitle>
+                        <CardDescription className="text-xs">
+                            {(dynamicProjects?.length || 0)} Cloud / {hardcodedProjects.length} Local
+                        </CardDescription>
+                    </div>
+                </CardHeader>
+            </Card>
+        </section>
+
+        {!isFirebaseConnected && (
+           <Alert variant="destructive">
             <AlertTriangle className="h-4 w-4" />
-            <AlertTitle>Firebase Not Connected</AlertTitle>
+            <AlertTitle>Action Required: Connect Firebase</AlertTitle>
             <AlertDescription>
-              The database service is unavailable. Please ensure your Firebase Environment Variables are correctly set in Vercel.
+              To sync projects, you must add your Firebase configuration to your environment variables. 
+              Data added now will only exist in your browser session.
             </AlertDescription>
           </Alert>
+        )}
+
+        {!isAuthorized && isFirebaseConnected && (
+            <Alert variant="destructive">
+                <AlertTriangle className="h-4 w-4" />
+                <AlertTitle>Access Restricted</AlertTitle>
+                <AlertDescription>
+                    You are signed in as <strong>{user.email}</strong>. Only <strong>{ADMIN_EMAIL}</strong> has permission to save data to the database.
+                </AlertDescription>
+            </Alert>
         )}
 
         <section>
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
             <div>
-              <h1 className="text-3xl font-bold font-headline">Database Projects</h1>
-              <p className="text-muted-foreground">Projects currently stored in Firestore.</p>
+              <h1 className="text-3xl font-bold font-headline">Cloud Projects</h1>
+              <p className="text-muted-foreground text-sm">Persisted in Google Firebase.</p>
             </div>
             <Button asChild disabled={!firestore}>
               <Link href="/admin/projects/new">
-                <Plus className="mr-2 h-4 w-4" /> Add Project
+                <Plus className="mr-2 h-4 w-4" /> Add New Project
               </Link>
             </Button>
           </div>
@@ -161,20 +224,20 @@ export default function AdminDashboard() {
           {projectsLoading ? (
             <div className="text-center py-20 flex flex-col items-center gap-4">
               <LoaderCircle className="w-8 h-8 animate-spin text-primary" />
-              <p>Fetching projects from Firestore...</p>
+              <p>Fetching cloud data...</p>
             </div>
           ) : dynamicProjects && dynamicProjects.length > 0 ? (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               {dynamicProjects.map((project: any) => (
-                <Card key={project.id} className="flex flex-col group border-primary/10 hover:border-primary/30 transition-all">
+                <Card key={project.id} className="flex flex-col group border-primary/10 hover:border-primary/30 transition-all shadow-sm">
                   <CardHeader>
                     <div className="flex justify-between items-start">
-                      <CardTitle className="text-xl line-clamp-1">{project.title}</CardTitle>
-                      <Badge variant="outline">{project.category}</Badge>
+                      <CardTitle className="text-lg line-clamp-1">{project.title}</CardTitle>
+                      <Badge variant="outline" className="text-[10px]">{project.category}</Badge>
                     </div>
                   </CardHeader>
                   <CardContent className="flex-grow">
-                    <p className="text-sm text-muted-foreground line-clamp-3">{project.description}</p>
+                    <p className="text-sm text-muted-foreground line-clamp-2">{project.description}</p>
                   </CardContent>
                   <CardFooter className="border-t pt-4 gap-2">
                     <Button asChild variant="outline" size="sm" className="flex-1">
@@ -197,38 +260,38 @@ export default function AdminDashboard() {
           ) : (
             <div className="text-center py-20 border-2 border-dashed rounded-lg bg-muted/30">
               <Database className="w-12 h-12 text-muted-foreground/30 mx-auto mb-4" />
-              <h3 className="text-xl font-semibold mb-2">No projects found in database</h3>
-              <p className="text-muted-foreground">Sync your hardcoded projects or create a new one to get started.</p>
+              <h3 className="text-xl font-semibold mb-2">Database is empty</h3>
+              <p className="text-muted-foreground text-sm">Sync your local projects below to populate the database.</p>
             </div>
           )}
         </section>
 
         {unsyncedHardcoded.length > 0 && (
-          <section className="pt-12 border-t">
+          <section className="pt-8 border-t">
              <div className="mb-8">
-              <h2 className="text-2xl font-bold font-headline">Unsynced Code Projects</h2>
-              <p className="text-muted-foreground">These projects exist in your code but not yet in your database.</p>
+              <h2 className="text-2xl font-bold font-headline">Unsynced Local Projects</h2>
+              <p className="text-muted-foreground text-sm">These projects are defined in your code but not yet in your cloud database.</p>
             </div>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {unsyncedHardcoded.map((project) => (
-                  <Card key={project.id} className="bg-muted/20 border-dashed">
+                  <Card key={project.id} className="bg-muted/20 border-dashed border-2">
                     <CardHeader>
-                      <CardTitle className="text-lg">{project.title}</CardTitle>
-                      <CardDescription>{project.category}</CardDescription>
+                      <CardTitle className="text-base">{project.title}</CardTitle>
+                      <CardDescription className="text-xs">{project.category}</CardDescription>
                     </CardHeader>
                     <CardFooter>
                       <Button 
                         onClick={() => syncProjectToDb(project)} 
                         className="w-full" 
                         variant="secondary"
-                        disabled={isSyncing === project.id || !firestore}
+                        disabled={isSyncing === project.id || !firestore || !isAuthorized}
                       >
                         {isSyncing === project.id ? (
                           <LoaderCircle className="mr-2 h-4 w-4 animate-spin" />
                         ) : (
                           <Save className="mr-2 h-4 w-4" />
                         )}
-                        Sync to Firestore
+                        {isSyncing === project.id ? 'Syncing...' : 'Sync to Cloud'}
                       </Button>
                     </CardFooter>
                   </Card>
