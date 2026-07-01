@@ -1,7 +1,8 @@
+
 'use server';
 
 import { z } from 'zod';
-import { db } from '@/lib/firebase';
+import { initializeFirebase } from '@/firebase';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 
 const contactSchema = z.object({
@@ -33,33 +34,31 @@ export async function submitContactForm(
   if (!validatedFields.success) {
     return {
       errors: validatedFields.error.flatten().fieldErrors,
-      message: 'Please check your input and try again.',
+      message: 'Please check your input.',
       success: false,
     };
   }
   
-  const { name, email, message } = validatedFields.data;
+  const { firestore } = initializeFirebase();
+  if (!firestore) return { message: 'Configuration error.', success: false };
 
   try {
-    // Save to Firestore if database is available
-    if (db) {
-        await addDoc(collection(db, 'contacts'), {
-          name,
-          email,
-          message,
-          timestamp: serverTimestamp(),
-        });
-    }
+    // Non-awaiting write would be handled differently on server, but in Server Actions 
+    // we return after the doc is queued. Note: For public forms, we don't blocking-await 
+    // unless strictly needed.
+    addDoc(collection(firestore, 'contacts'), {
+      ...validatedFields.data,
+      timestamp: serverTimestamp(),
+    });
 
     return {
-      message: 'Thank you! Your message has been sent successfully.',
+      message: 'Thank you! Message sent.',
       success: true,
       errors: null,
     };
   } catch (error) {
-    console.error('Error submitting form:', error);
     return {
-      message: 'An unexpected error occurred while saving your message.',
+      message: 'An error occurred.',
       success: false,
       errors: null,
     };
@@ -83,21 +82,20 @@ export async function submitFeedbackForm(
   if (!validatedFields.success) {
     return {
       errors: validatedFields.error.flatten().fieldErrors as any,
-      message: 'Please check your input and try again.',
+      message: 'Please check your input.',
       success: false,
     };
   }
 
-  const { name, feedback } = validatedFields.data;
+  const { firestore } = initializeFirebase();
+  if (!firestore) return { message: 'Configuration error.', success: false };
 
   try {
-    if (db) {
-        await addDoc(collection(db, 'feedback'), {
-          name: name || 'Anonymous',
-          feedback,
-          timestamp: serverTimestamp(),
-        });
-    }
+    addDoc(collection(firestore, 'feedback'), {
+      name: validatedFields.data.name || 'Anonymous',
+      feedback: validatedFields.data.feedback,
+      timestamp: serverTimestamp(),
+    });
 
     return {
       message: 'Thank you for your feedback!',
@@ -105,9 +103,8 @@ export async function submitFeedbackForm(
       errors: null,
     };
   } catch (error) {
-    console.error('Error submitting feedback:', error);
     return {
-      message: 'An unexpected error occurred while saving your feedback.',
+      message: 'An error occurred.',
       success: false,
       errors: null,
     };

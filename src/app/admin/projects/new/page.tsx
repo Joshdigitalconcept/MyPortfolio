@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -11,7 +12,9 @@ import { Card, CardHeader, CardTitle, CardContent, CardFooter } from '@/componen
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { Badge } from '@/components/ui/badge';
-import { ArrowLeft, Save, Plus, X, LoaderCircle, Upload, Image as ImageIcon } from 'lucide-react';
+import { ArrowLeft, Save, Plus, X, LoaderCircle, Image as ImageIcon } from 'lucide-react';
+import { errorEmitter } from '@/firebase/error-emitter';
+import { FirestorePermissionError } from '@/firebase/errors';
 import {
   Select,
   SelectContent,
@@ -61,7 +64,7 @@ export default function NewProjectPage() {
     const apiKey = process.env.NEXT_PUBLIC_IMGBB_API_KEY;
 
     if (!file || !apiKey) {
-      if (!apiKey) toast({ title: 'Error', description: 'ImgBB API key is missing. Add it to environment variables.', variant: 'destructive' });
+      if (!apiKey) toast({ title: 'Error', description: 'ImgBB API key is missing.', variant: 'destructive' });
       return;
     }
 
@@ -77,13 +80,12 @@ export default function NewProjectPage() {
       const result = await response.json();
       if (result.success) {
         setFormData({ ...formData, imageUrl: result.data.url });
-        toast({ title: 'Image Uploaded', description: 'The image has been attached to the project.' });
+        toast({ title: 'Image Uploaded' });
       } else {
         throw new Error(result.error?.message || 'Upload failed');
       }
     } catch (error) {
-      console.error(error);
-      toast({ title: 'Upload Failed', description: 'Could not upload image to ImgBB.', variant: 'destructive' });
+      toast({ title: 'Upload Failed', variant: 'destructive' });
     } finally {
       setIsUploading(false);
     }
@@ -111,38 +113,46 @@ export default function NewProjectPage() {
     setFeatures(features.filter(f => f !== feature));
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!firestore) return;
 
     setIsSaving(true);
-    try {
-      await addDoc(collection(firestore, 'projects'), {
-        ...formData,
-        techStack,
-        features,
-        createdAt: serverTimestamp(),
+    const colRef = collection(firestore, 'projects');
+    const projectData = {
+      ...formData,
+      techStack,
+      features,
+      createdAt: serverTimestamp(),
+    };
+
+    addDoc(colRef, projectData)
+      .then(() => {
+        toast({ title: 'Project Created' });
+        router.push('/admin/dashboard');
+      })
+      .catch(async (err) => {
+        errorEmitter.emit('permission-error', new FirestorePermissionError({
+          path: colRef.path,
+          operation: 'create',
+          requestResourceData: projectData
+        }));
+        setIsSaving(false);
       });
-      toast({ title: 'Project Created', description: 'It is now live on your portfolio!' });
-      router.push('/admin/dashboard');
-    } catch (error) {
-      toast({ title: 'Save Failed', description: 'Could not add project.', variant: 'destructive' });
-      setIsSaving(false);
-    }
   };
 
-  if (authLoading || !user) return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
+  if (authLoading || !user) return null;
 
   return (
     <div className="min-h-screen bg-background py-12 px-4">
       <div className="max-w-4xl mx-auto">
         <Button asChild variant="ghost" className="mb-6">
-          <Link href="/admin/dashboard"><ArrowLeft className="mr-2 h-4 w-4" /> Back to Dashboard</Link>
+          <Link href="/admin/dashboard"><ArrowLeft className="mr-2 h-4 w-4" /> Back</Link>
         </Button>
 
         <Card className="glassmorphism border-primary/20">
           <CardHeader>
-            <CardTitle className="text-2xl font-bold font-headline">New Portfolio Project</CardTitle>
+            <CardTitle className="text-2xl font-bold font-headline">New Project</CardTitle>
           </CardHeader>
           <form onSubmit={handleSubmit}>
             <CardContent className="space-y-6">
@@ -151,7 +161,6 @@ export default function NewProjectPage() {
                   <Label htmlFor="title">Project Title</Label>
                   <Input 
                     id="title" 
-                    placeholder="e.g. Finance Tracker"
                     value={formData.title} 
                     onChange={(e) => setFormData({...formData, title: e.target.value})} 
                     required 
@@ -164,7 +173,7 @@ export default function NewProjectPage() {
                     onValueChange={(value) => setFormData({...formData, category: value})}
                   >
                     <SelectTrigger>
-                      <SelectValue placeholder="Select a category" />
+                      <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
                       {CATEGORIES.map(cat => (
@@ -175,11 +184,10 @@ export default function NewProjectPage() {
                 </div>
               </div>
 
-              {/* Image Upload */}
               <div className="space-y-4">
                 <Label>Cover Image</Label>
                 <div className="flex flex-col md:flex-row gap-4 items-start md:items-center">
-                  <div className="relative w-full md:w-48 h-32 rounded-lg border-2 border-dashed border-primary/20 flex items-center justify-center bg-muted/30 overflow-hidden">
+                  <div className="relative w-full md:w-48 h-32 rounded-lg border-2 border-dashed flex items-center justify-center bg-muted/30 overflow-hidden">
                     {formData.imageUrl ? (
                       <img src={formData.imageUrl} alt="Preview" className="w-full h-full object-cover" />
                     ) : (
@@ -191,24 +199,14 @@ export default function NewProjectPage() {
                       </div>
                     )}
                   </div>
-                  <div className="flex-1 w-full space-y-2">
-                    <Input 
-                      type="file" 
-                      accept="image/*" 
-                      onChange={uploadImage} 
-                      className="cursor-pointer"
-                      disabled={isUploading}
-                    />
-                    <p className="text-xs text-muted-foreground">Upload to ImgBB. Max file size: 32MB.</p>
-                  </div>
+                  <Input type="file" accept="image/*" onChange={uploadImage} disabled={isUploading} />
                 </div>
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="description">Full Description</Label>
+                <Label htmlFor="description">Description</Label>
                 <Textarea 
                   id="description" 
-                  placeholder="Tell the story of the project..."
                   value={formData.description} 
                   onChange={(e) => setFormData({...formData, description: e.target.value})} 
                   className="min-h-[120px]"
@@ -220,40 +218,24 @@ export default function NewProjectPage() {
                 <div className="space-y-4">
                   <Label>Tech Stack</Label>
                   <div className="flex gap-2">
-                    <Input 
-                      value={techInput} 
-                      onChange={(e) => setTechInput(e.target.value)} 
-                      placeholder="e.g. Flutter" 
-                      onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), addTech())}
-                    />
+                    <Input value={techInput} onChange={(e) => setTechInput(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), addTech())} />
                     <Button type="button" size="icon" onClick={addTech}><Plus className="h-4 w-4" /></Button>
                   </div>
                   <div className="flex flex-wrap gap-2">
                     {techStack.map(t => (
-                      <Badge key={t} variant="secondary" className="flex items-center gap-1">
-                        {t} 
-                        <X className="h-3 w-3 cursor-pointer hover:text-destructive" onClick={() => removeTech(t)} />
-                      </Badge>
+                      <Badge key={t} variant="secondary" className="gap-1">{t} <X className="h-3 w-3 cursor-pointer" onClick={() => removeTech(t)} /></Badge>
                     ))}
                   </div>
                 </div>
                 <div className="space-y-4">
-                  <Label>Key Features</Label>
+                  <Label>Features</Label>
                   <div className="flex gap-2">
-                    <Input 
-                      value={featureInput} 
-                      onChange={(e) => setFeatureInput(e.target.value)} 
-                      placeholder="e.g. Cloud Sync" 
-                      onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), addFeature())}
-                    />
+                    <Input value={featureInput} onChange={(e) => setFeatureInput(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), addFeature())} />
                     <Button type="button" size="icon" onClick={addFeature}><Plus className="h-4 w-4" /></Button>
                   </div>
                   <div className="flex flex-wrap gap-2">
                     {features.map(f => (
-                      <Badge key={f} variant="outline" className="flex items-center gap-1">
-                        {f} 
-                        <X className="h-3 w-3 cursor-pointer hover:text-destructive" onClick={() => removeFeature(f)} />
-                      </Badge>
+                      <Badge key={f} variant="outline" className="gap-1">{f} <X className="h-3 w-3 cursor-pointer" onClick={() => removeFeature(f)} /></Badge>
                     ))}
                   </div>
                 </div>
@@ -261,27 +243,17 @@ export default function NewProjectPage() {
 
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <Label htmlFor="github">Source Code Link (Optional)</Label>
-                  <Input 
-                    id="github" 
-                    placeholder="https://github.com/..."
-                    value={formData.github} 
-                    onChange={(e) => setFormData({...formData, github: e.target.value})} 
-                  />
+                  <Label htmlFor="github">GitHub Link</Label>
+                  <Input id="github" value={formData.github} onChange={(e) => setFormData({...formData, github: e.target.value})} />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="live">Live Demo Link (Optional)</Label>
-                  <Input 
-                    id="live" 
-                    placeholder="https://app.joshdigital.com"
-                    value={formData.live} 
-                    onChange={(e) => setFormData({...formData, live: e.target.value})} 
-                  />
+                  <Label htmlFor="live">Live Link</Label>
+                  <Input id="live" value={formData.live} onChange={(e) => setFormData({...formData, live: e.target.value})} />
                 </div>
               </div>
             </CardContent>
             <CardFooter>
-              <Button type="submit" className="w-full md:w-auto" disabled={isSaving || isUploading}>
+              <Button type="submit" disabled={isSaving || isUploading}>
                 {isSaving ? <LoaderCircle className="mr-2 h-4 w-4 animate-spin" /> : <Save className="mr-2 h-4 w-4" />}
                 Publish Project
               </Button>

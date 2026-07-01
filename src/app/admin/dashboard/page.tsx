@@ -8,10 +8,12 @@ import { collection, query, orderBy, deleteDoc, doc, addDoc, serverTimestamp } f
 import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle, CardContent, CardFooter, CardDescription } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Plus, LogOut, LayoutDashboard, Trash2, Edit, Globe, Save, CheckCircle2, LoaderCircle } from 'lucide-react';
+import { Plus, LogOut, LayoutDashboard, Trash2, Edit, Globe, Save, LoaderCircle } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { signOut } from 'firebase/auth';
 import { projects as hardcodedProjects } from '@/lib/data.tsx';
+import { errorEmitter } from '@/firebase/error-emitter';
+import { FirestorePermissionError } from '@/firebase/errors';
 import Link from 'next/link';
 
 export default function AdminDashboard() {
@@ -40,39 +42,52 @@ export default function AdminDashboard() {
     router.push('/admin/login');
   };
 
-  const handleDelete = async (id: string) => {
+  const handleDelete = (id: string) => {
     if (!firestore || !confirm('Are you sure you want to delete this project?')) return;
     
-    deleteDoc(doc(firestore, 'projects', id))
+    const docRef = doc(firestore, 'projects', id);
+    deleteDoc(docRef)
       .then(() => {
-        toast({ title: 'Deleted', description: 'Project removed from dynamic list.' });
+        toast({ title: 'Deleted', description: 'Project removed.' });
       })
-      .catch((err) => {
-        toast({ title: 'Error', description: 'Could not delete project.', variant: 'destructive' });
+      .catch(async (err) => {
+        errorEmitter.emit('permission-error', new FirestorePermissionError({
+          path: docRef.path,
+          operation: 'delete'
+        }));
       });
   };
 
-  const syncProjectToDb = async (project: any) => {
+  const syncProjectToDb = (project: any) => {
     if (!firestore) return;
     setIsSyncing(project.id);
-    try {
-      await addDoc(collection(firestore, 'projects'), {
-        title: project.title,
-        category: project.category,
-        description: project.description,
-        techStack: project.techStack,
-        features: project.features || [],
-        github: project.links?.github || '',
-        live: project.links?.live || '',
-        createdAt: serverTimestamp(),
-        syncedFromHardcoded: true
+    
+    const colRef = collection(firestore, 'projects');
+    const projectData = {
+      title: project.title,
+      category: project.category,
+      description: project.description,
+      techStack: project.techStack,
+      features: project.features || [],
+      github: project.links?.github || '',
+      live: project.links?.live || '',
+      createdAt: serverTimestamp(),
+      syncedFromHardcoded: true
+    };
+
+    addDoc(colRef, projectData)
+      .then(() => {
+        toast({ title: 'Synced!', description: `${project.title} saved to database.` });
+        setIsSyncing(null);
+      })
+      .catch(async (err) => {
+        errorEmitter.emit('permission-error', new FirestorePermissionError({
+          path: colRef.path,
+          operation: 'create',
+          requestResourceData: projectData
+        }));
+        setIsSyncing(null);
       });
-      toast({ title: 'Synced!', description: `${project.title} is now in the database.` });
-    } catch (error) {
-      toast({ title: 'Sync Failed', description: 'Could not save project.', variant: 'destructive' });
-    } finally {
-      setIsSyncing(null);
-    }
   };
 
   const unsyncedHardcoded = useMemo(() => {
@@ -105,7 +120,6 @@ export default function AdminDashboard() {
       </header>
 
       <main className="container mx-auto px-4 py-8 space-y-12">
-        {/* Dynamic Projects */}
         <section>
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
             <div>
@@ -120,7 +134,7 @@ export default function AdminDashboard() {
           </div>
 
           {projectsLoading ? (
-            <div className="text-center py-20">Fetching database projects...</div>
+            <div className="text-center py-20">Fetching projects...</div>
           ) : dynamicProjects && dynamicProjects.length > 0 ? (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               {dynamicProjects.map((project: any) => (
@@ -156,17 +170,15 @@ export default function AdminDashboard() {
             <div className="text-center py-20 border-2 border-dashed rounded-lg bg-muted/30">
               <Globe className="w-12 h-12 text-muted-foreground/30 mx-auto mb-4" />
               <h3 className="text-xl font-semibold mb-2">Database is empty</h3>
-              <p className="text-muted-foreground mb-6">Start by adding a new project or syncing your existing ones.</p>
             </div>
           )}
         </section>
 
-        {/* Hardcoded Sync Section */}
         {unsyncedHardcoded.length > 0 && (
           <section className="pt-12 border-t">
              <div className="mb-8">
               <h2 className="text-2xl font-bold font-headline">Hardcoded Projects</h2>
-              <p className="text-muted-foreground">These projects are in your code but not yet in your database.</p>
+              <p className="text-muted-foreground">Ready to sync to Firestore.</p>
             </div>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {unsyncedHardcoded.map((project) => (
@@ -187,7 +199,7 @@ export default function AdminDashboard() {
                         ) : (
                           <Save className="mr-2 h-4 w-4" />
                         )}
-                        Save to Database
+                        Sync to Database
                       </Button>
                     </CardFooter>
                   </Card>
