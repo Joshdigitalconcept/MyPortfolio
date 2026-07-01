@@ -38,8 +38,9 @@ export function useCollection<T = DocumentData>(query: Query<T> | null) {
       async (err) => {
         console.error('Firestore useCollection error:', err);
         
+        // Emit a rich error to trigger the dev overlay
         const permissionError = new FirestorePermissionError({
-          path: 'Collection Query',
+          path: 'Collection Query (Read Access)',
           operation: 'list',
         });
 
