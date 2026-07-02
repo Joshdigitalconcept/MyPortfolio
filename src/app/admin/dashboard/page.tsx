@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
@@ -50,7 +51,7 @@ export default function AdminDashboard() {
     router.push('/admin/login');
   };
 
-  const handleDelete = (id: string) => {
+  const handleDelete = async (id: string) => {
     if (!firestore || !isAuthorized) {
         toast({ title: 'Unauthorized', description: 'Permission denied.', variant: 'destructive' });
         return;
@@ -60,17 +61,17 @@ export default function AdminDashboard() {
     
     const docRef = doc(firestore, 'projects', id);
     
-    deleteDoc(docRef)
-      .then(() => {
-        toast({ title: 'Success', description: 'Project deleted from cloud.' });
-      })
-      .catch(async (err) => {
-        console.error('Delete error:', err);
-        errorEmitter.emit('permission-error', new FirestorePermissionError({
-          path: docRef.path,
-          operation: 'delete'
-        }));
-      });
+    try {
+      await deleteDoc(docRef);
+      toast({ title: 'Success', description: 'Project deleted from cloud.' });
+    } catch (err: any) {
+      console.error('Delete error:', err);
+      errorEmitter.emit('permission-error', new FirestorePermissionError({
+        path: docRef.path,
+        operation: 'delete'
+      }));
+      toast({ title: 'Delete Failed', description: err.message || 'Check your permissions.', variant: 'destructive' });
+    }
   };
 
   const syncProjectToDb = (project: any) => {
@@ -88,6 +89,7 @@ export default function AdminDashboard() {
     const docRef = doc(firestore, 'projects', project.id);
     
     const projectData = {
+      id: project.id, // Explicit ID for deduplication
       title: project.title || '',
       category: project.category || 'Other',
       description: project.description || '',

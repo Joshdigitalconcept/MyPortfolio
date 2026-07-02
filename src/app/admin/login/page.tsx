@@ -21,7 +21,7 @@ export default function AdminLoginPage() {
 
   useEffect(() => {
     if (user) {
-      if (user.email === ADMIN_EMAIL) {
+      if (user.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
         router.push('/admin/dashboard');
       } else {
         // Log out unauthorized users who might have reached here
@@ -47,7 +47,7 @@ export default function AdminLoginPage() {
       const result = await signInWithPopup(auth, provider);
       const signedInUser = result.user;
 
-      if (signedInUser.email !== ADMIN_EMAIL) {
+      if (signedInUser.email?.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
         await signOut(auth);
         toast({
           title: 'Access Denied',
@@ -62,6 +62,10 @@ export default function AdminLoginPage() {
         router.push('/admin/dashboard');
       }
     } catch (error: any) {
+      if (error.code === 'auth/popup-closed-by-user') {
+        setIsLoggingIn(false);
+        return;
+      }
       console.error('Login error:', error);
       toast({
         title: 'Login Failed',

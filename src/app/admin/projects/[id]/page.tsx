@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect, useMemo } from 'react';
@@ -64,13 +65,14 @@ export default function EditProjectPage() {
   const [isUploading, setIsUploading] = useState(false);
   const [isReady, setIsReady] = useState(false);
 
-  // Robust mapping logic
+  // robust data mapping to ensure all fields populate regardless of schema nuances
   useEffect(() => {
     if (project && !isReady) {
-      console.log('Mapping project data:', project);
+      console.log('Syncing Project Data to Form:', project);
       
       const githubUrl = project.github || project.links?.github || '';
       const liveUrl = project.live || project.links?.live || '';
+      const imageUrl = project.imageUrl || '';
 
       setFormData({
         title: project.title || '',
@@ -78,7 +80,7 @@ export default function EditProjectPage() {
         description: project.description || '',
         github: githubUrl,
         live: liveUrl,
-        imageUrl: project.imageUrl || '',
+        imageUrl: imageUrl,
       });
       
       setTechStack(Array.isArray(project.techStack) ? [...project.techStack] : []);
