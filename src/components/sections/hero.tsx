@@ -94,6 +94,7 @@ export default function Hero() {
                         alt={personalData.name}
                         fill
                         priority
+                        sizes="(max-width: 768px) 256px, 320px"
                         className="object-cover"
                         style={{ objectPosition: 'center 25%', opacity: isProfileImageLoaded ? 1 : 0 }}
                         data-ai-hint={profileImage.imageHint}
