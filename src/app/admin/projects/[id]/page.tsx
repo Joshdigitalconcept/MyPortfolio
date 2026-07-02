@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useEffect, useMemo } from 'react';
@@ -50,7 +49,7 @@ export default function EditProjectPage() {
 
   const [formData, setFormData] = useState({
     title: '',
-    category: 'Mobile App',
+    category: '',
     description: '',
     github: '',
     live: '',
@@ -72,7 +71,7 @@ export default function EditProjectPage() {
       
       const newFormData = {
         title: project.title || '',
-        category: project.category || 'Mobile App',
+        category: project.category || 'Other',
         description: project.description || '',
         github: project.github || project.links?.github || '',
         live: project.live || project.links?.live || '',

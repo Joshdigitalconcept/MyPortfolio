@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
@@ -86,12 +85,12 @@ export default function AdminDashboard() {
     // Explicit mapping to ensure cloud inventory is clean and flat
     const projectData = {
       title: project.title || '',
-      category: project.category || 'Mobile App',
+      category: project.category || 'Other',
       description: project.description || '',
       techStack: Array.isArray(project.techStack) ? project.techStack : [],
       features: Array.isArray(project.features) ? project.features : [],
-      github: project.links?.github || '',
-      live: project.links?.live || '',
+      github: project.github || project.links?.github || '',
+      live: project.live || project.links?.live || '',
       imageUrl: project.imageUrl || placeholder?.imageUrl || '',
       createdAt: serverTimestamp(),
       updatedAt: serverTimestamp(),
