@@ -35,13 +35,6 @@ export default function AdminDashboard() {
     }
   }, [user, authLoading, router, auth]);
 
-  // Log identity for debugging permission issues
-  useEffect(() => {
-    if (user) {
-      console.log('Admin Dashboard Identity:', user.email);
-    }
-  }, [user]);
-
   const projectsQuery = useMemo(() => {
     if (!firestore || !isAuthorized) return null;
     return query(collection(firestore, 'projects'), orderBy('createdAt', 'desc'));
@@ -59,19 +52,20 @@ export default function AdminDashboard() {
 
   const handleDelete = (id: string) => {
     if (!firestore || !isAuthorized) {
-        toast({ title: 'Unauthorized', variant: 'destructive' });
+        toast({ title: 'Unauthorized', description: 'Permission denied.', variant: 'destructive' });
         return;
     }
     
-    if (!confirm('Are you sure? This document will be permanently removed from the cloud database.')) return;
+    if (!confirm('Are you sure? This will permanently remove the project from the cloud.')) return;
     
     const docRef = doc(firestore, 'projects', id);
+    
     deleteDoc(docRef)
       .then(() => {
-        toast({ title: 'Deleted', description: 'Project removed from cloud inventory.' });
+        toast({ title: 'Success', description: 'Project deleted from cloud.' });
       })
       .catch(async (err) => {
-        console.error('Delete failure:', err);
+        console.error('Delete error:', err);
         errorEmitter.emit('permission-error', new FirestorePermissionError({
           path: docRef.path,
           operation: 'delete'
@@ -83,7 +77,7 @@ export default function AdminDashboard() {
     if (!firestore || !isAuthorized) {
       toast({ 
         title: 'Sync Failed', 
-        description: 'Identity not verified or database disconnected.',
+        description: 'Identity not verified.',
         variant: 'destructive'
       });
       return;
@@ -108,11 +102,10 @@ export default function AdminDashboard() {
 
     setDoc(docRef, projectData, { merge: true })
       .then(() => {
-        toast({ title: 'Synced!', description: `"${project.title}" registered in cloud.` });
+        toast({ title: 'Synced!', description: `"${project.title}" is now in the cloud.` });
         setIsSyncing(null);
       })
       .catch(async (err) => {
-        console.error('Sync error:', err);
         setIsSyncing(null);
         errorEmitter.emit('permission-error', new FirestorePermissionError({
           path: docRef.path,
@@ -129,8 +122,8 @@ export default function AdminDashboard() {
     );
   }, [dynamicProjects]);
 
-  if (authLoading) return <div className="min-h-screen flex items-center justify-center font-headline">Syncing Admin Identity...</div>;
-  if (!user || user.email?.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) return null;
+  if (authLoading) return <div className="min-h-screen flex items-center justify-center font-headline">Syncing Admin...</div>;
+  if (!user || !isAuthorized) return null;
 
   return (
     <div className="min-h-screen bg-background">
@@ -199,7 +192,7 @@ export default function AdminDashboard() {
                 <AlertTriangle className="h-4 w-4" />
                 <AlertTitle>Cloud Access Error</AlertTitle>
                 <AlertDescription>
-                    Failed to fetch inventory from Firestore: {projectsError.message}
+                    Failed to fetch inventory: {projectsError.message}
                 </AlertDescription>
             </Alert>
         )}
@@ -208,7 +201,7 @@ export default function AdminDashboard() {
           <div className="flex justify-between items-center mb-6">
             <h1 className="text-2xl font-bold font-headline">Cloud Inventory</h1>
             <div className="flex gap-2">
-                <Button onClick={() => window.location.reload()} variant="outline" size="icon" title="Refresh">
+                <Button onClick={() => window.location.reload()} variant="outline" size="icon">
                     <RefreshCcw className="h-4 w-4" />
                 </Button>
                 <Button asChild>
@@ -220,7 +213,7 @@ export default function AdminDashboard() {
           {projectsLoading ? (
             <div className="text-center py-20 flex flex-col items-center gap-4">
               <LoaderCircle className="w-8 h-8 animate-spin text-primary" />
-              <p className="text-muted-foreground">Syncing data...</p>
+              <p className="text-muted-foreground">Loading cloud inventory...</p>
             </div>
           ) : dynamicProjects && dynamicProjects.length > 0 ? (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -244,7 +237,7 @@ export default function AdminDashboard() {
           ) : (
             <div className="text-center py-20 border-2 border-dashed rounded-lg">
               <Database className="w-12 h-12 text-muted-foreground/30 mx-auto mb-4" />
-              <p className="text-muted-foreground">Your cloud database is currently empty.</p>
+              <p className="text-muted-foreground">Your cloud database is empty.</p>
             </div>
           )}
         </section>
@@ -253,14 +246,13 @@ export default function AdminDashboard() {
           <section className="pt-8 border-t">
              <div className="mb-6">
               <h2 className="text-xl font-bold font-headline">Local Static Projects</h2>
-              <p className="text-muted-foreground text-sm">Found {unsyncedHardcoded.length} static projects that can be migrated to the cloud.</p>
+              <p className="text-muted-foreground text-sm">Found {unsyncedHardcoded.length} projects that can be migrated to the cloud.</p>
             </div>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {unsyncedHardcoded.map((project) => (
                   <Card key={project.id} className="bg-muted/30 border-dashed">
                     <CardHeader>
                       <CardTitle className="text-base line-clamp-1">{project.title}</CardTitle>
-                      <CardDescription className="text-[10px]">LOCAL ID: {project.id}</CardDescription>
                     </CardHeader>
                     <CardFooter>
                       <Button 

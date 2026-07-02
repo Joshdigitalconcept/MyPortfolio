@@ -62,12 +62,12 @@ export default function EditProjectPage() {
   const [featureInput, setFeatureInput] = useState('');
   const [isSaving, setIsSaving] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
-  const [hasInitialized, setHasInitialized] = useState(false);
+  const [isReady, setIsReady] = useState(false);
 
-  // Robust data mapping from Firestore
+  // Robust mapping logic
   useEffect(() => {
-    if (project && !hasInitialized) {
-      console.log('Syncing project data to form:', project);
+    if (project && !isReady) {
+      console.log('Mapping project data:', project);
       
       const githubUrl = project.github || project.links?.github || '';
       const liveUrl = project.live || project.links?.live || '';
@@ -83,9 +83,9 @@ export default function EditProjectPage() {
       
       setTechStack(Array.isArray(project.techStack) ? [...project.techStack] : []);
       setFeatures(Array.isArray(project.features) ? [...project.features] : []);
-      setHasInitialized(true);
+      setIsReady(true);
     }
-  }, [project, hasInitialized]);
+  }, [project, isReady]);
 
   useEffect(() => {
     if (!authLoading && !user) router.push('/admin/login');
@@ -112,7 +112,7 @@ export default function EditProjectPage() {
       const result = await response.json();
       if (result.success) {
         setFormData(prev => ({ ...prev, imageUrl: result.data.url }));
-        toast({ title: 'Image Updated' });
+        toast({ title: 'Image Uploaded' });
       }
     } catch (error) {
       toast({ title: 'Upload Failed', variant: 'destructive' });
@@ -159,7 +159,7 @@ export default function EditProjectPage() {
 
     updateDoc(docRef, updateData)
       .then(() => {
-        toast({ title: 'Updated', description: 'Changes saved successfully.' });
+        toast({ title: 'Success', description: 'Project updated successfully.' });
         router.push('/admin/dashboard');
       })
       .catch(async (err) => {
@@ -172,24 +172,24 @@ export default function EditProjectPage() {
       });
   };
 
-  if (authLoading || projectLoading || (!hasInitialized && !projectError)) {
+  if (authLoading || projectLoading || !isReady) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center gap-4">
         <LoaderCircle className="w-10 h-10 animate-spin text-primary" />
-        <p className="text-muted-foreground font-headline">Retrieving cloud record...</p>
+        <p className="text-muted-foreground font-headline">Fetching project details...</p>
       </div>
     );
   }
 
-  if (projectError || (!project && !projectLoading)) {
+  if (projectError || !project) {
     return (
       <div className="min-h-screen flex items-center justify-center p-4">
         <Card className="max-w-md w-full border-destructive">
-          <CardHeader><CardTitle className="text-destructive">Sync Error</CardTitle></CardHeader>
-          <CardContent><p>The requested document could not be found or access is restricted.</p></CardContent>
+          <CardHeader><CardTitle className="text-destructive">Access Error</CardTitle></CardHeader>
+          <CardContent><p>Project not found or you don't have permission to view it.</p></CardContent>
           <CardFooter>
             <Button asChild variant="outline" className="w-full">
-              <Link href="/admin/dashboard">Return to Dashboard</Link>
+              <Link href="/admin/dashboard">Back to Dashboard</Link>
             </Button>
           </CardFooter>
         </Card>
@@ -204,12 +204,12 @@ export default function EditProjectPage() {
           <Button asChild variant="ghost">
             <Link href="/admin/dashboard"><ArrowLeft className="mr-2 h-4 w-4" /> Cancel</Link>
           </Button>
-          <Badge variant="outline" className="text-xs opacity-50 uppercase tracking-widest">Doc ID: {id}</Badge>
+          <Badge variant="outline" className="text-xs opacity-50 uppercase">ID: {id}</Badge>
         </div>
 
         <Card className="glassmorphism border-primary/20">
           <CardHeader>
-            <CardTitle className="text-2xl font-bold font-headline">Edit Project Details</CardTitle>
+            <CardTitle className="text-2xl font-bold font-headline">Edit Project</CardTitle>
           </CardHeader>
           <form onSubmit={handleSubmit}>
             <CardContent className="space-y-6">
@@ -238,7 +238,7 @@ export default function EditProjectPage() {
               </div>
 
               <div className="space-y-4">
-                <Label>Featured Image</Label>
+                <Label>Project Image</Label>
                 <div className="flex flex-col md:flex-row gap-4 items-center">
                   <div className="relative w-48 h-32 rounded-lg border bg-muted flex items-center justify-center overflow-hidden">
                     {formData.imageUrl ? (
@@ -254,7 +254,6 @@ export default function EditProjectPage() {
                   </div>
                   <div className="flex-1 space-y-2">
                     <Input type="file" accept="image/*" onChange={uploadImage} disabled={isUploading} />
-                    <p className="text-[10px] text-muted-foreground uppercase">Storage: ImgBB</p>
                   </div>
                 </div>
               </div>
@@ -278,6 +277,7 @@ export default function EditProjectPage() {
                       value={techInput} 
                       onChange={(e) => setTechInput(e.target.value)} 
                       onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), addTech())}
+                      placeholder="e.g. Flutter"
                     />
                     <Button type="button" size="icon" onClick={addTech}><Plus className="h-4 w-4" /></Button>
                   </div>
@@ -297,6 +297,7 @@ export default function EditProjectPage() {
                       value={featureInput} 
                       onChange={(e) => setFeatureInput(e.target.value)} 
                       onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), addFeature())}
+                      placeholder="e.g. Real-time chat"
                     />
                     <Button type="button" size="icon" onClick={addFeature}><Plus className="h-4 w-4" /></Button>
                   </div>
@@ -313,7 +314,7 @@ export default function EditProjectPage() {
 
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <Label htmlFor="github">GitHub</Label>
+                  <Label htmlFor="github">GitHub URL</Label>
                   <Input id="github" value={formData.github} onChange={(e) => setFormData({...formData, github: e.target.value})} placeholder="https://github.com/..." />
                 </div>
                 <div className="space-y-2">
