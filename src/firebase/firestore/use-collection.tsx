@@ -37,9 +37,8 @@ export function useCollection<T = DocumentData>(query: Query<T> | null) {
       },
       async (err: FirestoreError) => {
         // Log the full error to the console for debugging
-        console.error('Firestore useCollection full error object:', err);
+        console.warn('Firestore useCollection Error:', err.code, err.message);
         
-        // Only emit specialized permission error if it's actually a permission denial
         if (err.code === 'permission-denied') {
           const permissionError = new FirestorePermissionError({
             path: 'Collection Query',

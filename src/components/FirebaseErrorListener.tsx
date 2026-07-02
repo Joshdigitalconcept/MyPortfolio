@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useEffect } from 'react';
@@ -11,15 +10,22 @@ export function FirebaseErrorListener() {
 
   useEffect(() => {
     const handlePermissionError = (error: FirestorePermissionError) => {
+      // Always log to console for developers
       console.error('Firebase Permission Error:', error);
       
+      // DO NOT show toasts for 'get' or 'list' (read) operations.
+      // This prevents annoying 'Access Denied' popups for public visitors.
+      if (error.context?.operation === 'get' || error.context?.operation === 'list') {
+        return;
+      }
+
       const details = error.context?.requestResourceData 
         ? `\nPayload: ${JSON.stringify(error.context.requestResourceData).substring(0, 50)}...` 
         : '';
 
       toast({
-        title: 'Access Denied',
-        description: `You don't have permission to ${error.context?.operation} at ${error.context?.path}.${details}`,
+        title: 'Action Restricted',
+        description: `You don't have permission to ${error.context?.operation} this data. Please ensure you are logged in with the correct admin account.`,
         variant: 'destructive',
       });
     };

@@ -1,31 +1,26 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // FORCE REDEPLOY HASH: 77a822b3c4d5e6f7
+    // FORCE REDEPLOY HASH: 88b9c6d4e5f6a7b8
     
-    // Helper function to check if the user is the authorized admin
+    // Simple helper for admin check
     function isAuthorizedAdmin() {
       return request.auth != null && 
-             request.auth.token.email_verified == true &&
              request.auth.token.email.lower() == "fasinujoshua0@gmail.com";
     }
 
-    // Projects: Publicly readable by everyone (fixes the 'list' error)
-    // Only the verified admin can create, update, or delete
+    // Projects: Anyone can read, only the specific admin can write
     match /projects/{projectId} {
       allow read: if true;
       allow write: if isAuthorizedAdmin();
     }
     
-    // Contacts: Anyone can submit a contact request
-    // Only the admin can read or manage them
+    // Contacts & Feedback: Anyone can create, only admin can manage
     match /contacts/{contactId} {
       allow create: if true;
       allow read, update, delete: if isAuthorizedAdmin();
     }
     
-    // Feedback: Anyone can submit feedback
-    // Only the admin can read or manage them
     match /feedback/{feedbackId} {
       allow create: if true;
       allow read, update, delete: if isAuthorizedAdmin();
