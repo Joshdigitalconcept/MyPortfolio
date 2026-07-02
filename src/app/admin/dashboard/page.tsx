@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
@@ -31,6 +30,12 @@ export default function AdminDashboard() {
   const isAuthorized = user?.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase();
 
   useEffect(() => {
+    if (user) {
+      console.log('Admin Authenticated Email:', user.email);
+    }
+  }, [user]);
+
+  useEffect(() => {
     if (!authLoading && (!user || user.email?.toLowerCase() !== ADMIN_EMAIL.toLowerCase())) {
       if (user && auth) signOut(auth);
       router.push('/admin/login');
@@ -39,6 +44,8 @@ export default function AdminDashboard() {
 
   const projectsQuery = useMemo(() => {
     if (!firestore || !isAuthorized) return null;
+    // Note: If this query fails with a permission error, it might be due to missing indexes.
+    // Check the browser console for a link to create the index.
     return query(collection(firestore, 'projects'), orderBy('createdAt', 'desc'));
   }, [firestore, isAuthorized]);
 
@@ -62,6 +69,7 @@ export default function AdminDashboard() {
         toast({ title: 'Deleted', description: 'Project removed.' });
       })
       .catch(async (err) => {
+        console.error('Delete error:', err);
         errorEmitter.emit('permission-error', new FirestorePermissionError({
           path: docRef.path,
           operation: 'delete'
@@ -103,6 +111,7 @@ export default function AdminDashboard() {
         setIsSyncing(null);
       })
       .catch(async (err) => {
+        console.error('Sync error:', err);
         setIsSyncing(null);
         errorEmitter.emit('permission-error', new FirestorePermissionError({
           path: colRef.path,
@@ -168,7 +177,7 @@ export default function AdminDashboard() {
                 <CardHeader className="p-4 flex flex-row items-center gap-3 space-y-0">
                     <User className="text-primary" size={20} />
                     <div className="overflow-hidden">
-                        <CardTitle className="text-xs font-bold uppercase">User</CardTitle>
+                        <CardTitle className="text-xs font-bold uppercase">Logged In As</CardTitle>
                         <CardDescription className="text-[10px] truncate">{user.email}</CardDescription>
                     </div>
                 </CardHeader>
@@ -178,7 +187,7 @@ export default function AdminDashboard() {
                 <CardHeader className="p-4 flex flex-row items-center gap-3 space-y-0">
                     <Database className="text-primary" size={20} />
                     <div>
-                        <CardTitle className="text-xs font-bold uppercase">Live Projects</CardTitle>
+                        <CardTitle className="text-xs font-bold uppercase">Cloud Projects</CardTitle>
                         <CardDescription className="text-[10px]">{(dynamicProjects?.length || 0)} Cloud Records</CardDescription>
                     </div>
                 </CardHeader>
@@ -190,7 +199,9 @@ export default function AdminDashboard() {
                 <AlertTriangle className="h-4 w-4" />
                 <AlertTitle>Cloud Sync Restriction</AlertTitle>
                 <AlertDescription>
-                    Firestore Security Rules are denying access to list projects. Ensure rules are deployed and your email matches <strong>{ADMIN_EMAIL}</strong> exactly.
+                    {(projectsError as any).code === 'failed-precondition' 
+                      ? "A Firestore index is missing for the 'orderBy' query. Check the browser console for the creation link."
+                      : `Firestore error: ${projectsError.message}. Ensure security rules are deployed and your email matches exactly.`}
                 </AlertDescription>
             </Alert>
         )}

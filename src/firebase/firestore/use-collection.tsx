@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -37,7 +36,8 @@ export function useCollection<T = DocumentData>(query: Query<T> | null) {
         setError(null);
       },
       async (err: FirestoreError) => {
-        console.error('Firestore useCollection error:', err);
+        // Log the full error to the console for debugging
+        console.error('Firestore useCollection full error object:', err);
         
         // Only emit specialized permission error if it's actually a permission denial
         if (err.code === 'permission-denied') {
