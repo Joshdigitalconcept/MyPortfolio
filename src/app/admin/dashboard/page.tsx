@@ -83,16 +83,14 @@ export default function AdminDashboard() {
     const docRef = doc(firestore, 'projects', project.id);
     
     const projectData = {
-      id: project.id, // Explicitly keep the ID
-      title: project.title,
-      category: project.category,
-      description: project.description,
+      title: project.title || '',
+      category: project.category || 'Mobile App',
+      description: project.description || '',
       techStack: project.techStack || [],
       features: project.features || [],
       github: project.links?.github || '',
       live: project.links?.live || '',
       imageUrl: placeholder?.imageUrl || project.imageUrl || '',
-      createdAt: serverTimestamp(),
       updatedAt: serverTimestamp(),
     };
 

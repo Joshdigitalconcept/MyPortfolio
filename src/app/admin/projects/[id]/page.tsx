@@ -67,20 +67,25 @@ export default function EditProjectPage() {
   // Sync project data to local state once loaded
   useEffect(() => {
     if (project && !hasInitialized) {
-      console.log('Mapping project data for ID:', id, project);
-      setFormData({
+      console.log('Mapping fetched project data:', project);
+      
+      // Explicitly map every field from the doc to the state
+      const mappedData = {
         title: project.title || '',
         category: project.category || 'Mobile App',
         description: project.description || '',
         github: project.github || project.links?.github || '',
         live: project.live || project.links?.live || '',
         imageUrl: project.imageUrl || '',
-      });
-      setTechStack(Array.isArray(project.techStack) ? project.techStack : []);
-      setFeatures(Array.isArray(project.features) ? project.features : []);
+      };
+      
+      setFormData(mappedData);
+      setTechStack(Array.isArray(project.techStack) ? [...project.techStack] : []);
+      setFeatures(Array.isArray(project.features) ? [...project.features] : []);
+      
       setHasInitialized(true);
     }
-  }, [project, hasInitialized, id]);
+  }, [project, hasInitialized]);
 
   // Auth redirect
   useEffect(() => {
@@ -167,6 +172,7 @@ export default function EditProjectPage() {
       });
   };
 
+  // If still loading and not initialized, show loading spinner
   if (authLoading || (projectLoading && !hasInitialized)) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center gap-4">
@@ -176,6 +182,7 @@ export default function EditProjectPage() {
     );
   }
 
+  // Handle errors or missing project
   if (projectError || (!project && !projectLoading && hasInitialized)) {
     return (
       <div className="min-h-screen flex items-center justify-center p-4">
@@ -220,6 +227,7 @@ export default function EditProjectPage() {
                     value={formData.title} 
                     onChange={(e) => setFormData({...formData, title: e.target.value})} 
                     required 
+                    placeholder="Enter project title"
                   />
                 </div>
                 <div className="space-y-2">
@@ -228,7 +236,7 @@ export default function EditProjectPage() {
                     value={formData.category} 
                     onValueChange={(value) => setFormData({...formData, category: value})}
                   >
-                    <SelectTrigger><SelectValue /></SelectTrigger>
+                    <SelectTrigger><SelectValue placeholder="Select a category" /></SelectTrigger>
                     <SelectContent>
                       {CATEGORIES.map(cat => <SelectItem key={cat} value={cat}>{cat}</SelectItem>)}
                     </SelectContent>
@@ -266,6 +274,7 @@ export default function EditProjectPage() {
                   onChange={(e) => setFormData({...formData, description: e.target.value})} 
                   className="min-h-[120px]" 
                   required 
+                  placeholder="Enter detailed project description"
                 />
               </div>
 
