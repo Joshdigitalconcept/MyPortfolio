@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useMemo } from 'react';
@@ -53,7 +52,7 @@ export default function Projects() {
 
   const dynamicProjectsQuery = useMemo(() => {
     if (!firestore) return null;
-    return query(collection(firestore, 'projects'), orderBy('createdAt', 'desc'), limit(FEATURED_PROJECT_COUNT));
+    return query(collection(firestore, 'projects'), orderBy('createdAt', 'desc'), limit(10));
   }, [firestore]);
 
   const { data: dynamicProjects } = useCollection(dynamicProjectsQuery);
@@ -66,9 +65,10 @@ export default function Projects() {
       links: { github: p.github, live: p.live }
     }));
     
-    // Merge database projects with code-based projects, removing duplicates by title
+    // Merge database projects with code-based projects, deduplicating by ID
+    // Dynamic (Firestore) projects take priority over Static (hardcoded) ones
     const combined = [...dynamic, ...staticProjects.map(p => ({ ...p, isDynamic: false }))];
-    const unique = Array.from(new Map(combined.map(item => [item.title, item])).values());
+    const unique = Array.from(new Map(combined.map(item => [item.id || item.title, item])).values());
     
     return unique.slice(0, FEATURED_PROJECT_COUNT);
   }, [dynamicProjects]);
@@ -108,7 +108,7 @@ export default function Projects() {
                 <Badge variant="default" className="absolute top-2 right-2">{project.category}</Badge>
               </div>
               <CardHeader>
-                <CardTitle>{project.title}</CardTitle>
+                <CardTitle className="line-clamp-1">{project.title}</CardTitle>
                 <div className="flex flex-wrap gap-2 pt-2">
                   {project.techStack?.map((tech: string) => (
                     <Badge key={tech} variant="secondary">{tech}</Badge>

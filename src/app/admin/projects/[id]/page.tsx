@@ -49,7 +49,7 @@ export default function EditProjectPage() {
 
   const [formData, setFormData] = useState({
     title: '',
-    category: '',
+    category: 'Mobile App',
     description: '',
     github: '',
     live: '',
@@ -69,18 +69,15 @@ export default function EditProjectPage() {
     if (project && !hasInitialized) {
       console.log('Project data received for edit:', project);
       
-      // Robust field mapping
-      const mappedData = {
+      setFormData({
         title: project.title || '',
         category: project.category || 'Mobile App',
         description: project.description || '',
-        // Handle both flattened and nested link structures
         github: project.github || project.links?.github || '',
         live: project.live || project.links?.live || '',
         imageUrl: project.imageUrl || '',
-      };
+      });
       
-      setFormData(mappedData);
       setTechStack(Array.isArray(project.techStack) ? [...project.techStack] : []);
       setFeatures(Array.isArray(project.features) ? [...project.features] : []);
       

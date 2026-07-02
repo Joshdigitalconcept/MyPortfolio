@@ -91,10 +91,10 @@ export default function AdminDashboard() {
       github: project.links?.github || '',
       live: project.links?.live || '',
       imageUrl: placeholder?.imageUrl || project.imageUrl || '',
+      createdAt: serverTimestamp(), // Use server timestamp for sorting
       updatedAt: serverTimestamp(),
     };
 
-    // Use setDoc to use the project's own ID as the document ID
     setDoc(docRef, projectData, { merge: true })
       .then(() => {
         toast({ title: 'Success', description: `${project.title} synced.` });
@@ -113,8 +113,9 @@ export default function AdminDashboard() {
 
   const unsyncedHardcoded = useMemo(() => {
     if (!dynamicProjects) return hardcodedProjects;
+    // Deduplicate by ID to ensure hardcoded projects disappear after sync even if edited
     return hardcodedProjects.filter(hp => 
-      !dynamicProjects.some((dp: any) => dp.title === hp.title || dp.id === hp.id)
+      !dynamicProjects.some((dp: any) => dp.id === hp.id)
     );
   }, [dynamicProjects]);
 
@@ -216,7 +217,7 @@ export default function AdminDashboard() {
               {dynamicProjects.map((project: any) => (
                 <Card key={project.id} className="group hover:border-primary/30 transition-all">
                   <CardHeader>
-                    <CardTitle className="text-lg">{project.title}</CardTitle>
+                    <CardTitle className="text-lg line-clamp-1">{project.title}</CardTitle>
                     <Badge variant="secondary" className="w-fit">{project.category}</Badge>
                   </CardHeader>
                   <CardFooter className="gap-2">
@@ -248,7 +249,7 @@ export default function AdminDashboard() {
                 {unsyncedHardcoded.map((project) => (
                   <Card key={project.id} className="bg-muted/30 border-dashed">
                     <CardHeader>
-                      <CardTitle className="text-base">{project.title}</CardTitle>
+                      <CardTitle className="text-base line-clamp-1">{project.title}</CardTitle>
                     </CardHeader>
                     <CardFooter>
                       <Button 
