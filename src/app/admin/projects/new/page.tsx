@@ -12,10 +12,10 @@ import { Card, CardHeader, CardTitle, CardContent, CardFooter } from '@/componen
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { Badge } from '@/components/ui/badge';
-import { ArrowLeft, Save, Plus, X, LoaderCircle, Image as ImageIcon, AlertCircle } from 'lucide-react';
+import { Switch } from '@/components/ui/switch';
+import { ArrowLeft, Save, Plus, X, LoaderCircle, Image as ImageIcon } from 'lucide-react';
 import { errorEmitter } from '@/firebase/error-emitter';
 import { FirestorePermissionError } from '@/firebase/errors';
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import {
   Select,
   SelectContent,
@@ -47,6 +47,7 @@ export default function NewProjectPage() {
     github: '',
     live: '',
     imageUrl: '',
+    isFeatured: false,
   });
   
   const [techInput, setTechInput] = useState('');
@@ -65,13 +66,8 @@ export default function NewProjectPage() {
     const apiKey = process.env.NEXT_PUBLIC_IMGBB_API_KEY;
 
     if (!file) return;
-    
     if (!apiKey) {
-      toast({ 
-        title: 'Upload Disabled', 
-        description: 'ImgBB API key is missing from your environment variables.', 
-        variant: 'destructive' 
-      });
+      toast({ title: 'Upload Disabled', description: 'ImgBB API key is missing.', variant: 'destructive' });
       return;
     }
 
@@ -87,12 +83,10 @@ export default function NewProjectPage() {
       const result = await response.json();
       if (result.success) {
         setFormData({ ...formData, imageUrl: result.data.url });
-        toast({ title: 'Upload Successful', description: 'Image hosted on ImgBB.' });
-      } else {
-        throw new Error(result.error?.message || 'Upload failed');
+        toast({ title: 'Uploaded' });
       }
     } catch (error) {
-      toast({ title: 'Upload Failed', description: 'Could not connect to ImgBB.', variant: 'destructive' });
+      toast({ title: 'Upload Failed', variant: 'destructive' });
     } finally {
       setIsUploading(false);
     }
@@ -122,10 +116,7 @@ export default function NewProjectPage() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!firestore) {
-      toast({ title: 'Connection Error', description: 'Database instance not found.', variant: 'destructive' });
-      return;
-    }
+    if (!firestore) return;
 
     setIsSaving(true);
     const colRef = collection(firestore, 'projects');
@@ -138,7 +129,7 @@ export default function NewProjectPage() {
 
     addDoc(colRef, projectData)
       .then(() => {
-        toast({ title: 'Published!', description: 'Your new project is now live.' });
+        toast({ title: 'Published!' });
         router.push('/admin/dashboard');
       })
       .catch(async (err) => {
@@ -157,18 +148,8 @@ export default function NewProjectPage() {
     <div className="min-h-screen bg-background py-12 px-4">
       <div className="max-w-4xl mx-auto">
         <Button asChild variant="ghost" className="mb-6">
-          <Link href="/admin/dashboard"><ArrowLeft className="mr-2 h-4 w-4" /> Back to Dashboard</Link>
+          <Link href="/admin/dashboard"><ArrowLeft className="mr-2 h-4 w-4" /> Back</Link>
         </Button>
-
-        {!firestore && (
-           <Alert variant="destructive" className="mb-8">
-            <AlertCircle className="h-4 w-4" />
-            <AlertTitle>Write Access Restricted</AlertTitle>
-            <AlertDescription>
-              Firebase is not fully connected. Check your .env file or Vercel settings.
-            </AlertDescription>
-          </Alert>
-        )}
 
         <Card className="glassmorphism border-primary/20">
           <CardHeader>
@@ -176,9 +157,21 @@ export default function NewProjectPage() {
           </CardHeader>
           <form onSubmit={handleSubmit}>
             <CardContent className="space-y-6">
+              <div className="flex items-center justify-between p-4 bg-primary/5 rounded-lg border border-primary/10">
+                <div className="space-y-0.5">
+                  <Label htmlFor="featured-toggle">Feature on Homepage</Label>
+                  <p className="text-xs text-muted-foreground">This project will be highlighted in your portfolio's main section.</p>
+                </div>
+                <Switch 
+                  id="featured-toggle" 
+                  checked={formData.isFeatured} 
+                  onCheckedChange={(val) => setFormData({...formData, isFeatured: val})}
+                />
+              </div>
+
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <Label htmlFor="title">Project Title</Label>
+                  <Label htmlFor="title">Title</Label>
                   <Input 
                     id="title" 
                     value={formData.title} 
@@ -192,13 +185,9 @@ export default function NewProjectPage() {
                     value={formData.category} 
                     onValueChange={(value) => setFormData({...formData, category: value})}
                   >
-                    <SelectTrigger>
-                      <SelectValue />
-                    </SelectTrigger>
+                    <SelectTrigger><SelectValue /></SelectTrigger>
                     <SelectContent>
-                      {CATEGORIES.map(cat => (
-                        <SelectItem key={cat} value={cat}>{cat}</SelectItem>
-                      ))}
+                      {CATEGORIES.map(cat => <SelectItem key={cat} value={cat}>{cat}</SelectItem>)}
                     </SelectContent>
                   </Select>
                 </div>
@@ -206,8 +195,8 @@ export default function NewProjectPage() {
 
               <div className="space-y-4">
                 <Label>Cover Image</Label>
-                <div className="flex flex-col md:flex-row gap-4 items-start md:items-center">
-                  <div className="relative w-full md:w-48 h-32 rounded-lg border-2 border-dashed flex items-center justify-center bg-muted/30 overflow-hidden">
+                <div className="flex flex-col md:flex-row gap-4 items-center">
+                  <div className="relative w-48 h-32 rounded-lg border-2 border-dashed flex items-center justify-center bg-muted/30 overflow-hidden">
                     {formData.imageUrl ? (
                       <img src={formData.imageUrl} alt="Preview" className="w-full h-full object-cover" />
                     ) : (
@@ -221,7 +210,6 @@ export default function NewProjectPage() {
                   </div>
                   <div className="flex-1 space-y-2">
                     <Input type="file" accept="image/*" onChange={uploadImage} disabled={isUploading} />
-                    <p className="text-xs text-muted-foreground">Images are uploaded to ImgBB. Max 32MB.</p>
                   </div>
                 </div>
               </div>
@@ -253,7 +241,7 @@ export default function NewProjectPage() {
                 <div className="space-y-4">
                   <Label>Features</Label>
                   <div className="flex gap-2">
-                    <Input value={featureInput} onChange={(e) => setFeatureInput(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), addFeature())} placeholder="e.g. Push Notifications" />
+                    <Input value={featureInput} onChange={(e) => setFeatureInput(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), addFeature())} placeholder="e.g. Notifications" />
                     <Button type="button" size="icon" onClick={addFeature}><Plus className="h-4 w-4" /></Button>
                   </div>
                   <div className="flex flex-wrap gap-2">
@@ -267,27 +255,18 @@ export default function NewProjectPage() {
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="space-y-2">
                   <Label htmlFor="github">GitHub URL</Label>
-                  <Input id="github" value={formData.github} onChange={(e) => setFormData({...formData, github: e.target.value})} placeholder="https://github.com/..." />
+                  <Input id="github" value={formData.github} onChange={(e) => setFormData({...formData, github: e.target.value})} />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="live">Live URL</Label>
-                  <Input id="live" value={formData.live} onChange={(e) => setFormData({...formData, live: e.target.value})} placeholder="https://..." />
+                  <Input id="live" value={formData.live} onChange={(e) => setFormData({...formData, live: e.target.value})} />
                 </div>
               </div>
             </CardContent>
             <CardFooter>
-              <Button type="submit" disabled={isSaving || isUploading || !firestore} className="w-full md:w-auto">
-                {isSaving ? (
-                  <>
-                    <LoaderCircle className="mr-2 h-4 w-4 animate-spin" />
-                    Publishing...
-                  </>
-                ) : (
-                  <>
-                    <Save className="mr-2 h-4 w-4" />
-                    Publish Project
-                  </>
-                )}
+              <Button type="submit" disabled={isSaving || isUploading} className="w-full">
+                {isSaving ? <LoaderCircle className="mr-2 h-4 w-4 animate-spin" /> : <Save className="mr-2 h-4 w-4" />}
+                {isSaving ? 'Publishing...' : 'Publish Project'}
               </Button>
             </CardFooter>
           </form>

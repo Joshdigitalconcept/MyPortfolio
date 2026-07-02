@@ -12,6 +12,7 @@
         "techStack": { "type": "array", "items": { "type": "string" }, "description": "List of technologies used." },
         "features": { "type": "array", "items": { "type": "string" }, "description": "Key features of the project." },
         "imageUrl": { "type": "string", "format": "uri", "description": "The URL of the project's cover image." },
+        "isFeatured": { "type": "boolean", "description": "Whether this project appears on the featured section of the homepage." },
         "links": {
           "type": "object",
           "properties": {

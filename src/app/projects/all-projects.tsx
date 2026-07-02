@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useMemo } from 'react';
@@ -6,9 +7,10 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { projects as staticProjects } from '@/lib/data.tsx';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { Github, ExternalLink, LayoutDashboard, Info } from 'lucide-react';
+import { Github, ExternalLink, LayoutDashboard, Info, Search } from 'lucide-react';
 import { useCollection, useFirestore } from '@/firebase';
 import { collection, query, orderBy } from 'firebase/firestore';
+import { Input } from '@/components/ui/input';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -56,14 +58,14 @@ function ProjectButton({
             Access Information
           </AlertDialogTitle>
           <AlertDialogDescription>
-            Access to the {label.toLowerCase()} is available upon request for verification or recruitment purposes. Please contact me directly to discuss further.
+            Direct links are restricted. Please contact me for verification or portfolio review.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogAction asChild>
-            <Link href="/#contact">Contact Me</Link>
+            <Link href="/#contact">Contact</Link>
           </AlertDialogAction>
-          <AlertDialogAction>Got it</AlertDialogAction>
+          <AlertDialogAction>Close</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
@@ -72,6 +74,7 @@ function ProjectButton({
 
 export default function AllProjects() {
   const [activeFilter, setActiveFilter] = useState('All');
+  const [searchTerm, setSearchTerm] = useState('');
   const firestore = useFirestore();
 
   const dynamicProjectsQuery = useMemo(() => {
@@ -103,83 +106,79 @@ export default function AllProjects() {
     return ['All', ...cats];
   }, [allProjects]);
 
-  const filteredProjects = activeFilter === 'All'
-    ? allProjects
-    : allProjects.filter(p => p.category === activeFilter);
+  const filteredProjects = useMemo(() => {
+    return allProjects.filter(p => {
+      const matchesFilter = activeFilter === 'All' || p.category === activeFilter;
+      const matchesSearch = p.title?.toLowerCase().includes(searchTerm.toLowerCase()) || 
+                            p.techStack?.some((t: string) => t.toLowerCase().includes(searchTerm.toLowerCase()));
+      return matchesFilter && matchesSearch;
+    });
+  }, [allProjects, activeFilter, searchTerm]);
 
   return (
-    <div>
-      <div className="flex justify-center flex-wrap gap-2 mb-8">
-        {categories.map(filter => (
-          <Button
-            key={filter}
-            variant={activeFilter === filter ? 'default' : 'secondary'}
-            onClick={() => setActiveFilter(filter)}
-            className="rounded-full"
-          >
-            {filter}
-          </Button>
-        ))}
-         <Button asChild variant="outline" className="rounded-full">
-            <Link href="/designs">
-                Designs
-            </Link>
-        </Button>
-         <Button asChild variant="outline" className="rounded-full">
-            <Link href="/ai">
-                AI Insights
-            </Link>
-        </Button>
+    <div className="space-y-12">
+      <div className="flex flex-col md:flex-row items-center justify-between gap-6 max-w-5xl mx-auto">
+        <div className="flex flex-wrap justify-center md:justify-start gap-2 flex-1">
+          {categories.map(filter => (
+            <Button
+              key={filter}
+              variant={activeFilter === filter ? 'default' : 'secondary'}
+              onClick={() => setActiveFilter(filter)}
+              className="rounded-full text-xs h-8"
+            >
+              {filter}
+            </Button>
+          ))}
+        </div>
+        <div className="relative w-full md:w-80">
+          <Search className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
+          <Input 
+            placeholder="Search projects..." 
+            className="pl-10 rounded-full bg-muted/50 border-transparent focus:bg-background"
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+          />
+        </div>
       </div>
 
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
         {filteredProjects.map((project: any) => {
           const projectImages = PlaceHolderImages.filter(p => p.id === project.id);
           const displayImage = project.imageUrl || (projectImages.length > 0 ? projectImages[0].imageUrl : null);
-          const imageHint = projectImages.length > 0 ? projectImages[0].imageHint : "project thumbnail";
-
+          
           const githubUrl = project.links?.github || project.github;
           const liveUrl = project.links?.live || project.live;
 
           return (
-            <Card key={project.id} className="flex flex-col overflow-hidden group">
+            <Card key={project.id} className="flex flex-col overflow-hidden group border-2 border-transparent hover:border-primary/20 transition-all duration-300">
               <div className="relative h-48 w-full overflow-hidden bg-muted">
                 {displayImage ? (
                   <div className="relative w-full h-full">
                     <img
                       src={displayImage}
                       alt={project.title}
-                      className="object-cover w-full h-full transition-transform duration-300 group-hover:scale-105"
-                      data-ai-hint={imageHint}
+                      className="object-cover w-full h-full transition-transform duration-500 group-hover:scale-110"
                     />
                   </div>
                 ) : (
-                  <div className="w-full h-full flex items-center justify-center text-muted-foreground/50">
-                    <LayoutDashboard className="w-12 h-12" />
+                  <div className="w-full h-full flex items-center justify-center text-muted-foreground/30">
+                    <LayoutDashboard className="w-16 h-16" />
                   </div>
                 )}
-                <Badge variant="default" className="absolute top-2 right-2">{project.category}</Badge>
+                <Badge variant="secondary" className="absolute top-3 left-3 backdrop-blur-md bg-background/80 text-[10px]">{project.category}</Badge>
               </div>
-              <CardHeader>
-                <CardTitle className="line-clamp-1">{project.title}</CardTitle>
-                <div className="flex flex-wrap gap-2 pt-2">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-xl line-clamp-1">{project.title}</CardTitle>
+                <div className="flex flex-wrap gap-1.5 pt-2">
                   {project.techStack?.map((tech: string) => (
-                    <Badge key={tech} variant="secondary">{tech}</Badge>
+                    <Badge key={tech} variant="outline" className="text-[9px] px-2 py-0">{tech}</Badge>
                   ))}
                 </div>
               </CardHeader>
-              <CardContent className="flex-grow">
-                <CardDescription className="line-clamp-4">{project.description}</CardDescription>
-                {project.features && project.features.length > 0 && (
-                  <>
-                    <h4 className="font-semibold mt-4 mb-2">Key Features:</h4>
-                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
-                        {project.features.slice(0, 3).map((feature: string) => <li key={feature}>{feature}</li>)}
-                    </ul>
-                  </>
-                )}
+              <CardContent className="flex-grow pt-2">
+                <CardDescription className="line-clamp-3 text-sm leading-relaxed">{project.description}</CardDescription>
               </CardContent>
-              <CardFooter className="gap-2">
+              <CardFooter className="gap-2 border-t mt-4 pt-4">
                 <ProjectButton url={githubUrl} type="github" />
                 <ProjectButton url={liveUrl} type="live" />
               </CardFooter>
@@ -187,6 +186,13 @@ export default function AllProjects() {
           );
         })}
       </div>
+      
+      {filteredProjects.length === 0 && (
+        <div className="text-center py-24 bg-muted/20 rounded-2xl border-2 border-dashed">
+          <LayoutDashboard className="mx-auto h-12 w-12 text-muted-foreground/30 mb-4" />
+          <p className="text-muted-foreground">No projects found matching your criteria.</p>
+        </div>
+      )}
     </div>
   );
 }

@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect, useMemo } from 'react';
@@ -11,6 +12,7 @@ import { Card, CardHeader, CardTitle, CardContent, CardFooter } from '@/componen
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { Badge } from '@/components/ui/badge';
+import { Switch } from '@/components/ui/switch';
 import { ArrowLeft, Save, Plus, X, LoaderCircle, Image as ImageIcon } from 'lucide-react';
 import { errorEmitter } from '@/firebase/error-emitter';
 import { FirestorePermissionError } from '@/firebase/errors';
@@ -54,6 +56,7 @@ export default function EditProjectPage() {
     github: '',
     live: '',
     imageUrl: '',
+    isFeatured: false,
   });
   
   const [techStack, setTechStack] = useState<string[]>([]);
@@ -64,22 +67,16 @@ export default function EditProjectPage() {
   const [isUploading, setIsUploading] = useState(false);
   const [isReady, setIsReady] = useState(false);
 
-  // Robust data mapping to ensure all fields populate regardless of schema nuances
   useEffect(() => {
     if (project && !isReady) {
-      console.log('Syncing Project Data to Form:', project);
-      
-      const githubUrl = project.github || project.links?.github || '';
-      const liveUrl = project.live || project.links?.live || '';
-      const imageUrl = project.imageUrl || '';
-
       setFormData({
         title: project.title || '',
         category: CATEGORIES.includes(project.category) ? project.category : 'Other',
         description: project.description || '',
-        github: githubUrl,
-        live: liveUrl,
-        imageUrl: imageUrl,
+        github: project.github || project.links?.github || '',
+        live: project.live || project.links?.live || '',
+        imageUrl: project.imageUrl || '',
+        isFeatured: !!project.isFeatured,
       });
       
       setTechStack(Array.isArray(project.techStack) ? [...project.techStack] : []);
@@ -160,7 +157,7 @@ export default function EditProjectPage() {
 
     updateDoc(docRef, updateData)
       .then(() => {
-        toast({ title: 'Success', description: 'Project updated successfully.' });
+        toast({ title: 'Success', description: 'Project updated.' });
         router.push('/admin/dashboard');
       })
       .catch(async (err) => {
@@ -177,17 +174,16 @@ export default function EditProjectPage() {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center gap-4">
         <LoaderCircle className="w-10 h-10 animate-spin text-primary" />
-        <p className="text-muted-foreground font-headline">Fetching project details...</p>
+        <p className="text-muted-foreground font-headline">Fetching data...</p>
       </div>
     );
   }
 
   if (projectError || !project) {
     return (
-      <div className="min-h-screen flex items-center justify-center p-4">
+      <div className="min-h-screen flex items-center justify-center p-4 text-center">
         <Card className="max-w-md w-full border-destructive">
-          <CardHeader><CardTitle className="text-destructive">Access Error</CardTitle></CardHeader>
-          <CardContent><p>Project not found or you don't have permission to view it.</p></CardContent>
+          <CardHeader><CardTitle className="text-destructive">Project Not Found</CardTitle></CardHeader>
           <CardFooter>
             <Button asChild variant="outline" className="w-full">
               <Link href="/admin/dashboard">Back to Dashboard</Link>
@@ -205,7 +201,6 @@ export default function EditProjectPage() {
           <Button asChild variant="ghost">
             <Link href="/admin/dashboard"><ArrowLeft className="mr-2 h-4 w-4" /> Cancel</Link>
           </Button>
-          <Badge variant="outline" className="text-xs opacity-50 uppercase">ID: {id}</Badge>
         </div>
 
         <Card className="glassmorphism border-primary/20">
@@ -214,6 +209,18 @@ export default function EditProjectPage() {
           </CardHeader>
           <form onSubmit={handleSubmit}>
             <CardContent className="space-y-6">
+              <div className="flex items-center justify-between p-4 bg-primary/5 rounded-lg border border-primary/10">
+                <div className="space-y-0.5">
+                  <Label htmlFor="featured-toggle">Feature on Homepage</Label>
+                  <p className="text-xs text-muted-foreground">Appears in the "Featured Projects" section on your landing page.</p>
+                </div>
+                <Switch 
+                  id="featured-toggle" 
+                  checked={formData.isFeatured} 
+                  onCheckedChange={(val) => setFormData({...formData, isFeatured: val})}
+                />
+              </div>
+
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="space-y-2">
                   <Label htmlFor="title">Title</Label>
@@ -230,7 +237,7 @@ export default function EditProjectPage() {
                     value={formData.category} 
                     onValueChange={(value) => setFormData({...formData, category: value})}
                   >
-                    <SelectTrigger><SelectValue placeholder="Select Category" /></SelectTrigger>
+                    <SelectTrigger><SelectValue /></SelectTrigger>
                     <SelectContent>
                       {CATEGORIES.map(cat => <SelectItem key={cat} value={cat}>{cat}</SelectItem>)}
                     </SelectContent>
@@ -286,7 +293,7 @@ export default function EditProjectPage() {
                     {techStack.map(t => (
                       <Badge key={t} variant="secondary" className="gap-1">
                         {t} 
-                        <X className="h-3 w-3 cursor-pointer hover:text-destructive" onClick={() => removeTech(t)} />
+                        <X className="h-3 w-3 cursor-pointer" onClick={() => removeTech(t)} />
                       </Badge>
                     ))}
                   </div>
@@ -306,7 +313,7 @@ export default function EditProjectPage() {
                     {features.map(f => (
                       <Badge key={f} variant="outline" className="gap-1">
                         {f} 
-                        <X className="h-3 w-3 cursor-pointer hover:text-destructive" onClick={() => removeFeature(f)} />
+                        <X className="h-3 w-3 cursor-pointer" onClick={() => removeFeature(f)} />
                       </Badge>
                     ))}
                   </div>
@@ -316,17 +323,18 @@ export default function EditProjectPage() {
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="space-y-2">
                   <Label htmlFor="github">GitHub URL</Label>
-                  <Input id="github" value={formData.github} onChange={(e) => setFormData({...formData, github: e.target.value})} placeholder="https://github.com/..." />
+                  <Input id="github" value={formData.github} onChange={(e) => setFormData({...formData, github: e.target.value})} />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="live">Live URL</Label>
-                  <Input id="live" value={formData.live} onChange={(e) => setFormData({...formData, live: e.target.value})} placeholder="https://..." />
+                  <Input id="live" value={formData.live} onChange={(e) => setFormData({...formData, live: e.target.value})} />
                 </div>
               </div>
             </CardContent>
             <CardFooter>
               <Button type="submit" disabled={isSaving || isUploading} className="w-full h-12">
-                {isSaving ? <><LoaderCircle className="mr-2 h-4 w-4 animate-spin" /> Saving...</> : <><Save className="mr-2 h-4 w-4" /> Save Changes</>}
+                {isSaving ? <LoaderCircle className="mr-2 h-4 w-4 animate-spin" /> : <Save className="mr-2 h-4 w-4" />}
+                {isSaving ? 'Updating...' : 'Save Changes'}
               </Button>
             </CardFooter>
           </form>

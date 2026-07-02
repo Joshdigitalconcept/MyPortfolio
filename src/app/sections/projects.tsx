@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useMemo } from 'react';
@@ -6,25 +7,90 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { projects as staticProjects } from '@/lib/data.tsx';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { Github, ExternalLink, ArrowRight, LayoutDashboard } from 'lucide-react';
+import { Github, ExternalLink, Info, ArrowRight, LayoutDashboard } from 'lucide-react';
 import { useCollection, useFirestore } from '@/firebase';
-import { collection, query, orderBy, limit } from 'firebase/firestore';
+import { collection, query, orderBy, where, limit } from 'firebase/firestore';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog"
 import Link from 'next/link';
 
-const FEATURED_PROJECT_COUNT = 6;
+const FEATURED_LIMIT = 6;
+
+function ProjectButton({ 
+  url, 
+  type 
+}: { 
+  url?: string; 
+  type: 'github' | 'live' 
+}) {
+  const isLink = url && url !== '#' && url !== '';
+  const label = type === 'github' ? 'GitHub' : 'Live Demo';
+  const Icon = type === 'github' ? Github : ExternalLink;
+
+  if (isLink) {
+    return (
+      <Button asChild variant={type === 'github' ? 'outline' : 'default'} size="sm">
+        <a href={url} target="_blank" rel="noopener noreferrer">
+          <Icon className="mr-2 h-4 w-4" /> {label}
+        </a>
+      </Button>
+    );
+  }
+
+  return (
+    <AlertDialog>
+      <AlertDialogTrigger asChild>
+        <Button variant={type === 'github' ? 'outline' : 'default'} size="sm">
+          <Icon className="mr-2 h-4 w-4" /> {label}
+        </Button>
+      </AlertDialogTrigger>
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle className="flex items-center gap-2">
+            <Info className="h-5 w-5" />
+            Access Information
+          </AlertDialogTitle>
+          <AlertDialogDescription>
+            Access to the {label.toLowerCase()} is available upon request for verification or recruitment purposes.
+          </AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogAction asChild>
+            <Link href="/#contact">Contact Me</Link>
+          </AlertDialogAction>
+          <AlertDialogAction>Got it</AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+  );
+}
 
 export default function Projects() {
   const firestore = useFirestore();
 
-  const dynamicProjectsQuery = useMemo(() => {
+  const featuredQuery = useMemo(() => {
     if (!firestore) return null;
-    return query(collection(firestore, 'projects'), orderBy('createdAt', 'desc'), limit(10));
+    // We prioritize projects explicitly marked as isFeatured
+    return query(
+      collection(firestore, 'projects'), 
+      where('isFeatured', '==', true),
+      orderBy('createdAt', 'desc'), 
+      limit(FEATURED_LIMIT)
+    );
   }, [firestore]);
 
-  const { data: dynamicProjects } = useCollection(dynamicProjectsQuery);
+  const { data: cloudFeatured } = useCollection(featuredQuery);
 
-  const allProjects = useMemo(() => {
-    const dynamic = (dynamicProjects || []).map((p: any) => ({
+  const featuredProjects = useMemo(() => {
+    const cloud = (cloudFeatured || []).map((p: any) => ({
       ...p,
       isDynamic: true,
       links: { 
@@ -33,41 +99,41 @@ export default function Projects() {
       }
     }));
     
-    // Merge database projects with code-based projects, deduplicating strictly by ID
-    const projectMap = new Map();
-    staticProjects.forEach(p => projectMap.set(p.id, p));
-    dynamic.forEach(p => projectMap.set(p.id, p));
-    
-    return Array.from(projectMap.values()).slice(0, FEATURED_PROJECT_COUNT);
-  }, [dynamicProjects]);
+    // If no projects are marked as featured in cloud, fallback to the first 6 static projects
+    if (cloud.length === 0) {
+      return staticProjects.slice(0, FEATURED_LIMIT);
+    }
+
+    return cloud;
+  }, [cloudFeatured]);
 
   return (
     <section id="projects" className="container mx-auto px-4">
       <div className="text-center">
         <h2 className="text-3xl md:text-4xl font-bold mb-4 font-headline">Featured Projects</h2>
         <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-8">
-          Here are some of the projects I&apos;m proud to have worked on.
+          A selection of projects I've built using modern web and mobile technologies.
         </p>
       </div>
 
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {allProjects.map((project: any) => {
+        {featuredProjects.map((project: any) => {
           const projectImages = PlaceHolderImages.filter(p => p.id === project.id);
           const displayImage = project.imageUrl || (projectImages.length > 0 ? projectImages[0].imageUrl : null);
-          const imageHint = projectImages.length > 0 ? projectImages[0].imageHint : "project thumbnail";
+          const imageHint = projectImages.length > 0 ? projectImages[0].imageHint : "project preview";
 
-          const githubLink = project.links?.github || project.github;
-          const liveLink = project.links?.live || project.live;
+          const githubUrl = project.links?.github || project.github;
+          const liveUrl = project.links?.live || project.live;
 
           return (
-            <Card key={project.id} className="flex flex-col overflow-hidden group">
+            <Card key={project.id} className="flex flex-col overflow-hidden group border-2 border-transparent hover:border-primary/20 transition-all">
               <div className="relative h-48 w-full overflow-hidden bg-muted">
                 {displayImage ? (
                   <div className="relative w-full h-full">
                     <img
                       src={displayImage}
                       alt={project.title}
-                      className="object-cover w-full h-full transition-transform duration-300 group-hover:scale-105"
+                      className="object-cover w-full h-full transition-transform duration-500 group-hover:scale-110"
                       data-ai-hint={imageHint}
                     />
                   </div>
@@ -76,42 +142,22 @@ export default function Projects() {
                     <LayoutDashboard className="w-12 h-12" />
                   </div>
                 )}
-                <Badge variant="default" className="absolute top-2 right-2">{project.category}</Badge>
+                <Badge variant="default" className="absolute top-2 right-2 backdrop-blur-md bg-primary/80">{project.category}</Badge>
               </div>
               <CardHeader>
-                <CardTitle className="line-clamp-1">{project.title}</CardTitle>
+                <CardTitle className="line-clamp-1 group-hover:text-primary transition-colors">{project.title}</CardTitle>
                 <div className="flex flex-wrap gap-2 pt-2">
-                  {project.techStack?.map((tech: string) => (
-                    <Badge key={tech} variant="secondary">{tech}</Badge>
+                  {project.techStack?.slice(0, 3).map((tech: string) => (
+                    <Badge key={tech} variant="secondary" className="text-[10px]">{tech}</Badge>
                   ))}
                 </div>
               </CardHeader>
               <CardContent className="flex-grow">
-                <CardDescription className="line-clamp-3">{project.description}</CardDescription>
-                {project.features && project.features.length > 0 && (
-                  <>
-                    <h4 className="font-semibold mt-4 mb-2 text-sm">Key Features:</h4>
-                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
-                        {project.features.slice(0, 3).map((feature: string) => <li key={feature}>{feature}</li>)}
-                    </ul>
-                  </>
-                )}
+                <CardDescription className="line-clamp-3 text-sm">{project.description}</CardDescription>
               </CardContent>
-              <CardFooter className="gap-2">
-                 {githubLink && githubLink !== '#' && (
-                    <Button asChild variant="outline" size="sm">
-                      <a href={githubLink} target="_blank" rel="noopener noreferrer">
-                        <Github className="mr-2 h-4 w-4" /> GitHub
-                      </a>
-                    </Button>
-                  )}
-                  {liveLink && liveLink !== '#' && (
-                    <Button asChild size="sm">
-                      <a href={liveLink} target="_blank" rel="noopener noreferrer">
-                        Live Demo <ExternalLink className="ml-2 h-4 w-4" />
-                      </a>
-                    </Button>
-                  )}
+              <CardFooter className="gap-2 border-t pt-4">
+                <ProjectButton url={githubUrl} type="github" />
+                <ProjectButton url={liveUrl} type="live" />
               </CardFooter>
             </Card>
           );
@@ -119,9 +165,9 @@ export default function Projects() {
       </div>
 
       <div className="text-center mt-12">
-        <Button asChild size="lg" variant="outline">
+        <Button asChild size="lg" variant="outline" className="rounded-full px-8">
           <Link href="/projects">
-            View All Projects <ArrowRight className="ml-2 h-4 w-4" />
+            Explore All Work <ArrowRight className="ml-2 h-4 w-4" />
           </Link>
         </Button>
       </div>
