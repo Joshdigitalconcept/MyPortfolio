@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useEffect, useMemo } from 'react';
@@ -45,7 +44,7 @@ export default function EditProjectPage() {
     return doc(firestore, 'projects', id as string);
   }, [firestore, id]);
 
-  const { data: project, loading: projectLoading, error: projectError } = useDoc<any>(projectRef as any);
+  const { data: project, loading: projectLoading, error: projectError } = useDoc<any>(projectRef);
 
   const [formData, setFormData] = useState({
     title: '',
@@ -63,11 +62,6 @@ export default function EditProjectPage() {
   const [isSaving, setIsSaving] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
 
-  // Redirect if not logged in
-  useEffect(() => {
-    if (!authLoading && !user) router.push('/admin/login');
-  }, [user, authLoading, router]);
-
   // Sync project data to local state once loaded
   useEffect(() => {
     if (project) {
@@ -75,14 +69,19 @@ export default function EditProjectPage() {
         title: project.title || '',
         category: project.category || 'Mobile App',
         description: project.description || '',
-        github: project.links?.github || project.github || '',
-        live: project.links?.live || project.live || '',
+        github: project.github || project.links?.github || '',
+        live: project.live || project.links?.live || '',
         imageUrl: project.imageUrl || '',
       });
       setTechStack(Array.isArray(project.techStack) ? project.techStack : []);
       setFeatures(Array.isArray(project.features) ? project.features : []);
     }
   }, [project]);
+
+  // Auth redirect
+  useEffect(() => {
+    if (!authLoading && !user) router.push('/admin/login');
+  }, [user, authLoading, router]);
 
   const uploadImage = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -104,7 +103,7 @@ export default function EditProjectPage() {
       });
       const result = await response.json();
       if (result.success) {
-        setFormData({ ...formData, imageUrl: result.data.url });
+        setFormData(prev => ({ ...prev, imageUrl: result.data.url }));
         toast({ title: 'Image Updated' });
       }
     } catch (error) {
@@ -151,7 +150,7 @@ export default function EditProjectPage() {
 
     updateDoc(docRef, updateData)
       .then(() => {
-        toast({ title: 'Project Updated', description: 'Changes have been saved to the cloud.' });
+        toast({ title: 'Project Updated', description: 'Changes have been saved.' });
         router.push('/admin/dashboard');
       })
       .catch(async (err) => {
@@ -173,7 +172,7 @@ export default function EditProjectPage() {
     );
   }
 
-  if (projectError) {
+  if (projectError || (!project && !projectLoading)) {
     return (
       <div className="min-h-screen flex items-center justify-center p-4">
         <Card className="max-w-md w-full border-destructive">
@@ -181,7 +180,7 @@ export default function EditProjectPage() {
             <CardTitle className="text-destructive">Access Error</CardTitle>
           </CardHeader>
           <CardContent>
-            <p>We couldn't load this project. Please ensure your Firebase rules allow you to read this document.</p>
+            <p>We couldn't load this project. It might have been deleted or you don't have permission.</p>
           </CardContent>
           <CardFooter>
             <Button asChild variant="outline" className="w-full">
@@ -196,9 +195,12 @@ export default function EditProjectPage() {
   return (
     <div className="min-h-screen bg-background py-12 px-4">
       <div className="max-w-4xl mx-auto">
-        <Button asChild variant="ghost" className="mb-6">
-          <Link href="/admin/dashboard"><ArrowLeft className="mr-2 h-4 w-4" /> Back to Dashboard</Link>
-        </Button>
+        <div className="flex justify-between items-center mb-6">
+          <Button asChild variant="ghost">
+            <Link href="/admin/dashboard"><ArrowLeft className="mr-2 h-4 w-4" /> Back to Dashboard</Link>
+          </Button>
+          <Badge variant="outline" className="text-xs">ID: {id}</Badge>
+        </div>
 
         <Card className="glassmorphism border-primary/20">
           <CardHeader>
@@ -233,11 +235,16 @@ export default function EditProjectPage() {
               <div className="space-y-4">
                 <Label>Cover Image</Label>
                 <div className="flex flex-col md:flex-row gap-4 items-center">
-                  <div className="w-48 h-32 rounded-lg border bg-muted flex items-center justify-center overflow-hidden">
+                  <div className="relative w-48 h-32 rounded-lg border bg-muted flex items-center justify-center overflow-hidden">
                     {formData.imageUrl ? (
                       <img src={formData.imageUrl} alt="Preview" className="object-cover h-full w-full" />
                     ) : (
                       <ImageIcon className="text-muted-foreground" />
+                    )}
+                    {isUploading && (
+                      <div className="absolute inset-0 bg-background/50 flex items-center justify-center">
+                        <LoaderCircle className="w-6 h-6 animate-spin text-primary" />
+                      </div>
                     )}
                   </div>
                   <div className="flex-1 space-y-2">

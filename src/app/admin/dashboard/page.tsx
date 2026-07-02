@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useUser, useCollection, useFirestore } from '@/firebase';
-import { collection, query, orderBy, deleteDoc, doc, addDoc, serverTimestamp } from 'firebase/firestore';
+import { collection, query, orderBy, deleteDoc, doc, setDoc, serverTimestamp } from 'firebase/firestore';
 import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle, CardContent, CardFooter, CardDescription } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -26,14 +26,7 @@ export default function AdminDashboard() {
   const { toast } = useToast();
   const [isSyncing, setIsSyncing] = useState<string | null>(null);
 
-  // Case-insensitive check for the UI
   const isAuthorized = user?.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase();
-
-  useEffect(() => {
-    if (user) {
-      console.log('Admin Authenticated Email:', user.email);
-    }
-  }, [user]);
 
   useEffect(() => {
     if (!authLoading && (!user || user.email?.toLowerCase() !== ADMIN_EMAIL.toLowerCase())) {
@@ -44,8 +37,6 @@ export default function AdminDashboard() {
 
   const projectsQuery = useMemo(() => {
     if (!firestore || !isAuthorized) return null;
-    // Note: If this query fails with a permission error, it might be due to missing indexes.
-    // Check the browser console for a link to create the index.
     return query(collection(firestore, 'projects'), orderBy('createdAt', 'desc'));
   }, [firestore, isAuthorized]);
 
@@ -69,7 +60,6 @@ export default function AdminDashboard() {
         toast({ title: 'Deleted', description: 'Project removed.' });
       })
       .catch(async (err) => {
-        console.error('Delete error:', err);
         errorEmitter.emit('permission-error', new FirestorePermissionError({
           path: docRef.path,
           operation: 'delete'
@@ -90,8 +80,8 @@ export default function AdminDashboard() {
     setIsSyncing(project.id);
     
     const placeholder = PlaceHolderImages.find(p => p.id === project.id);
+    const docRef = doc(firestore, 'projects', project.id);
     
-    const colRef = collection(firestore, 'projects');
     const projectData = {
       title: project.title,
       category: project.category,
@@ -104,17 +94,16 @@ export default function AdminDashboard() {
       createdAt: serverTimestamp(),
     };
 
-    // Initiate write
-    addDoc(colRef, projectData)
+    // Use setDoc to use the project's own ID as the document ID
+    setDoc(docRef, projectData)
       .then(() => {
         toast({ title: 'Success', description: `${project.title} synced.` });
         setIsSyncing(null);
       })
       .catch(async (err) => {
-        console.error('Sync error:', err);
         setIsSyncing(null);
         errorEmitter.emit('permission-error', new FirestorePermissionError({
-          path: colRef.path,
+          path: docRef.path,
           operation: 'create',
           requestResourceData: projectData
         }));
@@ -124,7 +113,7 @@ export default function AdminDashboard() {
   const unsyncedHardcoded = useMemo(() => {
     if (!dynamicProjects) return hardcodedProjects;
     return hardcodedProjects.filter(hp => 
-      !dynamicProjects.some((dp: any) => dp.title === hp.title)
+      !dynamicProjects.some((dp: any) => dp.title === hp.title || dp.id === hp.id)
     );
   }, [dynamicProjects]);
 
@@ -151,7 +140,6 @@ export default function AdminDashboard() {
       </header>
 
       <main className="container mx-auto px-4 py-8 space-y-8">
-        {/* Connection Status */}
         <section className="grid grid-cols-1 md:grid-cols-4 gap-4">
             <Card className={isFirebaseConnected ? "border-green-500/20 bg-green-500/5" : "border-red-500/20 bg-red-500/5"}>
                 <CardHeader className="p-4 flex flex-row items-center gap-3 space-y-0">
@@ -199,9 +187,7 @@ export default function AdminDashboard() {
                 <AlertTriangle className="h-4 w-4" />
                 <AlertTitle>Cloud Sync Restriction</AlertTitle>
                 <AlertDescription>
-                    {(projectsError as any).code === 'failed-precondition' 
-                      ? "A Firestore index is missing for the 'orderBy' query. Check the browser console for the creation link."
-                      : `Firestore error: ${projectsError.message}. Ensure security rules are deployed and your email matches exactly.`}
+                    Firestore error: {projectsError.message}.
                 </AlertDescription>
             </Alert>
         )}
