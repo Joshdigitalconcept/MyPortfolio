@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useMemo } from 'react';
@@ -62,19 +61,16 @@ export default function AllProjects() {
     const dynamic = (dynamicProjects || []).map((p: any) => ({
       ...p,
       isDynamic: true,
-      // Map cloud field names to expected UI structure
+      // Map cloud field names to expected UI structure for links
       links: { 
-        github: p.github || p.links?.github || '', 
-        live: p.live || p.links?.live || '' 
+        github: p.github || (typeof p.links === 'object' ? p.links?.github : ''), 
+        live: p.live || (typeof p.links === 'object' ? p.links?.live : '') 
       }
     }));
     
     // Merge database projects with code-based projects, deduplicating strictly by ID
-    // Dynamic (Firestore) projects take priority over Static (hardcoded) ones
-    const combined = [...dynamic, ...staticProjects.map(p => ({ ...p, isDynamic: false }))];
-    
-    // Map by ID to ensure hardcoded projects are replaced by their cloud versions even if edited
-    const unique = Array.from(new Map(combined.map(item => [item.id, item])).values());
+    // Dynamic (Firestore) projects take priority over Static (hardcoded) ones by coming LAST in the map construction
+    const unique = Array.from(new Map([...staticProjects, ...dynamic].map(item => [item.id, item])).values());
     
     return unique;
   }, [dynamicProjects]);
@@ -88,7 +84,7 @@ export default function AllProjects() {
     ? allProjects
     : allProjects.filter(p => p.category === activeFilter);
 
-  return (
+  return (activeFilter === 'All' || activeFilter === 'All') ? (
     <div>
       <div className="flex justify-center flex-wrap gap-2 mb-8">
         {categories.map(filter => (
@@ -158,7 +154,7 @@ export default function AllProjects() {
                 )}
               </CardContent>
               <CardFooter className="gap-2">
-                 {project.links?.github && (
+                 {(project.links?.github || project.github) && (
                     <RequestInfoDialog
                       triggerButton={
                         <Button variant="outline" size="sm">
@@ -167,7 +163,7 @@ export default function AllProjects() {
                       }
                     />
                   )}
-                  {project.links?.live && (
+                  {(project.links?.live || project.live) && (
                     <RequestInfoDialog
                       triggerButton={
                         <Button size="sm">
@@ -182,5 +178,5 @@ export default function AllProjects() {
         })}
       </div>
     </div>
-  );
+  ) : null;
 }

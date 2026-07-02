@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useMemo } from 'react';
@@ -64,16 +63,14 @@ export default function Projects() {
       ...p,
       isDynamic: true,
       links: { 
-        github: p.github || p.links?.github || '', 
-        live: p.live || p.links?.live || '' 
+        github: p.github || (typeof p.links === 'object' ? p.links?.github : ''), 
+        live: p.live || (typeof p.links === 'object' ? p.links?.live : '') 
       }
     }));
     
     // Merge database projects with code-based projects, deduplicating strictly by ID
-    const combined = [...dynamic, ...staticProjects.map(p => ({ ...p, isDynamic: false }))];
-    
-    // Deduplicate by ID - Cloud wins
-    const unique = Array.from(new Map(combined.map(item => [item.id, item])).values());
+    // Priority: Cloud wins (so Cloud comes last in the Map spread)
+    const unique = Array.from(new Map([...staticProjects, ...dynamic].map(item => [item.id, item])).values());
     
     return unique.slice(0, FEATURED_PROJECT_COUNT);
   }, [dynamicProjects]);
@@ -132,7 +129,7 @@ export default function Projects() {
                 )}
               </CardContent>
               <CardFooter className="gap-2">
-                 {project.links?.github && (
+                 {(project.links?.github || project.github) && (
                     <RequestInfoDialog
                       triggerButton={
                         <Button variant="outline" size="sm">
@@ -141,7 +138,7 @@ export default function Projects() {
                       }
                     />
                   )}
-                  {project.links?.live && (
+                  {(project.links?.live || project.live) && (
                     <RequestInfoDialog
                       triggerButton={
                         <Button size="sm">

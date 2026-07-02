@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useRef } from 'react';
 import { useRouter, useParams } from 'next/navigation';
 import { useUser, useFirestore, useDoc } from '@/firebase';
 import { doc, updateDoc, serverTimestamp } from 'firebase/firestore';
@@ -49,7 +49,7 @@ export default function EditProjectPage() {
 
   const [formData, setFormData] = useState({
     title: '',
-    category: '',
+    category: 'Mobile App',
     description: '',
     github: '',
     live: '',
@@ -62,30 +62,34 @@ export default function EditProjectPage() {
   const [features, setFeatures] = useState<string[]>([]);
   const [isSaving, setIsSaving] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
-  const [hasInitialized, setHasInitialized] = useState(false);
+  
+  // Use a ref to track if we've successfully mapped the project data once
+  const initializedRef = useRef(false);
 
-  // Sync cloud data to form state robustly
   useEffect(() => {
-    if (project && !hasInitialized) {
-      console.log('Mapping cloud data to form:', project);
+    if (project && !initializedRef.current) {
+      console.log('Project Data Received:', project);
       
+      // Map cloud data with robust link extraction
+      const githubVal = project.github || (project.links && typeof project.links === 'object' ? project.links.github : '');
+      const liveVal = project.live || (project.links && typeof project.links === 'object' ? project.links.live : '');
+
       setFormData({
         title: project.title || '',
-        category: project.category || 'Other',
+        category: CATEGORIES.includes(project.category) ? project.category : 'Other',
         description: project.description || '',
-        github: project.github || project.links?.github || '',
-        live: project.live || project.links?.live || '',
+        github: githubVal || '',
+        live: liveVal || '',
         imageUrl: project.imageUrl || '',
       });
       
       setTechStack(Array.isArray(project.techStack) ? [...project.techStack] : []);
       setFeatures(Array.isArray(project.features) ? [...project.features] : []);
       
-      setHasInitialized(true);
+      initializedRef.current = true;
     }
-  }, [project, hasInitialized]);
+  }, [project]);
 
-  // Handle unauthorized access
   useEffect(() => {
     if (!authLoading && !user) router.push('/admin/login');
   }, [user, authLoading, router]);
@@ -171,7 +175,7 @@ export default function EditProjectPage() {
       });
   };
 
-  if (authLoading || (projectLoading && !hasInitialized)) {
+  if (authLoading || (projectLoading && !initializedRef.current)) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center gap-4">
         <LoaderCircle className="w-10 h-10 animate-spin text-primary" />
