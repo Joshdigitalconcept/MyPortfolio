@@ -82,7 +82,7 @@ export default function AdminDashboard() {
     const placeholder = PlaceHolderImages.find(p => p.id === project.id);
     const docRef = doc(firestore, 'projects', project.id);
     
-    // Explicit mapping to ensure cloud inventory is clean and flat
+    // Explicit flat mapping for cloud synchronization
     const projectData = {
       title: project.title || '',
       category: project.category || 'Other',
@@ -114,7 +114,7 @@ export default function AdminDashboard() {
 
   const unsyncedHardcoded = useMemo(() => {
     if (!dynamicProjects) return hardcodedProjects;
-    // Strictly filter by ID to ensure hardcoded versions disappear once synced
+    // Strictly filter by unique ID to prevent duplicates when titles are edited
     return hardcodedProjects.filter(hp => 
       !dynamicProjects.some((dp: any) => dp.id === hp.id)
     );

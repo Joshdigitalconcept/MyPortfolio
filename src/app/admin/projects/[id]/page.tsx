@@ -62,31 +62,30 @@ export default function EditProjectPage() {
   const [features, setFeatures] = useState<string[]>([]);
   const [isSaving, setIsSaving] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
-  const [isInitialized, setIsInitialized] = useState(false);
+  const [hasInitialized, setHasInitialized] = useState(false);
 
-  // Sync project data to local state once loaded
+  // Sync cloud data to form state robustly
   useEffect(() => {
-    if (project && !isInitialized) {
-      console.log('Project data retrieved for form population:', project);
+    if (project && !hasInitialized) {
+      console.log('Mapping cloud data to form:', project);
       
-      const newFormData = {
+      setFormData({
         title: project.title || '',
         category: project.category || 'Other',
         description: project.description || '',
         github: project.github || project.links?.github || '',
         live: project.live || project.links?.live || '',
         imageUrl: project.imageUrl || '',
-      };
-
-      setFormData(newFormData);
+      });
+      
       setTechStack(Array.isArray(project.techStack) ? [...project.techStack] : []);
       setFeatures(Array.isArray(project.features) ? [...project.features] : []);
       
-      setIsInitialized(true);
+      setHasInitialized(true);
     }
-  }, [project, isInitialized]);
+  }, [project, hasInitialized]);
 
-  // Auth redirect
+  // Handle unauthorized access
   useEffect(() => {
     if (!authLoading && !user) router.push('/admin/login');
   }, [user, authLoading, router]);
@@ -159,7 +158,7 @@ export default function EditProjectPage() {
 
     updateDoc(docRef, updateData)
       .then(() => {
-        toast({ title: 'Project Updated', description: 'Changes have been saved successfully.' });
+        toast({ title: 'Updated', description: 'Cloud document successfully saved.' });
         router.push('/admin/dashboard');
       })
       .catch(async (err) => {
@@ -172,24 +171,24 @@ export default function EditProjectPage() {
       });
   };
 
-  if (authLoading || (projectLoading && !isInitialized)) {
+  if (authLoading || (projectLoading && !hasInitialized)) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center gap-4">
         <LoaderCircle className="w-10 h-10 animate-spin text-primary" />
-        <p className="text-muted-foreground">Syncing project details...</p>
+        <p className="text-muted-foreground">Retrieving cloud data...</p>
       </div>
     );
   }
 
-  if (projectError || (!project && !projectLoading && isInitialized)) {
+  if (projectError || (!project && !projectLoading)) {
     return (
       <div className="min-h-screen flex items-center justify-center p-4">
         <Card className="max-w-md w-full border-destructive">
           <CardHeader>
-            <CardTitle className="text-destructive">Sync Failed</CardTitle>
+            <CardTitle className="text-destructive">Sync Error</CardTitle>
           </CardHeader>
           <CardContent>
-            <p>We couldn't retrieve this project from your cloud inventory. It might have been deleted or access was restricted.</p>
+            <p>Could not find this project in your cloud inventory. It may have been deleted.</p>
           </CardContent>
           <CardFooter>
             <Button asChild variant="outline" className="w-full">
@@ -206,26 +205,25 @@ export default function EditProjectPage() {
       <div className="max-w-4xl mx-auto">
         <div className="flex justify-between items-center mb-6">
           <Button asChild variant="ghost">
-            <Link href="/admin/dashboard"><ArrowLeft className="mr-2 h-4 w-4" /> Back to Dashboard</Link>
+            <Link href="/admin/dashboard"><ArrowLeft className="mr-2 h-4 w-4" /> Exit Editor</Link>
           </Button>
-          <Badge variant="outline" className="text-xs">DOC ID: {id}</Badge>
+          <Badge variant="outline" className="text-xs uppercase tracking-widest opacity-50">UID: {id}</Badge>
         </div>
 
         <Card className="glassmorphism border-primary/20">
           <CardHeader>
-            <CardTitle className="text-2xl font-bold font-headline">Update Project</CardTitle>
+            <CardTitle className="text-2xl font-bold font-headline">Update Project Doc</CardTitle>
           </CardHeader>
           <form onSubmit={handleSubmit}>
             <CardContent className="space-y-6">
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <Label htmlFor="title">Project Title</Label>
+                  <Label htmlFor="title">Title</Label>
                   <Input 
                     id="title" 
                     value={formData.title} 
                     onChange={(e) => setFormData({...formData, title: e.target.value})} 
                     required 
-                    placeholder="e.g. Food Bank App"
                   />
                 </div>
                 <div className="space-y-2">
@@ -234,7 +232,7 @@ export default function EditProjectPage() {
                     value={formData.category} 
                     onValueChange={(value) => setFormData({...formData, category: value})}
                   >
-                    <SelectTrigger><SelectValue placeholder="Select a category" /></SelectTrigger>
+                    <SelectTrigger><SelectValue placeholder="Select Category" /></SelectTrigger>
                     <SelectContent>
                       {CATEGORIES.map(cat => <SelectItem key={cat} value={cat}>{cat}</SelectItem>)}
                     </SelectContent>
@@ -245,11 +243,11 @@ export default function EditProjectPage() {
               <div className="space-y-4">
                 <Label>Cover Image</Label>
                 <div className="flex flex-col md:flex-row gap-4 items-center">
-                  <div className="relative w-48 h-32 rounded-lg border bg-muted flex items-center justify-center overflow-hidden">
+                  <div className="relative w-48 h-32 rounded-lg border bg-muted flex items-center justify-center overflow-hidden shadow-inner">
                     {formData.imageUrl ? (
                       <img src={formData.imageUrl} alt="Preview" className="object-cover h-full w-full" />
                     ) : (
-                      <ImageIcon className="text-muted-foreground" />
+                      <ImageIcon className="text-muted-foreground/30 w-8 h-8" />
                     )}
                     {isUploading && (
                       <div className="absolute inset-0 bg-background/50 flex items-center justify-center">
@@ -259,20 +257,19 @@ export default function EditProjectPage() {
                   </div>
                   <div className="flex-1 space-y-2">
                     <Input type="file" accept="image/*" onChange={uploadImage} disabled={isUploading} />
-                    <p className="text-xs text-muted-foreground">Images are hosted on ImgBB. Upload to replace.</p>
+                    <p className="text-[10px] text-muted-foreground uppercase tracking-widest">Powered by ImgBB</p>
                   </div>
                 </div>
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="description">Detailed Description</Label>
+                <Label htmlFor="description">Description</Label>
                 <Textarea 
                   id="description" 
                   value={formData.description} 
                   onChange={(e) => setFormData({...formData, description: e.target.value})} 
-                  className="min-h-[120px]" 
+                  className="min-h-[150px]" 
                   required 
-                  placeholder="Explain what the project is about..."
                 />
               </div>
 
@@ -284,7 +281,6 @@ export default function EditProjectPage() {
                       value={techInput} 
                       onChange={(e) => setTechInput(e.target.value)} 
                       onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), addTech())}
-                      placeholder="e.g. Flutter"
                     />
                     <Button type="button" size="icon" onClick={addTech}><Plus className="h-4 w-4" /></Button>
                   </div>
@@ -304,7 +300,6 @@ export default function EditProjectPage() {
                       value={featureInput} 
                       onChange={(e) => setFeatureInput(e.target.value)} 
                       onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), addFeature())}
-                      placeholder="e.g. Dark Mode"
                     />
                     <Button type="button" size="icon" onClick={addFeature}><Plus className="h-4 w-4" /></Button>
                   </div>
@@ -321,28 +316,18 @@ export default function EditProjectPage() {
 
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <Label htmlFor="github">GitHub Link</Label>
-                  <Input id="github" value={formData.github} onChange={(e) => setFormData({...formData, github: e.target.value})} placeholder="https://github.com/..." />
+                  <Label htmlFor="github">GitHub</Label>
+                  <Input id="github" value={formData.github} onChange={(e) => setFormData({...formData, github: e.target.value})} />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="live">Live Demo Link</Label>
-                  <Input id="live" value={formData.live} onChange={(e) => setFormData({...formData, live: e.target.value})} placeholder="https://..." />
+                  <Label htmlFor="live">Live URL</Label>
+                  <Input id="live" value={formData.live} onChange={(e) => setFormData({...formData, live: e.target.value})} />
                 </div>
               </div>
             </CardContent>
             <CardFooter>
-              <Button type="submit" disabled={isSaving || isUploading || projectLoading} className="w-full md:w-auto">
-                {isSaving ? (
-                  <>
-                    <LoaderCircle className="mr-2 h-4 w-4 animate-spin" />
-                    Saving Changes...
-                  </>
-                ) : (
-                  <>
-                    <Save className="mr-2 h-4 w-4" />
-                    Save & Update
-                  </>
-                )}
+              <Button type="submit" disabled={isSaving || isUploading} className="w-full md:w-auto">
+                {isSaving ? <><LoaderCircle className="mr-2 h-4 w-4 animate-spin" /> Saving...</> : <><Save className="mr-2 h-4 w-4" /> Save Changes</>}
               </Button>
             </CardFooter>
           </form>
