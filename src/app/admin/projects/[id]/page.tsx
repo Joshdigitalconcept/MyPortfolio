@@ -21,7 +21,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import Link from 'link';
+import Link from 'next/link';
 
 const CATEGORIES = [
   'Mobile App',
@@ -56,18 +56,18 @@ export default function EditProjectPage() {
     imageUrl: '',
   });
   
-  const [techInput, setTechInput] = useState('');
   const [techStack, setTechStack] = useState<string[]>([]);
-  const [featureInput, setFeatureInput] = useState('');
   const [features, setFeatures] = useState<string[]>([]);
+  const [techInput, setTechInput] = useState('');
+  const [featureInput, setFeatureInput] = useState('');
   const [isSaving, setIsSaving] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
   const [hasInitialized, setHasInitialized] = useState(false);
 
-  // Robust mapping logic that runs once data is available
+  // Robust data mapping from Firestore
   useEffect(() => {
     if (project && !hasInitialized) {
-      console.log('Mapping incoming project data:', project);
+      console.log('Syncing project data to form:', project);
       
       const githubUrl = project.github || project.links?.github || '';
       const liveUrl = project.live || project.links?.live || '';
@@ -176,7 +176,7 @@ export default function EditProjectPage() {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center gap-4">
         <LoaderCircle className="w-10 h-10 animate-spin text-primary" />
-        <p className="text-muted-foreground font-headline">Fetching cloud record...</p>
+        <p className="text-muted-foreground font-headline">Retrieving cloud record...</p>
       </div>
     );
   }
@@ -204,7 +204,7 @@ export default function EditProjectPage() {
           <Button asChild variant="ghost">
             <Link href="/admin/dashboard"><ArrowLeft className="mr-2 h-4 w-4" /> Cancel</Link>
           </Button>
-          <Badge variant="outline" className="text-xs opacity-50">DOCUMENT ID: {id}</Badge>
+          <Badge variant="outline" className="text-xs opacity-50 uppercase tracking-widest">Doc ID: {id}</Badge>
         </div>
 
         <Card className="glassmorphism border-primary/20">
@@ -254,7 +254,7 @@ export default function EditProjectPage() {
                   </div>
                   <div className="flex-1 space-y-2">
                     <Input type="file" accept="image/*" onChange={uploadImage} disabled={isUploading} />
-                    <p className="text-[10px] text-muted-foreground uppercase">Host: ImgBB Cloud</p>
+                    <p className="text-[10px] text-muted-foreground uppercase">Storage: ImgBB</p>
                   </div>
                 </div>
               </div>
@@ -324,7 +324,7 @@ export default function EditProjectPage() {
             </CardContent>
             <CardFooter>
               <Button type="submit" disabled={isSaving || isUploading} className="w-full h-12">
-                {isSaving ? <><LoaderCircle className="mr-2 h-4 w-4 animate-spin" /> Synchronizing...</> : <><Save className="mr-2 h-4 w-4" /> Save Changes</>}
+                {isSaving ? <><LoaderCircle className="mr-2 h-4 w-4 animate-spin" /> Saving...</> : <><Save className="mr-2 h-4 w-4" /> Save Changes</>}
               </Button>
             </CardFooter>
           </form>

@@ -35,6 +35,13 @@ export default function AdminDashboard() {
     }
   }, [user, authLoading, router, auth]);
 
+  // Log identity for debugging permission issues
+  useEffect(() => {
+    if (user) {
+      console.log('Admin Dashboard Identity:', user.email);
+    }
+  }, [user]);
+
   const projectsQuery = useMemo(() => {
     if (!firestore || !isAuthorized) return null;
     return query(collection(firestore, 'projects'), orderBy('createdAt', 'desc'));
