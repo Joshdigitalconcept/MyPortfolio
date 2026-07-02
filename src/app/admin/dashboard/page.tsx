@@ -23,7 +23,6 @@ import {
   CheckCircle2, 
   XCircle, 
   ShieldCheck, 
-  User, 
   RefreshCcw,
   Search,
   Star,

@@ -9,7 +9,7 @@ import { projects as staticProjects } from '@/lib/data.tsx';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Github, ExternalLink, Info, ArrowRight, LayoutDashboard } from 'lucide-react';
 import { useCollection, useFirestore } from '@/firebase';
-import { collection, query, orderBy, where, limit } from 'firebase/firestore';
+import { collection, query, where, limit } from 'firebase/firestore';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -78,11 +78,10 @@ export default function Projects() {
 
   const featuredQuery = useMemo(() => {
     if (!firestore) return null;
-    // We prioritize projects explicitly marked as isFeatured
+    // We prioritize projects explicitly marked as isFeatured in Cloud
     return query(
       collection(firestore, 'projects'), 
       where('isFeatured', '==', true),
-      orderBy('createdAt', 'desc'), 
       limit(FEATURED_LIMIT)
     );
   }, [firestore]);
@@ -99,7 +98,7 @@ export default function Projects() {
       }
     }));
     
-    // If no projects are marked as featured in cloud, fallback to the first 6 static projects
+    // If no projects are marked as featured in cloud yet, fallback to static defaults
     if (cloud.length === 0) {
       return staticProjects.slice(0, FEATURED_LIMIT);
     }
