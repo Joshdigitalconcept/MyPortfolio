@@ -23,23 +23,48 @@ import Link from 'next/link';
 
 const FEATURED_PROJECT_COUNT = 6;
 
-function RequestInfoDialog({ triggerButton }: { triggerButton: React.ReactNode }) {
+function ProjectButton({ 
+  url, 
+  type 
+}: { 
+  url?: string; 
+  type: 'github' | 'live' 
+}) {
+  const isLink = url && url !== '#' && url !== '';
+  const label = type === 'github' ? 'GitHub' : 'Live Demo';
+  const Icon = type === 'github' ? Github : ExternalLink;
+
+  if (isLink) {
+    return (
+      <Button asChild variant={type === 'github' ? 'outline' : 'default'} size="sm">
+        <a href={url} target="_blank" rel="noopener noreferrer">
+          <Icon className="mr-2 h-4 w-4" /> {label}
+        </a>
+      </Button>
+    );
+  }
+
   return (
     <AlertDialog>
       <AlertDialogTrigger asChild>
-        {triggerButton}
+        <Button variant={type === 'github' ? 'outline' : 'default'} size="sm">
+          <Icon className="mr-2 h-4 w-4" /> {label}
+        </Button>
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle className="flex items-center gap-2">
             <Info className="h-5 w-5" />
             Access Information
-            </AlertDialogTitle>
+          </AlertDialogTitle>
           <AlertDialogDescription>
-            Access to the source code and live demonstration is available upon request.
+            Access to the {label.toLowerCase()} is available upon request for verification or recruitment purposes. Please contact me directly to discuss further.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
+          <AlertDialogAction asChild>
+            <Link href="/#contact">Contact Me</Link>
+          </AlertDialogAction>
           <AlertDialogAction>Got it</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -57,7 +82,6 @@ export default function Projects() {
 
   const { data: dynamicProjects } = useCollection(dynamicProjectsQuery);
 
-  // Combine static and dynamic projects
   const allProjects = useMemo(() => {
     const dynamic = (dynamicProjects || []).map((p: any) => ({
       ...p,
@@ -68,10 +92,7 @@ export default function Projects() {
       }
     }));
     
-    // Merge database projects with code-based projects, deduplicating strictly by ID
-    // Priority: Cloud wins (so Cloud comes last in the Map spread)
     const unique = Array.from(new Map([...staticProjects, ...dynamic].map(item => [item.id, item])).values());
-    
     return unique.slice(0, FEATURED_PROJECT_COUNT);
   }, [dynamicProjects]);
 
@@ -89,6 +110,9 @@ export default function Projects() {
           const projectImages = PlaceHolderImages.filter(p => p.id === project.id);
           const displayImage = project.imageUrl || (projectImages.length > 0 ? projectImages[0].imageUrl : null);
           const imageHint = projectImages.length > 0 ? projectImages[0].imageHint : "project thumbnail";
+
+          const githubUrl = project.links?.github || project.github;
+          const liveUrl = project.links?.live || project.live;
 
           return (
             <Card key={project.id} className="flex flex-col overflow-hidden group">
@@ -129,24 +153,8 @@ export default function Projects() {
                 )}
               </CardContent>
               <CardFooter className="gap-2">
-                 {(project.links?.github || project.github) && (
-                    <RequestInfoDialog
-                      triggerButton={
-                        <Button variant="outline" size="sm">
-                          <Github className="mr-2 h-4 w-4" /> GitHub
-                        </Button>
-                      }
-                    />
-                  )}
-                  {(project.links?.live || project.live) && (
-                    <RequestInfoDialog
-                      triggerButton={
-                        <Button size="sm">
-                          Live Demo <ExternalLink className="ml-2 h-4 w-4" />
-                        </Button>
-                      }
-                    />
-                  )}
+                <ProjectButton url={githubUrl} type="github" />
+                <ProjectButton url={liveUrl} type="live" />
               </CardFooter>
             </Card>
           );

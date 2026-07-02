@@ -6,10 +6,69 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { projects as staticProjects } from '@/lib/data.tsx';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { Github, ExternalLink, LayoutDashboard } from 'lucide-react';
+import { Github, ExternalLink, LayoutDashboard, Info } from 'lucide-react';
 import { useCollection, useFirestore } from '@/firebase';
 import { collection, query, orderBy } from 'firebase/firestore';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog"
 import Link from 'next/link';
+
+function ProjectButton({ 
+  url, 
+  type 
+}: { 
+  url?: string; 
+  type: 'github' | 'live' 
+}) {
+  const isLink = url && url !== '#' && url !== '';
+  const label = type === 'github' ? 'GitHub' : 'Live Demo';
+  const Icon = type === 'github' ? Github : ExternalLink;
+
+  if (isLink) {
+    return (
+      <Button asChild variant={type === 'github' ? 'outline' : 'default'} size="sm">
+        <a href={url} target="_blank" rel="noopener noreferrer">
+          <Icon className="mr-2 h-4 w-4" /> {label}
+        </a>
+      </Button>
+    );
+  }
+
+  return (
+    <AlertDialog>
+      <AlertDialogTrigger asChild>
+        <Button variant={type === 'github' ? 'outline' : 'default'} size="sm">
+          <Icon className="mr-2 h-4 w-4" /> {label}
+        </Button>
+      </AlertDialogTrigger>
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle className="flex items-center gap-2">
+            <Info className="h-5 w-5" />
+            Access Information
+          </AlertDialogTitle>
+          <AlertDialogDescription>
+            Access to the {label.toLowerCase()} is available upon request for verification or recruitment purposes. Please contact me directly to discuss further.
+          </AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogAction asChild>
+            <Link href="/#contact">Contact Me</Link>
+          </AlertDialogAction>
+          <AlertDialogAction>Got it</AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+  );
+}
 
 export default function AllProjects() {
   const [activeFilter, setActiveFilter] = useState('All');
@@ -32,7 +91,6 @@ export default function AllProjects() {
       }
     }));
     
-    // Deduplication by ID: Cloud data always wins over Static data
     const projectMap = new Map();
     staticProjects.forEach(p => projectMap.set(p.id, p));
     dynamic.forEach(p => projectMap.set(p.id, p));
@@ -80,8 +138,8 @@ export default function AllProjects() {
           const displayImage = project.imageUrl || (projectImages.length > 0 ? projectImages[0].imageUrl : null);
           const imageHint = projectImages.length > 0 ? projectImages[0].imageHint : "project thumbnail";
 
-          const githubLink = project.links?.github || project.github;
-          const liveLink = project.links?.live || project.live;
+          const githubUrl = project.links?.github || project.github;
+          const liveUrl = project.links?.live || project.live;
 
           return (
             <Card key={project.id} className="flex flex-col overflow-hidden group">
@@ -122,20 +180,8 @@ export default function AllProjects() {
                 )}
               </CardContent>
               <CardFooter className="gap-2">
-                 {githubLink && githubLink !== '#' && (
-                    <Button asChild variant="outline" size="sm">
-                      <a href={githubLink} target="_blank" rel="noopener noreferrer">
-                        <Github className="mr-2 h-4 w-4" /> GitHub
-                      </a>
-                    </Button>
-                  )}
-                  {liveLink && liveLink !== '#' && (
-                    <Button asChild size="sm">
-                      <a href={liveLink} target="_blank" rel="noopener noreferrer">
-                        Live Demo <ExternalLink className="ml-2 h-4 w-4" />
-                      </a>
-                    </Button>
-                  )}
+                <ProjectButton url={githubUrl} type="github" />
+                <ProjectButton url={liveUrl} type="live" />
               </CardFooter>
             </Card>
           );
