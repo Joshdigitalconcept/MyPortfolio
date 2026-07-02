@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useEffect, useMemo } from 'react';
@@ -65,7 +64,7 @@ export default function EditProjectPage() {
   const [isUploading, setIsUploading] = useState(false);
   const [isReady, setIsReady] = useState(false);
 
-  // robust data mapping to ensure all fields populate regardless of schema nuances
+  // Robust data mapping to ensure all fields populate regardless of schema nuances
   useEffect(() => {
     if (project && !isReady) {
       console.log('Syncing Project Data to Form:', project);

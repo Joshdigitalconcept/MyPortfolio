@@ -1,50 +1,15 @@
 'use client';
 
 import { useState, useMemo } from 'react';
-import Image from 'next/image';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { projects as staticProjects } from '@/lib/data.tsx';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { Github, ExternalLink, Info, LayoutDashboard } from 'lucide-react';
+import { Github, ExternalLink, LayoutDashboard } from 'lucide-react';
 import { useCollection, useFirestore } from '@/firebase';
 import { collection, query, orderBy } from 'firebase/firestore';
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-} from "@/components/ui/alert-dialog"
 import Link from 'next/link';
-
-function RequestInfoDialog({ triggerButton }: { triggerButton: React.ReactNode }) {
-  return (
-    <AlertDialog>
-      <AlertDialogTrigger asChild>
-        {triggerButton}
-      </AlertDialogTrigger>
-      <AlertDialogContent>
-        <AlertDialogHeader>
-          <AlertDialogTitle className="flex items-center gap-2">
-            <Info className="h-5 w-5" />
-            Access Information
-            </AlertDialogTitle>
-          <AlertDialogDescription>
-            Access to the source code and live demonstration is available upon request.
-          </AlertDialogDescription>
-        </AlertDialogHeader>
-        <AlertDialogFooter>
-          <AlertDialogAction>Got it</AlertDialogAction>
-        </AlertDialogFooter>
-      </AlertDialogContent>
-    </AlertDialog>
-  );
-}
 
 export default function AllProjects() {
   const [activeFilter, setActiveFilter] = useState('All');
@@ -67,13 +32,9 @@ export default function AllProjects() {
       }
     }));
     
-    // STRICT deduplication by ID: Cloud data always wins over Static data
+    // Deduplication by ID: Cloud data always wins over Static data
     const projectMap = new Map();
-    
-    // First, add static projects
     staticProjects.forEach(p => projectMap.set(p.id, p));
-    
-    // Then, overwrite with dynamic projects (Cloud wins)
     dynamic.forEach(p => projectMap.set(p.id, p));
     
     return Array.from(projectMap.values());
@@ -119,6 +80,9 @@ export default function AllProjects() {
           const displayImage = project.imageUrl || (projectImages.length > 0 ? projectImages[0].imageUrl : null);
           const imageHint = projectImages.length > 0 ? projectImages[0].imageHint : "project thumbnail";
 
+          const githubLink = project.links?.github || project.github;
+          const liveLink = project.links?.live || project.live;
+
           return (
             <Card key={project.id} className="flex flex-col overflow-hidden group">
               <div className="relative h-48 w-full overflow-hidden bg-muted">
@@ -158,23 +122,19 @@ export default function AllProjects() {
                 )}
               </CardContent>
               <CardFooter className="gap-2">
-                 {(project.links?.github || project.github) && (
-                    <RequestInfoDialog
-                      triggerButton={
-                        <Button variant="outline" size="sm">
-                          <Github className="mr-2 h-4 w-4" /> GitHub
-                        </Button>
-                      }
-                    />
+                 {githubLink && githubLink !== '#' && (
+                    <Button asChild variant="outline" size="sm">
+                      <a href={githubLink} target="_blank" rel="noopener noreferrer">
+                        <Github className="mr-2 h-4 w-4" /> GitHub
+                      </a>
+                    </Button>
                   )}
-                  {(project.links?.live || project.live) && (
-                    <RequestInfoDialog
-                      triggerButton={
-                        <Button size="sm">
-                          Live Demo <ExternalLink className="ml-2 h-4 w-4" />
-                        </Button>
-                      }
-                    />
+                  {liveLink && liveLink !== '#' && (
+                    <Button asChild size="sm">
+                      <a href={liveLink} target="_blank" rel="noopener noreferrer">
+                        Live Demo <ExternalLink className="ml-2 h-4 w-4" />
+                      </a>
+                    </Button>
                   )}
               </CardFooter>
             </Card>

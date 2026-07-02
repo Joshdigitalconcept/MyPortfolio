@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowLeft, CheckCircle, ExternalLink, Github, Info, Search, Layout, Code2, TestTube, Rocket, Sparkles } from 'lucide-react';
+import { ArrowLeft, CheckCircle, ExternalLink, Github, Search, Layout, Code2, TestTube, Rocket, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { services, processSteps } from '@/lib/data';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -10,16 +10,6 @@ import { notFound } from 'next/navigation';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { projects } from '@/lib/data.tsx';
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-} from "@/components/ui/alert-dialog"
 
 type ServicePageProps = {
   params: {
@@ -46,30 +36,6 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
     title: `${service.title} | Josh Digital Concept`,
     description: service.hero.problem,
   };
-}
-
-function RequestInfoDialog({ triggerButton }: { triggerButton: React.ReactNode }) {
-  return (
-    <AlertDialog>
-      <AlertDialogTrigger asChild>
-        {triggerButton}
-      </AlertDialogTrigger>
-      <AlertDialogContent>
-        <AlertDialogHeader>
-          <AlertDialogTitle className="flex items-center gap-2">
-            <Info className="h-5 w-5" />
-            Access Information
-            </AlertDialogTitle>
-          <AlertDialogDescription>
-            Access to the source code and live demonstration is available upon request.
-          </AlertDialogDescription>
-        </AlertDialogHeader>
-        <AlertDialogFooter>
-          <AlertDialogAction>Got it</AlertDialogAction>
-        </AlertDialogFooter>
-      </AlertDialogContent>
-    </AlertDialog>
-  );
 }
 
 export default function ServicePage({ params }: ServicePageProps) {
@@ -158,6 +124,9 @@ export default function ServicePage({ params }: ServicePageProps) {
                     <div className="grid md:grid-cols-2 gap-8">
                         {relatedProjects.map(project => {
                              const projectImage = PlaceHolderImages.find(p => p.id === project.id);
+                             const githubLink = project.links?.github;
+                             const liveLink = project.links?.live;
+
                              return (
                                  <Card key={project.title} className="flex flex-col overflow-hidden group">
                                      {projectImage && (
@@ -178,23 +147,19 @@ export default function ServicePage({ params }: ServicePageProps) {
                                          <CardDescription>{project.description}</CardDescription>
                                      </CardContent>
                                      <CardFooter className="gap-2">
-                                         {project.links.github && (
-                                            <RequestInfoDialog
-                                              triggerButton={
-                                                <Button variant="outline" size="sm">
-                                                  <Github className="mr-2 h-4 w-4" /> GitHub
-                                                </Button>
-                                              }
-                                            />
+                                         {githubLink && githubLink !== '#' && (
+                                            <Button asChild variant="outline" size="sm">
+                                              <a href={githubLink} target="_blank" rel="noopener noreferrer">
+                                                <Github className="mr-2 h-4 w-4" /> GitHub
+                                              </a>
+                                            </Button>
                                           )}
-                                          {project.links.live && (
-                                            <RequestInfoDialog
-                                              triggerButton={
-                                                <Button size="sm">
-                                                  Live Demo <ExternalLink className="ml-2 h-4 w-4" />
-                                                </Button>
-                                              }
-                                            />
+                                          {liveLink && liveLink !== '#' && (
+                                            <Button asChild size="sm">
+                                              <a href={liveLink} target="_blank" rel="noopener noreferrer">
+                                                Live Demo <ExternalLink className="ml-2 h-4 w-4" />
+                                              </a>
+                                            </Button>
                                           )}
                                      </CardFooter>
                                  </Card>
