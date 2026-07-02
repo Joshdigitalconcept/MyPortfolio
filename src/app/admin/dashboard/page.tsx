@@ -52,7 +52,7 @@ export default function AdminDashboard() {
 
   const handleDelete = (id: string) => {
     if (!firestore || !isAuthorized) return;
-    if (!confirm('Are you sure you want to remove this project from your inventory?')) return;
+    if (!confirm('Are you sure you want to permanently remove this project from your cloud inventory?')) return;
     
     const docRef = doc(firestore, 'projects', id);
     deleteDoc(docRef)
@@ -60,6 +60,7 @@ export default function AdminDashboard() {
         toast({ title: 'Deleted', description: 'Project removed from cloud.' });
       })
       .catch(async (err) => {
+        console.error('Delete error:', err);
         errorEmitter.emit('permission-error', new FirestorePermissionError({
           path: docRef.path,
           operation: 'delete'
@@ -78,11 +79,9 @@ export default function AdminDashboard() {
     }
     
     setIsSyncing(project.id);
-    
     const placeholder = PlaceHolderImages.find(p => p.id === project.id);
     const docRef = doc(firestore, 'projects', project.id);
     
-    // Explicitly flattened mapping for cloud synchronization to ensure retrieval is foolproof
     const projectData = {
       title: project.title || '',
       category: project.category || 'Other',
@@ -114,7 +113,6 @@ export default function AdminDashboard() {
 
   const unsyncedHardcoded = useMemo(() => {
     if (!dynamicProjects) return hardcodedProjects;
-    // Strictly filter by ID to prevent duplicates when titles are edited in cloud
     return hardcodedProjects.filter(hp => 
       !dynamicProjects.some((dp: any) => dp.id === hp.id)
     );
@@ -190,7 +188,7 @@ export default function AdminDashboard() {
                 <AlertTriangle className="h-4 w-4" />
                 <AlertTitle>Cloud Sync Warning</AlertTitle>
                 <AlertDescription>
-                    Failed to fetch inventory: {projectsError.message}. Ensure your email is authorized in Security Rules.
+                    Failed to fetch inventory: {projectsError.message}
                 </AlertDescription>
             </Alert>
         )}
@@ -225,7 +223,7 @@ export default function AdminDashboard() {
                     <Button asChild variant="outline" size="sm" className="flex-1">
                       <Link href={`/admin/projects/${project.id}`}><Edit className="mr-2 h-4 w-4" /> Update</Link>
                     </Button>
-                    <Button variant="outline" size="sm" className="text-destructive" onClick={() => handleDelete(project.id)}>
+                    <Button variant="outline" size="sm" className="text-destructive hover:bg-destructive/10" onClick={() => handleDelete(project.id)}>
                       <Trash2 className="h-4 w-4" />
                     </Button>
                   </CardFooter>

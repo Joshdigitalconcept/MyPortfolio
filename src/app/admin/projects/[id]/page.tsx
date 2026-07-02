@@ -62,12 +62,13 @@ export default function EditProjectPage() {
   const [features, setFeatures] = useState<string[]>([]);
   const [isSaving, setIsSaving] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
-  const [isDataMapped, setIsDataMapped] = useState(false);
+  const [isInitialized, setIsInitialized] = useState(false);
 
-  // robust data mapping that waits for cloud data to arrive
+  // Foolproof data mapping that triggers once the document arrives
   useEffect(() => {
-    if (project && !isDataMapped) {
-      // Map cloud data with fallback for both flattened and nested formats
+    if (project && !isInitialized) {
+      console.log('Mapping cloud project data:', project);
+      
       const githubVal = project.github || (project.links && typeof project.links === 'object' ? project.links.github : '');
       const liveVal = project.live || (project.links && typeof project.links === 'object' ? project.links.live : '');
 
@@ -83,9 +84,9 @@ export default function EditProjectPage() {
       setTechStack(Array.isArray(project.techStack) ? [...project.techStack] : []);
       setFeatures(Array.isArray(project.features) ? [...project.features] : []);
       
-      setIsDataMapped(true);
+      setIsInitialized(true);
     }
-  }, [project, isDataMapped]);
+  }, [project, isInitialized]);
 
   useEffect(() => {
     if (!authLoading && !user) router.push('/admin/login');
@@ -172,7 +173,7 @@ export default function EditProjectPage() {
       });
   };
 
-  if (authLoading || projectLoading || (!isDataMapped && project)) {
+  if (authLoading || projectLoading || (!isInitialized && !projectError)) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center gap-4">
         <LoaderCircle className="w-10 h-10 animate-spin text-primary" />
