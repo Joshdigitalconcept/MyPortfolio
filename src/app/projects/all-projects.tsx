@@ -61,18 +61,22 @@ export default function AllProjects() {
     const dynamic = (dynamicProjects || []).map((p: any) => ({
       ...p,
       isDynamic: true,
-      // Map cloud field names to expected UI structure for links
       links: { 
         github: p.github || (typeof p.links === 'object' ? p.links?.github : ''), 
         live: p.live || (typeof p.links === 'object' ? p.links?.live : '') 
       }
     }));
     
-    // Merge database projects with code-based projects, deduplicating strictly by ID
-    // Dynamic (Firestore) projects take priority over Static (hardcoded) ones by coming LAST in the map construction
-    const unique = Array.from(new Map([...staticProjects, ...dynamic].map(item => [item.id, item])).values());
+    // STRICT deduplication by ID: Cloud data always wins over Static data
+    const projectMap = new Map();
     
-    return unique;
+    // First, add static projects
+    staticProjects.forEach(p => projectMap.set(p.id, p));
+    
+    // Then, overwrite with dynamic projects (Cloud wins)
+    dynamic.forEach(p => projectMap.set(p.id, p));
+    
+    return Array.from(projectMap.values());
   }, [dynamicProjects]);
 
   const categories = useMemo(() => {
@@ -84,7 +88,7 @@ export default function AllProjects() {
     ? allProjects
     : allProjects.filter(p => p.category === activeFilter);
 
-  return (activeFilter === 'All' || activeFilter === 'All') ? (
+  return (
     <div>
       <div className="flex justify-center flex-wrap gap-2 mb-8">
         {categories.map(filter => (
@@ -178,5 +182,5 @@ export default function AllProjects() {
         })}
       </div>
     </div>
-  ) : null;
+  );
 }

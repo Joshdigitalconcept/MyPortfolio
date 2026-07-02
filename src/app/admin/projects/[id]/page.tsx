@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useMemo, useRef } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { useRouter, useParams } from 'next/navigation';
 import { useUser, useFirestore, useDoc } from '@/firebase';
 import { doc, updateDoc, serverTimestamp } from 'firebase/firestore';
@@ -62,15 +62,12 @@ export default function EditProjectPage() {
   const [features, setFeatures] = useState<string[]>([]);
   const [isSaving, setIsSaving] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
-  
-  // Use a ref to track if we've successfully mapped the project data once
-  const initializedRef = useRef(false);
+  const [isDataMapped, setIsDataMapped] = useState(false);
 
+  // robust data mapping that waits for cloud data to arrive
   useEffect(() => {
-    if (project && !initializedRef.current) {
-      console.log('Project Data Received:', project);
-      
-      // Map cloud data with robust link extraction
+    if (project && !isDataMapped) {
+      // Map cloud data with fallback for both flattened and nested formats
       const githubVal = project.github || (project.links && typeof project.links === 'object' ? project.links.github : '');
       const liveVal = project.live || (project.links && typeof project.links === 'object' ? project.links.live : '');
 
@@ -86,9 +83,9 @@ export default function EditProjectPage() {
       setTechStack(Array.isArray(project.techStack) ? [...project.techStack] : []);
       setFeatures(Array.isArray(project.features) ? [...project.features] : []);
       
-      initializedRef.current = true;
+      setIsDataMapped(true);
     }
-  }, [project]);
+  }, [project, isDataMapped]);
 
   useEffect(() => {
     if (!authLoading && !user) router.push('/admin/login');
@@ -162,7 +159,7 @@ export default function EditProjectPage() {
 
     updateDoc(docRef, updateData)
       .then(() => {
-        toast({ title: 'Updated', description: 'Cloud document successfully saved.' });
+        toast({ title: 'Updated', description: 'Changes saved to cloud.' });
         router.push('/admin/dashboard');
       })
       .catch(async (err) => {
@@ -175,11 +172,11 @@ export default function EditProjectPage() {
       });
   };
 
-  if (authLoading || (projectLoading && !initializedRef.current)) {
+  if (authLoading || projectLoading || (!isDataMapped && project)) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center gap-4">
         <LoaderCircle className="w-10 h-10 animate-spin text-primary" />
-        <p className="text-muted-foreground">Retrieving cloud data...</p>
+        <p className="text-muted-foreground">Retrieving cloud record...</p>
       </div>
     );
   }
@@ -189,10 +186,10 @@ export default function EditProjectPage() {
       <div className="min-h-screen flex items-center justify-center p-4">
         <Card className="max-w-md w-full border-destructive">
           <CardHeader>
-            <CardTitle className="text-destructive">Sync Error</CardTitle>
+            <CardTitle className="text-destructive">Not Found</CardTitle>
           </CardHeader>
           <CardContent>
-            <p>Could not find this project in your cloud inventory. It may have been deleted.</p>
+            <p>The requested project could not be found in your cloud inventory.</p>
           </CardContent>
           <CardFooter>
             <Button asChild variant="outline" className="w-full">
@@ -209,14 +206,14 @@ export default function EditProjectPage() {
       <div className="max-w-4xl mx-auto">
         <div className="flex justify-between items-center mb-6">
           <Button asChild variant="ghost">
-            <Link href="/admin/dashboard"><ArrowLeft className="mr-2 h-4 w-4" /> Exit Editor</Link>
+            <Link href="/admin/dashboard"><ArrowLeft className="mr-2 h-4 w-4" /> Cancel</Link>
           </Button>
           <Badge variant="outline" className="text-xs uppercase tracking-widest opacity-50">UID: {id}</Badge>
         </div>
 
         <Card className="glassmorphism border-primary/20">
           <CardHeader>
-            <CardTitle className="text-2xl font-bold font-headline">Update Project Doc</CardTitle>
+            <CardTitle className="text-2xl font-bold font-headline">Edit Project</CardTitle>
           </CardHeader>
           <form onSubmit={handleSubmit}>
             <CardContent className="space-y-6">
@@ -261,7 +258,7 @@ export default function EditProjectPage() {
                   </div>
                   <div className="flex-1 space-y-2">
                     <Input type="file" accept="image/*" onChange={uploadImage} disabled={isUploading} />
-                    <p className="text-[10px] text-muted-foreground uppercase tracking-widest">Powered by ImgBB</p>
+                    <p className="text-[10px] text-muted-foreground uppercase tracking-widest">Image hosted via ImgBB</p>
                   </div>
                 </div>
               </div>
@@ -330,8 +327,8 @@ export default function EditProjectPage() {
               </div>
             </CardContent>
             <CardFooter>
-              <Button type="submit" disabled={isSaving || isUploading} className="w-full md:w-auto">
-                {isSaving ? <><LoaderCircle className="mr-2 h-4 w-4 animate-spin" /> Saving...</> : <><Save className="mr-2 h-4 w-4" /> Save Changes</>}
+              <Button type="submit" disabled={isSaving || isUploading} className="w-full">
+                {isSaving ? <><LoaderCircle className="mr-2 h-4 w-4 animate-spin" /> Updating...</> : <><Save className="mr-2 h-4 w-4" /> Save Changes</>}
               </Button>
             </CardFooter>
           </form>
