@@ -36,12 +36,13 @@ export default function EditProjectPage() {
   const { user, loading: authLoading } = useUser();
   const firestore = useFirestore();
   const router = useRouter();
-  const { id } = useParams();
+  const params = useParams();
+  const id = params?.id as string;
   const { toast } = useToast();
 
   const projectRef = useMemo(() => {
     if (!firestore || !id) return null;
-    return doc(firestore, 'projects', id as string);
+    return doc(firestore, 'projects', id);
   }, [firestore, id]);
 
   const { data: project, loading: projectLoading, error: projectError } = useDoc<any>(projectRef);
@@ -61,10 +62,12 @@ export default function EditProjectPage() {
   const [features, setFeatures] = useState<string[]>([]);
   const [isSaving, setIsSaving] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
+  const [hasInitialized, setHasInitialized] = useState(false);
 
   // Sync project data to local state once loaded
   useEffect(() => {
-    if (project) {
+    if (project && !hasInitialized) {
+      console.log('Mapping project data for ID:', id, project);
       setFormData({
         title: project.title || '',
         category: project.category || 'Mobile App',
@@ -75,8 +78,9 @@ export default function EditProjectPage() {
       });
       setTechStack(Array.isArray(project.techStack) ? project.techStack : []);
       setFeatures(Array.isArray(project.features) ? project.features : []);
+      setHasInitialized(true);
     }
-  }, [project]);
+  }, [project, hasInitialized, id]);
 
   // Auth redirect
   useEffect(() => {
@@ -140,7 +144,7 @@ export default function EditProjectPage() {
     if (!firestore || !id) return;
 
     setIsSaving(true);
-    const docRef = doc(firestore, 'projects', id as string);
+    const docRef = doc(firestore, 'projects', id);
     const updateData = {
       ...formData,
       techStack,
@@ -163,7 +167,7 @@ export default function EditProjectPage() {
       });
   };
 
-  if (authLoading || projectLoading) {
+  if (authLoading || (projectLoading && !hasInitialized)) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center gap-4">
         <LoaderCircle className="w-10 h-10 animate-spin text-primary" />
@@ -172,7 +176,7 @@ export default function EditProjectPage() {
     );
   }
 
-  if (projectError || (!project && !projectLoading)) {
+  if (projectError || (!project && !projectLoading && hasInitialized)) {
     return (
       <div className="min-h-screen flex items-center justify-center p-4">
         <Card className="max-w-md w-full border-destructive">

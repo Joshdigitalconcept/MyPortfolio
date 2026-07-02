@@ -83,6 +83,7 @@ export default function AdminDashboard() {
     const docRef = doc(firestore, 'projects', project.id);
     
     const projectData = {
+      id: project.id, // Explicitly keep the ID
       title: project.title,
       category: project.category,
       description: project.description,
@@ -90,21 +91,23 @@ export default function AdminDashboard() {
       features: project.features || [],
       github: project.links?.github || '',
       live: project.links?.live || '',
-      imageUrl: placeholder?.imageUrl || '',
+      imageUrl: placeholder?.imageUrl || project.imageUrl || '',
       createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp(),
     };
 
     // Use setDoc to use the project's own ID as the document ID
-    setDoc(docRef, projectData)
+    setDoc(docRef, projectData, { merge: true })
       .then(() => {
         toast({ title: 'Success', description: `${project.title} synced.` });
         setIsSyncing(null);
       })
       .catch(async (err) => {
+        console.error('Sync error:', err);
         setIsSyncing(null);
         errorEmitter.emit('permission-error', new FirestorePermissionError({
           path: docRef.path,
-          operation: 'create',
+          operation: 'write',
           requestResourceData: projectData
         }));
       });
