@@ -67,13 +67,14 @@ export default function EditProjectPage() {
   // Sync project data to local state once loaded
   useEffect(() => {
     if (project && !hasInitialized) {
-      console.log('Mapping fetched project data:', project);
+      console.log('Project data received for edit:', project);
       
-      // Explicitly map every field from the doc to the state
+      // Robust field mapping
       const mappedData = {
         title: project.title || '',
         category: project.category || 'Mobile App',
         description: project.description || '',
+        // Handle both flattened and nested link structures
         github: project.github || project.links?.github || '',
         live: project.live || project.links?.live || '',
         imageUrl: project.imageUrl || '',
@@ -172,7 +173,6 @@ export default function EditProjectPage() {
       });
   };
 
-  // If still loading and not initialized, show loading spinner
   if (authLoading || (projectLoading && !hasInitialized)) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center gap-4">
@@ -182,7 +182,6 @@ export default function EditProjectPage() {
     );
   }
 
-  // Handle errors or missing project
   if (projectError || (!project && !projectLoading && hasInitialized)) {
     return (
       <div className="min-h-screen flex items-center justify-center p-4">
