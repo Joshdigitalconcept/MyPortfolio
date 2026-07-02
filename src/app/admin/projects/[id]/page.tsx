@@ -21,7 +21,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import Link from 'next/link';
+import Link from 'link';
 
 const CATEGORIES = [
   'Mobile App',
@@ -49,7 +49,7 @@ export default function EditProjectPage() {
 
   const [formData, setFormData] = useState({
     title: '',
-    category: 'Mobile App',
+    category: 'Other',
     description: '',
     github: '',
     live: '',
@@ -62,31 +62,30 @@ export default function EditProjectPage() {
   const [features, setFeatures] = useState<string[]>([]);
   const [isSaving, setIsSaving] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
-  const [isInitialized, setIsInitialized] = useState(false);
+  const [hasInitialized, setHasInitialized] = useState(false);
 
-  // Foolproof data mapping that triggers once the document arrives
+  // Robust mapping logic that runs once data is available
   useEffect(() => {
-    if (project && !isInitialized) {
-      console.log('Mapping cloud project data:', project);
+    if (project && !hasInitialized) {
+      console.log('Mapping incoming project data:', project);
       
-      const githubVal = project.github || (project.links && typeof project.links === 'object' ? project.links.github : '');
-      const liveVal = project.live || (project.links && typeof project.links === 'object' ? project.links.live : '');
+      const githubUrl = project.github || project.links?.github || '';
+      const liveUrl = project.live || project.links?.live || '';
 
       setFormData({
         title: project.title || '',
         category: CATEGORIES.includes(project.category) ? project.category : 'Other',
         description: project.description || '',
-        github: githubVal || '',
-        live: liveVal || '',
+        github: githubUrl,
+        live: liveUrl,
         imageUrl: project.imageUrl || '',
       });
       
       setTechStack(Array.isArray(project.techStack) ? [...project.techStack] : []);
       setFeatures(Array.isArray(project.features) ? [...project.features] : []);
-      
-      setIsInitialized(true);
+      setHasInitialized(true);
     }
-  }, [project, isInitialized]);
+  }, [project, hasInitialized]);
 
   useEffect(() => {
     if (!authLoading && !user) router.push('/admin/login');
@@ -160,7 +159,7 @@ export default function EditProjectPage() {
 
     updateDoc(docRef, updateData)
       .then(() => {
-        toast({ title: 'Updated', description: 'Changes saved to cloud.' });
+        toast({ title: 'Updated', description: 'Changes saved successfully.' });
         router.push('/admin/dashboard');
       })
       .catch(async (err) => {
@@ -173,11 +172,11 @@ export default function EditProjectPage() {
       });
   };
 
-  if (authLoading || projectLoading || (!isInitialized && !projectError)) {
+  if (authLoading || projectLoading || (!hasInitialized && !projectError)) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center gap-4">
         <LoaderCircle className="w-10 h-10 animate-spin text-primary" />
-        <p className="text-muted-foreground">Retrieving cloud record...</p>
+        <p className="text-muted-foreground font-headline">Fetching cloud record...</p>
       </div>
     );
   }
@@ -186,12 +185,8 @@ export default function EditProjectPage() {
     return (
       <div className="min-h-screen flex items-center justify-center p-4">
         <Card className="max-w-md w-full border-destructive">
-          <CardHeader>
-            <CardTitle className="text-destructive">Not Found</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p>The requested project could not be found in your cloud inventory.</p>
-          </CardContent>
+          <CardHeader><CardTitle className="text-destructive">Sync Error</CardTitle></CardHeader>
+          <CardContent><p>The requested document could not be found or access is restricted.</p></CardContent>
           <CardFooter>
             <Button asChild variant="outline" className="w-full">
               <Link href="/admin/dashboard">Return to Dashboard</Link>
@@ -209,12 +204,12 @@ export default function EditProjectPage() {
           <Button asChild variant="ghost">
             <Link href="/admin/dashboard"><ArrowLeft className="mr-2 h-4 w-4" /> Cancel</Link>
           </Button>
-          <Badge variant="outline" className="text-xs uppercase tracking-widest opacity-50">UID: {id}</Badge>
+          <Badge variant="outline" className="text-xs opacity-50">DOCUMENT ID: {id}</Badge>
         </div>
 
         <Card className="glassmorphism border-primary/20">
           <CardHeader>
-            <CardTitle className="text-2xl font-bold font-headline">Edit Project</CardTitle>
+            <CardTitle className="text-2xl font-bold font-headline">Edit Project Details</CardTitle>
           </CardHeader>
           <form onSubmit={handleSubmit}>
             <CardContent className="space-y-6">
@@ -243,9 +238,9 @@ export default function EditProjectPage() {
               </div>
 
               <div className="space-y-4">
-                <Label>Cover Image</Label>
+                <Label>Featured Image</Label>
                 <div className="flex flex-col md:flex-row gap-4 items-center">
-                  <div className="relative w-48 h-32 rounded-lg border bg-muted flex items-center justify-center overflow-hidden shadow-inner">
+                  <div className="relative w-48 h-32 rounded-lg border bg-muted flex items-center justify-center overflow-hidden">
                     {formData.imageUrl ? (
                       <img src={formData.imageUrl} alt="Preview" className="object-cover h-full w-full" />
                     ) : (
@@ -259,7 +254,7 @@ export default function EditProjectPage() {
                   </div>
                   <div className="flex-1 space-y-2">
                     <Input type="file" accept="image/*" onChange={uploadImage} disabled={isUploading} />
-                    <p className="text-[10px] text-muted-foreground uppercase tracking-widest">Image hosted via ImgBB</p>
+                    <p className="text-[10px] text-muted-foreground uppercase">Host: ImgBB Cloud</p>
                   </div>
                 </div>
               </div>
@@ -319,17 +314,17 @@ export default function EditProjectPage() {
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="space-y-2">
                   <Label htmlFor="github">GitHub</Label>
-                  <Input id="github" value={formData.github} onChange={(e) => setFormData({...formData, github: e.target.value})} />
+                  <Input id="github" value={formData.github} onChange={(e) => setFormData({...formData, github: e.target.value})} placeholder="https://github.com/..." />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="live">Live URL</Label>
-                  <Input id="live" value={formData.live} onChange={(e) => setFormData({...formData, live: e.target.value})} />
+                  <Input id="live" value={formData.live} onChange={(e) => setFormData({...formData, live: e.target.value})} placeholder="https://..." />
                 </div>
               </div>
             </CardContent>
             <CardFooter>
-              <Button type="submit" disabled={isSaving || isUploading} className="w-full">
-                {isSaving ? <><LoaderCircle className="mr-2 h-4 w-4 animate-spin" /> Updating...</> : <><Save className="mr-2 h-4 w-4" /> Save Changes</>}
+              <Button type="submit" disabled={isSaving || isUploading} className="w-full h-12">
+                {isSaving ? <><LoaderCircle className="mr-2 h-4 w-4 animate-spin" /> Synchronizing...</> : <><Save className="mr-2 h-4 w-4" /> Save Changes</>}
               </Button>
             </CardFooter>
           </form>
