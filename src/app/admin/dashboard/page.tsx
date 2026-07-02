@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
@@ -52,12 +53,12 @@ export default function AdminDashboard() {
 
   const handleDelete = (id: string) => {
     if (!firestore || !isAuthorized) return;
-    if (!confirm('Are you sure you want to delete this project?')) return;
+    if (!confirm('Are you sure you want to remove this project from your inventory?')) return;
     
     const docRef = doc(firestore, 'projects', id);
     deleteDoc(docRef)
       .then(() => {
-        toast({ title: 'Deleted', description: 'Project removed.' });
+        toast({ title: 'Deleted', description: 'Project removed from cloud.' });
       })
       .catch(async (err) => {
         errorEmitter.emit('permission-error', new FirestorePermissionError({
@@ -71,7 +72,7 @@ export default function AdminDashboard() {
     if (!firestore || !isAuthorized) {
       toast({ 
         title: 'Error', 
-        description: 'You are not authorized or connected.',
+        description: 'Identity not verified or database disconnected.',
         variant: 'destructive'
       });
       return;
@@ -82,26 +83,27 @@ export default function AdminDashboard() {
     const placeholder = PlaceHolderImages.find(p => p.id === project.id);
     const docRef = doc(firestore, 'projects', project.id);
     
+    // Explicit mapping to ensure cloud inventory is clean and flat
     const projectData = {
       title: project.title || '',
       category: project.category || 'Mobile App',
       description: project.description || '',
-      techStack: project.techStack || [],
-      features: project.features || [],
+      techStack: Array.isArray(project.techStack) ? project.techStack : [],
+      features: Array.isArray(project.features) ? project.features : [],
       github: project.links?.github || '',
       live: project.links?.live || '',
-      imageUrl: placeholder?.imageUrl || project.imageUrl || '',
-      createdAt: serverTimestamp(), // Use server timestamp for sorting
+      imageUrl: project.imageUrl || placeholder?.imageUrl || '',
+      createdAt: serverTimestamp(),
       updatedAt: serverTimestamp(),
     };
 
     setDoc(docRef, projectData, { merge: true })
       .then(() => {
-        toast({ title: 'Success', description: `${project.title} synced.` });
+        toast({ title: 'Synced!', description: `"${project.title}" is now in your cloud inventory.` });
         setIsSyncing(null);
       })
       .catch(async (err) => {
-        console.error('Sync error:', err);
+        console.error('Sync failure:', err);
         setIsSyncing(null);
         errorEmitter.emit('permission-error', new FirestorePermissionError({
           path: docRef.path,
@@ -113,13 +115,13 @@ export default function AdminDashboard() {
 
   const unsyncedHardcoded = useMemo(() => {
     if (!dynamicProjects) return hardcodedProjects;
-    // Deduplicate by ID to ensure hardcoded projects disappear after sync even if edited
+    // Strictly filter by ID to ensure hardcoded versions disappear once synced
     return hardcodedProjects.filter(hp => 
       !dynamicProjects.some((dp: any) => dp.id === hp.id)
     );
   }, [dynamicProjects]);
 
-  if (authLoading) return <div className="min-h-screen flex items-center justify-center">Loading Admin...</div>;
+  if (authLoading) return <div className="min-h-screen flex items-center justify-center">Loading Inventory...</div>;
   if (!user || user.email?.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) return null;
 
   return (
@@ -128,14 +130,14 @@ export default function AdminDashboard() {
         <div className="container mx-auto px-4 h-16 flex items-center justify-between">
           <div className="flex items-center gap-2 font-bold text-xl text-primary font-headline">
             <LayoutDashboard className="w-6 h-6" />
-            <span>Admin Dashboard</span>
+            <span>Cloud Inventory Management</span>
           </div>
           <div className="flex items-center gap-4">
             <Button asChild variant="outline" size="sm">
-              <Link href="/">View Site</Link>
+              <Link href="/">Public View</Link>
             </Button>
             <Button onClick={handleLogout} variant="ghost" size="sm" className="text-destructive">
-              <LogOut className="mr-2 h-4 w-4" /> Sign Out
+              <LogOut className="mr-2 h-4 w-4" /> Exit
             </Button>
           </div>
         </div>
@@ -147,8 +149,8 @@ export default function AdminDashboard() {
                 <CardHeader className="p-4 flex flex-row items-center gap-3 space-y-0">
                     {isFirebaseConnected ? <CheckCircle2 className="text-green-500" size={20} /> : <XCircle className="text-red-500" size={20} />}
                     <div>
-                        <CardTitle className="text-xs font-bold uppercase">Firebase</CardTitle>
-                        <CardDescription className="text-[10px]">{isFirebaseConnected ? "Connected" : "Disconnected"}</CardDescription>
+                        <CardTitle className="text-xs font-bold uppercase">Database</CardTitle>
+                        <CardDescription className="text-[10px]">{isFirebaseConnected ? "Online" : "Offline"}</CardDescription>
                     </div>
                 </CardHeader>
             </Card>
@@ -157,8 +159,8 @@ export default function AdminDashboard() {
                 <CardHeader className="p-4 flex flex-row items-center gap-3 space-y-0">
                     <ShieldCheck className={isAuthorized ? "text-green-500" : "text-red-500"} size={20} />
                     <div>
-                        <CardTitle className="text-xs font-bold uppercase">Admin Check</CardTitle>
-                        <CardDescription className="text-[10px]">{isAuthorized ? "Identity Verified" : "Access Denied"}</CardDescription>
+                        <CardTitle className="text-xs font-bold uppercase">Admin Access</CardTitle>
+                        <CardDescription className="text-[10px]">{isAuthorized ? "Verified" : "Restricted"}</CardDescription>
                     </div>
                 </CardHeader>
             </Card>
@@ -167,7 +169,7 @@ export default function AdminDashboard() {
                 <CardHeader className="p-4 flex flex-row items-center gap-3 space-y-0">
                     <User className="text-primary" size={20} />
                     <div className="overflow-hidden">
-                        <CardTitle className="text-xs font-bold uppercase">Logged In As</CardTitle>
+                        <CardTitle className="text-xs font-bold uppercase">Authenticated User</CardTitle>
                         <CardDescription className="text-[10px] truncate">{user.email}</CardDescription>
                     </div>
                 </CardHeader>
@@ -177,8 +179,8 @@ export default function AdminDashboard() {
                 <CardHeader className="p-4 flex flex-row items-center gap-3 space-y-0">
                     <Database className="text-primary" size={20} />
                     <div>
-                        <CardTitle className="text-xs font-bold uppercase">Cloud Projects</CardTitle>
-                        <CardDescription className="text-[10px]">{(dynamicProjects?.length || 0)} Cloud Records</CardDescription>
+                        <CardTitle className="text-xs font-bold uppercase">Cloud Records</CardTitle>
+                        <CardDescription className="text-[10px]">{(dynamicProjects?.length || 0)} Documents</CardDescription>
                     </div>
                 </CardHeader>
             </Card>
@@ -187,9 +189,9 @@ export default function AdminDashboard() {
         {projectsError && (
             <Alert variant="destructive">
                 <AlertTriangle className="h-4 w-4" />
-                <AlertTitle>Cloud Sync Restriction</AlertTitle>
+                <AlertTitle>Cloud Sync Warning</AlertTitle>
                 <AlertDescription>
-                    Firestore error: {projectsError.message}.
+                    Failed to fetch inventory: {projectsError.message}. Ensure your email is authorized in Security Rules.
                 </AlertDescription>
             </Alert>
         )}
@@ -198,11 +200,11 @@ export default function AdminDashboard() {
           <div className="flex justify-between items-center mb-6">
             <h1 className="text-2xl font-bold font-headline">Cloud Inventory</h1>
             <div className="flex gap-2">
-                <Button onClick={() => window.location.reload()} variant="outline" size="icon">
+                <Button onClick={() => window.location.reload()} variant="outline" size="icon" title="Refresh Inventory">
                     <RefreshCcw className="h-4 w-4" />
                 </Button>
                 <Button asChild>
-                    <Link href="/admin/projects/new"><Plus className="mr-2 h-4 w-4" /> New Project</Link>
+                    <Link href="/admin/projects/new"><Plus className="mr-2 h-4 w-4" /> Add Doc</Link>
                 </Button>
             </div>
           </div>
@@ -210,7 +212,7 @@ export default function AdminDashboard() {
           {projectsLoading ? (
             <div className="text-center py-20 flex flex-col items-center gap-4">
               <LoaderCircle className="w-8 h-8 animate-spin text-primary" />
-              <p>Syncing with Firestore...</p>
+              <p>Syncing cloud data...</p>
             </div>
           ) : dynamicProjects && dynamicProjects.length > 0 ? (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -222,7 +224,7 @@ export default function AdminDashboard() {
                   </CardHeader>
                   <CardFooter className="gap-2">
                     <Button asChild variant="outline" size="sm" className="flex-1">
-                      <Link href={`/admin/projects/${project.id}`}><Edit className="mr-2 h-4 w-4" /> Edit</Link>
+                      <Link href={`/admin/projects/${project.id}`}><Edit className="mr-2 h-4 w-4" /> Update</Link>
                     </Button>
                     <Button variant="outline" size="sm" className="text-destructive" onClick={() => handleDelete(project.id)}>
                       <Trash2 className="h-4 w-4" />
@@ -234,7 +236,7 @@ export default function AdminDashboard() {
           ) : (
             <div className="text-center py-20 border-2 border-dashed rounded-lg">
               <Database className="w-12 h-12 text-muted-foreground/30 mx-auto mb-4" />
-              <p className="text-muted-foreground">No projects found in your cloud database.</p>
+              <p className="text-muted-foreground">Your cloud inventory is currently empty.</p>
             </div>
           )}
         </section>
@@ -242,14 +244,15 @@ export default function AdminDashboard() {
         {unsyncedHardcoded.length > 0 && (
           <section className="pt-8 border-t">
              <div className="mb-6">
-              <h2 className="text-xl font-bold">Available to Sync</h2>
-              <p className="text-muted-foreground text-sm">Found {unsyncedHardcoded.length} projects in source code not yet in cloud.</p>
+              <h2 className="text-xl font-bold">Local Sync Required</h2>
+              <p className="text-muted-foreground text-sm">Found {unsyncedHardcoded.length} static projects not yet registered in the cloud.</p>
             </div>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {unsyncedHardcoded.map((project) => (
                   <Card key={project.id} className="bg-muted/30 border-dashed">
                     <CardHeader>
                       <CardTitle className="text-base line-clamp-1">{project.title}</CardTitle>
+                      <CardDescription className="text-[10px]">ID: {project.id}</CardDescription>
                     </CardHeader>
                     <CardFooter>
                       <Button 

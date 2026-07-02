@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useMemo } from 'react';
@@ -61,13 +62,19 @@ export default function AllProjects() {
     const dynamic = (dynamicProjects || []).map((p: any) => ({
       ...p,
       isDynamic: true,
-      links: { github: p.github, live: p.live }
+      // Map cloud field names to expected UI structure
+      links: { 
+        github: p.github || p.links?.github || '', 
+        live: p.live || p.links?.live || '' 
+      }
     }));
     
-    // Merge database projects with code-based projects, deduplicating by ID
+    // Merge database projects with code-based projects, deduplicating strictly by ID
     // Dynamic (Firestore) projects take priority over Static (hardcoded) ones
     const combined = [...dynamic, ...staticProjects.map(p => ({ ...p, isDynamic: false }))];
-    const unique = Array.from(new Map(combined.map(item => [item.id || item.title, item])).values());
+    
+    // Map by ID to ensure hardcoded projects are replaced by their cloud versions even if edited
+    const unique = Array.from(new Map(combined.map(item => [item.id, item])).values());
     
     return unique;
   }, [dynamicProjects]);
@@ -108,12 +115,12 @@ export default function AllProjects() {
 
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
         {filteredProjects.map((project: any) => {
-          const projectImages = PlaceHolderImages.filter(p => p.id.startsWith(project.id));
+          const projectImages = PlaceHolderImages.filter(p => p.id === project.id);
           const displayImage = project.imageUrl || (projectImages.length > 0 ? projectImages[0].imageUrl : null);
           const imageHint = projectImages.length > 0 ? projectImages[0].imageHint : "project thumbnail";
 
           return (
-            <Card key={project.id || project.title} className="flex flex-col overflow-hidden group">
+            <Card key={project.id} className="flex flex-col overflow-hidden group">
               <div className="relative h-48 w-full overflow-hidden bg-muted">
                 {displayImage ? (
                   <div className="relative w-full h-full">
