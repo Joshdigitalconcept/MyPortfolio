@@ -40,15 +40,23 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
     return { title: 'Article Not Found' };
   }
 
+  const images = article.imageUrl ? [article.imageUrl] : [];
+
   return {
     title: `${article.title} | Josh Digital Concept`,
     description: article.excerpt,
     openGraph: {
       title: article.title,
       description: article.excerpt,
-      images: article.imageUrl ? [article.imageUrl] : [],
+      images: images,
       type: 'article',
-      publishedTime: article.createdAt?.toDate?.()?.toISOString(),
+      publishedTime: article.createdAt?.toDate ? article.createdAt.toDate().toISOString() : undefined,
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: article.title,
+      description: article.excerpt,
+      images: images,
     },
   };
 }
@@ -61,7 +69,7 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
     notFound();
   }
 
-  const readingTime = Math.ceil(article.content.split(/\s+/).length / 200);
+  const readingTime = Math.ceil((article.content?.split(/\s+/).length || 0) / 200);
 
   return (
     <div className="min-h-screen bg-background">
@@ -115,7 +123,6 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
         )}
 
         <div className="prose prose-lg dark:prose-invert max-w-none prose-headings:font-headline prose-headings:font-bold prose-p:text-muted-foreground prose-p:leading-relaxed prose-pre:bg-card prose-pre:border prose-pre:border-border prose-img:rounded-xl">
-             {/* Note: In a real app, use a markdown library like react-markdown here */}
              <div className="whitespace-pre-wrap">{article.content}</div>
         </div>
 
