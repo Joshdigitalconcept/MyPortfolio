@@ -37,17 +37,18 @@ export default function ClientLayout({
         setTimeout(() => setShowConfetti(false), 4000); // Show confetti for 4 seconds
     }, [toast]);
 
-    // Handle navigation loading bar
+    // Handle navigation loading state
     useEffect(() => {
-        setIsNavigating(false); // Reset when path changes
+        setIsNavigating(false); // Reset when path changes (navigation finished)
     }, [pathname]);
 
     useEffect(() => {
         const handleLinkClick = (e: MouseEvent) => {
             const target = e.target as HTMLElement;
             const link = target.closest('a');
+            
+            // Only trigger for internal links that will cause a route change
             if (link && link.href && !link.href.includes('#') && !link.target) {
-                // If it's an internal navigation link
                 const currentUrl = new URL(window.location.href);
                 const targetUrl = new URL(link.href, window.location.href);
                 
@@ -55,11 +56,23 @@ export default function ClientLayout({
                     setIsNavigating(true);
                 }
             }
+            
+            // Also trigger briefly for buttons to show interaction
+            const button = target.closest('button');
+            if (button && !link) {
+                setIsNavigating(true);
+                setTimeout(() => {
+                    // Reset if it was just a button click and not a route change
+                    if (window.location.pathname === currentUrl.pathname) {
+                        setIsNavigating(false);
+                    }
+                }, 800);
+            }
         };
 
         document.addEventListener('click', handleLinkClick);
         return () => document.removeEventListener('click', handleLinkClick);
-    }, []);
+    }, [pathname]);
 
     useEffect(() => {
         const handleKeyDown = (event: KeyboardEvent) => {
@@ -96,7 +109,6 @@ export default function ClientLayout({
     useEffect(() => {
         if (showBirthdayFeatures) {
             document.body.classList.add('birthday-mode-active');
-            console.log("🎉 It’s my birthday today. Thanks for checking my work!");
         } else {
             document.body.classList.remove('birthday-mode-active');
         }
@@ -119,7 +131,7 @@ export default function ClientLayout({
                 </>
             ) : null}
 
-            <CustomCursor />
+            <CustomCursor isLoading={isNavigating} />
             <CustomContextMenu />
             {children}
             <Toaster />

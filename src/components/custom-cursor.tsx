@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { cn } from '@/lib/utils';
 
-export default function CustomCursor() {
+export default function CustomCursor({ isLoading = false }: { isLoading?: boolean }) {
   const [position, setPosition] = useState({ x: 0, y: 0 });
   const [isHovering, setIsHovering] = useState(false);
   const [isClicked, setIsClicked] = useState(false);
@@ -59,7 +59,8 @@ export default function CustomCursor() {
       <div
         className={cn('cursor-outline', { 
           'hovering': isHovering,
-          'clicking': isClicked 
+          'clicking': isClicked,
+          'loading': isLoading
         })}
         style={{ left: `${position.x}px`, top: `${position.y}px` }}
       ></div>

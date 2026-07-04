@@ -151,6 +151,25 @@
     border-color: hsl(var(--primary));
     background-color: hsl(var(--primary) / 0.2);
   }
+
+  /* Rolling UI for Cursor */
+  .cursor-outline.loading::after {
+    content: '';
+    position: absolute;
+    top: -6px;
+    left: -6px;
+    right: -6px;
+    bottom: -6px;
+    border: 3px solid transparent;
+    border-top-color: hsl(var(--primary));
+    border-radius: 50%;
+    animation: cursor-spin 1s linear infinite;
+  }
+
+  @keyframes cursor-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
   
   .top-loader {
     @apply fixed top-0 left-0 h-1 bg-primary z-[100002] w-full;
