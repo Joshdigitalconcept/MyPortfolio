@@ -191,6 +191,7 @@ export default function AdminDashboard() {
       </header>
 
       <main className="container mx-auto px-4 py-8 space-y-8">
+        {/* Stats Grid */}
         <section className="grid grid-cols-1 md:grid-cols-4 gap-4">
             <Card className="border-primary/20 bg-primary/5">
                 <CardHeader className="p-4 flex flex-row items-center gap-3 space-y-0">
@@ -241,6 +242,7 @@ export default function AdminDashboard() {
             </Alert>
         )}
 
+        {/* Inventory Management */}
         <section className="space-y-6">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <h1 className="text-2xl font-bold font-headline">Projects</h1>
@@ -320,6 +322,7 @@ export default function AdminDashboard() {
           )}
         </section>
 
+        {/* Local Sync Section */}
         {unsyncedHardcoded.length > 0 && (
           <section className="pt-8 border-t">
              <div className="mb-6">

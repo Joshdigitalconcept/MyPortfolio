@@ -94,6 +94,7 @@ export default function AllProjects() {
       }
     }));
     
+    // Deduplicate by ID, prioritizing cloud data
     const projectMap = new Map();
     staticProjects.forEach(p => projectMap.set(p.id, p));
     dynamic.forEach(p => projectMap.set(p.id, p));
@@ -117,6 +118,7 @@ export default function AllProjects() {
 
   return (
     <div className="space-y-12">
+      {/* Filters and Search */}
       <div className="flex flex-col md:flex-row items-center justify-between gap-6 max-w-5xl mx-auto">
         <div className="flex flex-wrap justify-center md:justify-start gap-2 flex-1">
           {categories.map(filter => (

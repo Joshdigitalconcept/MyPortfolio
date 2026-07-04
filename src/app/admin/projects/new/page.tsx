@@ -157,6 +157,7 @@ export default function NewProjectPage() {
           </CardHeader>
           <form onSubmit={handleSubmit}>
             <CardContent className="space-y-6">
+              {/* Featured Toggle */}
               <div className="flex items-center justify-between p-4 bg-primary/5 rounded-lg border border-primary/10">
                 <div className="space-y-0.5">
                   <Label htmlFor="featured-toggle">Feature on Homepage</Label>

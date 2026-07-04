@@ -59,7 +59,7 @@ function ProjectButton({
             Access Information
           </AlertDialogTitle>
           <AlertDialogDescription>
-            Access to the {label.toLowerCase()} is available upon request for verification or recruitment purposes.
+            Access to the {label.toLowerCase()} is available upon request for verification or recruitment purposes. Please contact me directly to discuss further.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
@@ -76,9 +76,9 @@ function ProjectButton({
 export default function Projects() {
   const firestore = useFirestore();
 
+  // Explicitly fetch projects marked as isFeatured from Cloud
   const featuredQuery = useMemo(() => {
     if (!firestore) return null;
-    // We prioritize projects explicitly marked as isFeatured in Cloud
     return query(
       collection(firestore, 'projects'), 
       where('isFeatured', '==', true),
@@ -98,7 +98,7 @@ export default function Projects() {
       }
     }));
     
-    // If no projects are marked as featured in cloud yet, fallback to static defaults
+    // If no projects are marked as featured in cloud yet, fallback to static defaults from lib/data.tsx
     if (cloud.length === 0) {
       return staticProjects.slice(0, FEATURED_LIMIT);
     }
@@ -119,7 +119,7 @@ export default function Projects() {
         {featuredProjects.map((project: any) => {
           const projectImages = PlaceHolderImages.filter(p => p.id === project.id);
           const displayImage = project.imageUrl || (projectImages.length > 0 ? projectImages[0].imageUrl : null);
-          const imageHint = projectImages.length > 0 ? projectImages[0].imageHint : "project preview";
+          const imageHint = projectImages.length > 0 ? projectImages[0].imageHint : "project thumbnail";
 
           const githubUrl = project.links?.github || project.github;
           const liveUrl = project.links?.live || project.live;
