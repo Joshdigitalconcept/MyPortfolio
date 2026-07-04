@@ -46,10 +46,10 @@ export default function ClientLayout({
         const handleLinkClick = (e: MouseEvent) => {
             const target = e.target as HTMLElement;
             const link = target.closest('a');
+            const currentUrl = new URL(window.location.href);
             
             // Only trigger for internal links that will cause a route change
             if (link && link.href && !link.href.includes('#') && !link.target) {
-                const currentUrl = new URL(window.location.href);
                 const targetUrl = new URL(link.href, window.location.href);
                 
                 if (currentUrl.pathname !== targetUrl.pathname) {
