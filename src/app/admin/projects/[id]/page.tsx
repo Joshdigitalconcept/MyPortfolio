@@ -1,7 +1,6 @@
-
 'use client';
 
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useRef } from 'react';
 import { useRouter, useParams } from 'next/navigation';
 import { useUser, useFirestore, useDoc } from '@/firebase';
 import { doc, updateDoc, serverTimestamp } from 'firebase/firestore';
@@ -41,13 +40,14 @@ export default function EditProjectPage() {
   const params = useParams();
   const id = params?.id as string;
   const { toast } = useToast();
+  const hasInitialized = useRef(false);
 
   const projectRef = useMemo(() => {
     if (!firestore || !id) return null;
     return doc(firestore, 'projects', id);
   }, [firestore, id]);
 
-  const { data: project, loading: projectLoading, error: projectError } = useDoc<any>(projectRef);
+  const { data: project, loading: projectLoading } = useDoc<any>(projectRef);
 
   const [formData, setFormData] = useState({
     title: '',
@@ -65,11 +65,10 @@ export default function EditProjectPage() {
   const [featureInput, setFeatureInput] = useState('');
   const [isSaving, setIsSaving] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
-  const [isReady, setIsReady] = useState(false);
 
-  // Robust data mapping from Firestore to Form State
+  // Force one-time robust state population from Firestore data
   useEffect(() => {
-    if (project && !isReady) {
+    if (project && !hasInitialized.current) {
       setFormData({
         title: project.title || '',
         category: CATEGORIES.includes(project.category) ? project.category : 'Other',
@@ -82,9 +81,9 @@ export default function EditProjectPage() {
       
       setTechStack(Array.isArray(project.techStack) ? [...project.techStack] : []);
       setFeatures(Array.isArray(project.features) ? [...project.features] : []);
-      setIsReady(true);
+      hasInitialized.current = true;
     }
-  }, [project, isReady]);
+  }, [project]);
 
   useEffect(() => {
     if (!authLoading && !user) router.push('/admin/login');
@@ -95,8 +94,8 @@ export default function EditProjectPage() {
     const apiKey = process.env.NEXT_PUBLIC_IMGBB_API_KEY;
 
     if (!file) return;
-    if (!apiKey || apiKey === '' || apiKey === 'undefined') {
-      toast({ title: 'ImgBB API key missing', description: 'Please check your .env variables.', variant: 'destructive' });
+    if (!apiKey) {
+      toast({ title: 'ImgBB API key missing', variant: 'destructive' });
       return;
     }
 
@@ -113,11 +112,9 @@ export default function EditProjectPage() {
       if (result.success) {
         setFormData(prev => ({ ...prev, imageUrl: result.data.url }));
         toast({ title: 'Image Uploaded' });
-      } else {
-        throw new Error(result.error?.message || 'Upload failed');
       }
     } catch (error: any) {
-      toast({ title: 'Upload Failed', description: error.message, variant: 'destructive' });
+      toast({ title: 'Upload Failed', variant: 'destructive' });
     } finally {
       setIsUploading(false);
     }
@@ -153,7 +150,13 @@ export default function EditProjectPage() {
     const docRef = doc(firestore, 'projects', id);
     
     const updateData = {
-      ...formData,
+      title: formData.title,
+      category: formData.category,
+      description: formData.description,
+      github: formData.github,
+      live: formData.live,
+      imageUrl: formData.imageUrl,
+      isFeatured: formData.isFeatured,
       techStack,
       features,
       updatedAt: serverTimestamp(),
@@ -174,26 +177,11 @@ export default function EditProjectPage() {
       });
   };
 
-  if (authLoading || projectLoading || (project && !isReady)) {
+  if (authLoading || projectLoading) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center gap-4">
         <LoaderCircle className="w-10 h-10 animate-spin text-primary" />
-        <p className="text-muted-foreground font-headline">Syncing with Cloud...</p>
-      </div>
-    );
-  }
-
-  if (projectError || !project) {
-    return (
-      <div className="min-h-screen flex items-center justify-center p-4 text-center">
-        <Card className="max-w-md w-full border-destructive">
-          <CardHeader><CardTitle className="text-destructive">Project Not Found</CardTitle></CardHeader>
-          <CardFooter>
-            <Button asChild variant="outline" className="w-full">
-              <Link href="/admin/dashboard">Back to Dashboard</Link>
-            </Button>
-          </CardFooter>
-        </Card>
+        <p className="text-muted-foreground font-headline">Retrieving Project Data...</p>
       </div>
     );
   }
@@ -201,11 +189,9 @@ export default function EditProjectPage() {
   return (
     <div className="min-h-screen bg-background py-12 px-4">
       <div className="max-w-4xl mx-auto">
-        <div className="flex justify-between items-center mb-6">
-          <Button asChild variant="ghost">
-            <Link href="/admin/dashboard"><ArrowLeft className="mr-2 h-4 w-4" /> Cancel</Link>
-          </Button>
-        </div>
+        <Button asChild variant="ghost" className="mb-6">
+          <Link href="/admin/dashboard"><ArrowLeft className="mr-2 h-4 w-4" /> Cancel</Link>
+        </Button>
 
         <Card className="glassmorphism border-primary/20">
           <CardHeader>
@@ -213,7 +199,6 @@ export default function EditProjectPage() {
           </CardHeader>
           <form onSubmit={handleSubmit}>
             <CardContent className="space-y-6">
-              {/* Featured Toggle */}
               <div className="flex items-center justify-between p-4 bg-primary/5 rounded-lg border border-primary/10">
                 <div className="space-y-0.5">
                   <Label htmlFor="featured-toggle">Feature on Homepage</Label>

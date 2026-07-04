@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -82,7 +81,7 @@ export default function NewProjectPage() {
       });
       const result = await response.json();
       if (result.success) {
-        setFormData({ ...formData, imageUrl: result.data.url });
+        setFormData(prev => ({ ...prev, imageUrl: result.data.url }));
         toast({ title: 'Uploaded' });
       }
     } catch (error) {
@@ -121,10 +120,17 @@ export default function NewProjectPage() {
     setIsSaving(true);
     const colRef = collection(firestore, 'projects');
     const projectData = {
-      ...formData,
+      title: formData.title,
+      category: formData.category,
+      description: formData.description,
+      github: formData.github,
+      live: formData.live,
+      imageUrl: formData.imageUrl,
+      isFeatured: formData.isFeatured,
       techStack,
       features,
       createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp(),
     };
 
     addDoc(colRef, projectData)
@@ -157,7 +163,6 @@ export default function NewProjectPage() {
           </CardHeader>
           <form onSubmit={handleSubmit}>
             <CardContent className="space-y-6">
-              {/* Featured Toggle */}
               <div className="flex items-center justify-between p-4 bg-primary/5 rounded-lg border border-primary/10">
                 <div className="space-y-0.5">
                   <Label htmlFor="featured-toggle">Feature on Homepage</Label>
