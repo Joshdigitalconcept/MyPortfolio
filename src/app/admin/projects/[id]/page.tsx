@@ -67,9 +67,9 @@ export default function EditProjectPage() {
   const [isUploading, setIsUploading] = useState(false);
   const [isReady, setIsReady] = useState(false);
 
+  // Robust data mapping from Firestore to Form State
   useEffect(() => {
     if (project && !isReady) {
-      // Robust mapping from Firestore data to form state
       setFormData({
         title: project.title || '',
         category: CATEGORIES.includes(project.category) ? project.category : 'Other',
@@ -94,8 +94,9 @@ export default function EditProjectPage() {
     const file = e.target.files?.[0];
     const apiKey = process.env.NEXT_PUBLIC_IMGBB_API_KEY;
 
-    if (!file || !apiKey) {
-      if (!apiKey) toast({ title: 'ImgBB API key missing', variant: 'destructive' });
+    if (!file) return;
+    if (!apiKey || apiKey === '' || apiKey === 'undefined') {
+      toast({ title: 'ImgBB API key missing', description: 'Please check your .env variables.', variant: 'destructive' });
       return;
     }
 
@@ -112,9 +113,11 @@ export default function EditProjectPage() {
       if (result.success) {
         setFormData(prev => ({ ...prev, imageUrl: result.data.url }));
         toast({ title: 'Image Uploaded' });
+      } else {
+        throw new Error(result.error?.message || 'Upload failed');
       }
-    } catch (error) {
-      toast({ title: 'Upload Failed', variant: 'destructive' });
+    } catch (error: any) {
+      toast({ title: 'Upload Failed', description: error.message, variant: 'destructive' });
     } finally {
       setIsUploading(false);
     }
@@ -171,11 +174,11 @@ export default function EditProjectPage() {
       });
   };
 
-  if (authLoading || projectLoading || !isReady) {
+  if (authLoading || projectLoading || (project && !isReady)) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center gap-4">
         <LoaderCircle className="w-10 h-10 animate-spin text-primary" />
-        <p className="text-muted-foreground font-headline">Fetching data...</p>
+        <p className="text-muted-foreground font-headline">Syncing with Cloud...</p>
       </div>
     );
   }

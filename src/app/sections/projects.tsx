@@ -86,9 +86,10 @@ export default function Projects() {
     );
   }, [firestore]);
 
-  const { data: cloudFeatured } = useCollection(featuredQuery);
+  const { data: cloudFeatured, loading: cloudLoading } = useCollection(featuredQuery);
 
   const featuredProjects = useMemo(() => {
+    // Standardize cloud projects mapping
     const cloud = (cloudFeatured || []).map((p: any) => ({
       ...p,
       isDynamic: true,
@@ -98,13 +99,18 @@ export default function Projects() {
       }
     }));
     
-    // If no projects are marked as featured in cloud yet, fallback to static defaults from lib/data.tsx
-    if (cloud.length === 0) {
+    // If we have featured projects in cloud, prioritize them
+    if (cloud.length > 0) {
+      return cloud;
+    }
+
+    // Fallback to static defaults only if cloud is not loading and has no featured items
+    if (!cloudLoading) {
       return staticProjects.slice(0, FEATURED_LIMIT);
     }
 
-    return cloud;
-  }, [cloudFeatured]);
+    return [];
+  }, [cloudFeatured, cloudLoading]);
 
   return (
     <section id="projects" className="container mx-auto px-4">
