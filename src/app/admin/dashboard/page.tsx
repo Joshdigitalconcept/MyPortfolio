@@ -26,7 +26,8 @@ import {
   RefreshCcw,
   Search,
   Star,
-  StarOff
+  StarOff,
+  Brush
 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { signOut } from 'firebase/auth';
@@ -97,12 +98,14 @@ export default function AdminDashboard() {
     if (!confirm('Permanently delete this project from the cloud?')) return;
     
     const docRef = doc(firestore, 'projects', id);
-    deleteDoc(docRef).catch(async (err) => {
-      errorEmitter.emit('permission-error', new FirestorePermissionError({
-        path: docRef.path,
-        operation: 'delete'
-      }));
-    });
+    deleteDoc(docRef)
+      .then(() => toast({ title: 'Deleted', description: 'Project removed from cloud inventory.' }))
+      .catch(async (err) => {
+        errorEmitter.emit('permission-error', new FirestorePermissionError({
+          path: docRef.path,
+          operation: 'delete'
+        }));
+      });
   };
 
   const toggleFeatured = async (id: string, currentStatus: boolean) => {
@@ -134,7 +137,6 @@ export default function AdminDashboard() {
     const docRef = doc(firestore, 'projects', project.id);
     
     const projectData = {
-      id: project.id,
       title: project.title || '',
       category: project.category || 'Other',
       description: project.description || '',
@@ -180,6 +182,11 @@ export default function AdminDashboard() {
             <span>Cloud Inventory</span>
           </div>
           <div className="flex items-center gap-4">
+            <Button asChild variant="outline" size="sm">
+              <Link href="/admin/designs" className="gap-2">
+                <Brush className="h-4 w-4" /> Manage Designs
+              </Link>
+            </Button>
             <Button asChild variant="outline" size="sm">
               <Link href="/">Public View</Link>
             </Button>
@@ -245,12 +252,12 @@ export default function AdminDashboard() {
         {/* Inventory Management */}
         <section className="space-y-6">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <h1 className="text-2xl font-bold font-headline">Projects</h1>
+            <h1 className="text-2xl font-bold font-headline">Technical Projects</h1>
             <div className="flex flex-col sm:flex-row gap-2">
                 <div className="relative">
                   <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
                   <Input 
-                    placeholder="Search title or category..." 
+                    placeholder="Search inventory..." 
                     className="pl-9 w-full sm:w-64"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
@@ -260,7 +267,7 @@ export default function AdminDashboard() {
                     <RefreshCcw className="h-4 w-4" />
                 </Button>
                 <Button asChild>
-                    <Link href="/admin/projects/new"><Plus className="mr-2 h-4 w-4" /> New</Link>
+                    <Link href="/admin/projects/new"><Plus className="mr-2 h-4 w-4" /> New Project</Link>
                 </Button>
             </div>
           </div>
@@ -326,8 +333,8 @@ export default function AdminDashboard() {
         {unsyncedHardcoded.length > 0 && (
           <section className="pt-8 border-t">
              <div className="mb-6">
-              <h2 className="text-xl font-bold font-headline">Sync Code Projects</h2>
-              <p className="text-muted-foreground text-sm">Found {unsyncedHardcoded.length} local projects to migrate.</p>
+              <h2 className="text-xl font-bold font-headline">Migrate Static Projects</h2>
+              <p className="text-muted-foreground text-sm">Found {unsyncedHardcoded.length} local projects to move to cloud.</p>
             </div>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {unsyncedHardcoded.map((project) => (

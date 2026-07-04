@@ -2,7 +2,7 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // FORCE REDEPLOY HASH: v3_DELETE_PERMISSIONS_FINAL_FIX_2025
+    // FORCE REDEPLOY HASH: v5_DESIGN_GALLERY_FIX_FINAL
     
     // Admin check: strictly matches your email
     function isAuthorizedAdmin() {
@@ -13,6 +13,12 @@ service cloud.firestore {
 
     // Projects: Publicly readable for the portfolio, admin can manage completely
     match /projects/{projectId} {
+      allow read: if true;
+      allow create, update, delete: if isAuthorizedAdmin();
+    }
+    
+    // Designs: Publicly readable gallery, admin can manage
+    match /designs/{designId} {
       allow read: if true;
       allow create, update, delete: if isAuthorizedAdmin();
     }

@@ -23,6 +23,16 @@
         "createdAt": { "type": "string", "format": "date-time" }
       },
       "required": ["title", "category", "description"]
+    },
+    "Design": {
+      "title": "Design",
+      "description": "A graphic design work.",
+      "type": "object",
+      "properties": {
+        "imageUrl": { "type": "string", "format": "uri", "description": "The URL of the design image." },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["imageUrl"]
     }
   },
   "auth": {
@@ -32,6 +42,10 @@
     "/projects/{projectId}": {
       "schema": "Project",
       "description": "Collection of projects managed by the admin."
+    },
+    "/designs/{designId}": {
+      "schema": "Design",
+      "description": "Collection of graphic design works."
     }
   }
 }
