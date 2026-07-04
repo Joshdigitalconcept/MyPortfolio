@@ -1,11 +1,10 @@
-
 'use client';
 
 import { useMemo } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, BookOpen, LoaderCircle, Calendar, Tag } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Card, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
+import { Card, CardHeader, CardTitle, CardDescription, CardFooter, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { useCollection, useFirestore } from '@/firebase';
 import { collection, query, where, orderBy } from 'firebase/firestore';
