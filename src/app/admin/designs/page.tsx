@@ -1,19 +1,18 @@
+
 'use client';
 
 import { useState, useMemo, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useUser, useFirestore, useCollection } from '@/firebase';
-import { collection, addDoc, deleteDoc, doc, serverTimestamp, query, orderBy, setDoc } from 'firebase/firestore';
+import { collection, addDoc, deleteDoc, doc, serverTimestamp, query, orderBy } from 'firebase/firestore';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Card, CardHeader, CardTitle, CardContent, CardFooter, CardDescription } from '@/components/ui/card';
+import { Card, CardHeader, CardTitle, CardContent, CardFooter } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { Badge } from '@/components/ui/badge';
-import { ArrowLeft, Trash2, LoaderCircle, Image as ImageIcon, Plus, Save, RefreshCcw } from 'lucide-react';
+import { ArrowLeft, Trash2, LoaderCircle, Image as ImageIcon, Plus, RefreshCcw } from 'lucide-react';
 import { errorEmitter } from '@/firebase/error-emitter';
 import { FirestorePermissionError } from '@/firebase/errors';
-import { designImages as hardcodedDesigns } from '@/lib/data';
 import Link from 'next/link';
 
 const ADMIN_EMAIL = "fasinujoshua0@gmail.com";
@@ -27,7 +26,6 @@ export default function DesignManagementPage() {
   const [imageUrl, setImageUrl] = useState('');
   const [isUploading, setIsUploading] = useState(false);
   const [isAdding, setIsAdding] = useState(false);
-  const [isSyncing, setIsSyncing] = useState<string | null>(null);
 
   const isAuthorized = user?.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase();
 
@@ -43,13 +41,6 @@ export default function DesignManagementPage() {
       router.push('/admin/login');
     }
   }, [user, authLoading, router]);
-
-  // Logic to find hardcoded designs not yet in the cloud
-  const unsyncedHardcoded = useMemo(() => {
-    if (!cloudDesigns) return hardcodedDesigns;
-    const cloudUrls = new Set(cloudDesigns.map((d: any) => d.imageUrl));
-    return hardcodedDesigns.filter(url => !cloudUrls.has(url));
-  }, [cloudDesigns]);
 
   const uploadImage = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -105,31 +96,6 @@ export default function DesignManagementPage() {
         }));
       })
       .finally(() => setIsAdding(false));
-  };
-
-  const syncToCloud = async (url: string) => {
-    if (!firestore || !isAuthorized) return;
-    
-    setIsSyncing(url);
-    const designsRef = collection(firestore, 'designs');
-    const designData = {
-      imageUrl: url,
-      createdAt: serverTimestamp(),
-      isSyncedFromStatic: true
-    };
-
-    addDoc(designsRef, designData)
-      .then(() => {
-        toast({ title: 'Migrated to Cloud' });
-      })
-      .catch(async (err) => {
-        errorEmitter.emit('permission-error', new FirestorePermissionError({
-          path: designsRef.path,
-          operation: 'create',
-          requestResourceData: designData
-        }));
-      })
-      .finally(() => setIsSyncing(null));
   };
 
   const handleDelete = async (id: string) => {
@@ -244,37 +210,6 @@ export default function DesignManagementPage() {
                 </div>
             )}
         </section>
-
-        {/* Migration Section */}
-        {unsyncedHardcoded.length > 0 && (
-          <section className="pt-12 border-t space-y-6">
-             <div>
-              <h2 className="text-xl font-bold font-headline">Migrate Static Designs</h2>
-              <p className="text-muted-foreground text-sm">Found {unsyncedHardcoded.length} local images to sync.</p>
-            </div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
-                {unsyncedHardcoded.map((url, idx) => (
-                  <Card key={idx} className="overflow-hidden bg-muted/10 border-dashed">
-                    <div className="relative aspect-square">
-                        <img src={url} alt="Static design" className="w-full h-full object-cover grayscale opacity-50" />
-                        <div className="absolute inset-0 flex items-center justify-center bg-black/20">
-                            <Button 
-                                onClick={() => syncToCloud(url)} 
-                                size="sm" 
-                                variant="secondary"
-                                disabled={isSyncing === url}
-                                className="shadow-lg"
-                            >
-                                {isSyncing === url ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4 mr-2" />}
-                                Sync
-                            </Button>
-                        </div>
-                    </div>
-                  </Card>
-                ))}
-            </div>
-          </section>
-        )}
       </div>
     </div>
   );

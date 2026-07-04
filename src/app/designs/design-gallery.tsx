@@ -2,10 +2,8 @@
 'use client';
 
 import { useState, useMemo } from 'react';
-import Image from 'next/image';
 import { AnimatePresence, motion } from 'framer-motion';
 import { X, LayoutDashboard, LoaderCircle } from 'lucide-react';
-import { designImages as hardcodedImages } from '@/lib/data';
 import { Card } from '@/components/ui/card';
 import { useCollection, useFirestore } from '@/firebase';
 import { collection, query, orderBy } from 'firebase/firestore';
@@ -14,7 +12,7 @@ export default function DesignGallery() {
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const firestore = useFirestore();
 
-  // Fetch from the new dedicated 'designs' collection
+  // Fetch exclusively from the cloud 'designs' collection
   const designsQuery = useMemo(() => {
     if (!firestore) return null;
     return query(collection(firestore, 'designs'), orderBy('createdAt', 'desc'));
@@ -23,13 +21,9 @@ export default function DesignGallery() {
   const { data: cloudDesigns, loading } = useCollection<any>(designsQuery);
 
   const allDesigns = useMemo(() => {
-    const cloudUrls = (cloudDesigns || [])
+    return (cloudDesigns || [])
       .map(d => d.imageUrl)
       .filter(url => !!url);
-    
-    // Combine cloud designs with hardcoded ones, preventing duplicates
-    const uniqueUrls = new Set([...cloudUrls, ...hardcodedImages]);
-    return Array.from(uniqueUrls);
   }, [cloudDesigns]);
 
   return (

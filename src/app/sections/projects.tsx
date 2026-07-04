@@ -5,7 +5,6 @@ import { useMemo } from 'react';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { projects as staticProjects } from '@/lib/data.tsx';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Github, ExternalLink, Info, ArrowRight, LayoutDashboard } from 'lucide-react';
 import { useCollection, useFirestore } from '@/firebase';
@@ -86,11 +85,10 @@ export default function Projects() {
     );
   }, [firestore]);
 
-  const { data: cloudFeatured, loading: cloudLoading } = useCollection(featuredQuery);
+  const { data: cloudFeatured } = useCollection(featuredQuery);
 
   const featuredProjects = useMemo(() => {
-    // Standardize cloud projects mapping
-    const cloud = (cloudFeatured || []).map((p: any) => ({
+    return (cloudFeatured || []).map((p: any) => ({
       ...p,
       isDynamic: true,
       links: { 
@@ -98,19 +96,7 @@ export default function Projects() {
         live: p.live || (typeof p.links === 'object' ? p.links?.live : '') 
       }
     }));
-    
-    // If we have featured projects in cloud, prioritize them
-    if (cloud.length > 0) {
-      return cloud;
-    }
-
-    // Fallback to static defaults only if cloud is not loading and has no featured items
-    if (!cloudLoading) {
-      return staticProjects.slice(0, FEATURED_LIMIT);
-    }
-
-    return [];
-  }, [cloudFeatured, cloudLoading]);
+  }, [cloudFeatured]);
 
   return (
     <section id="projects" className="container mx-auto px-4">
@@ -168,6 +154,13 @@ export default function Projects() {
           );
         })}
       </div>
+
+      {featuredProjects.length === 0 && (
+          <div className="text-center py-20 border-2 border-dashed rounded-xl bg-muted/5">
+              <LayoutDashboard className="mx-auto h-12 w-12 text-muted-foreground/10 mb-4" />
+              <p className="text-muted-foreground">No featured projects yet. Check back soon!</p>
+          </div>
+      )}
 
       <div className="text-center mt-12">
         <Button asChild size="lg" variant="outline" className="rounded-full px-8">

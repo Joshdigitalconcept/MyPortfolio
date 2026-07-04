@@ -5,7 +5,6 @@ import { useState, useMemo } from 'react';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { projects as staticProjects } from '@/lib/data.tsx';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Github, ExternalLink, LayoutDashboard, Info, Search } from 'lucide-react';
 import { useCollection, useFirestore } from '@/firebase';
@@ -82,10 +81,10 @@ export default function AllProjects() {
     return query(collection(firestore, 'projects'), orderBy('createdAt', 'desc'));
   }, [firestore]);
 
-  const { data: dynamicProjects } = useCollection(dynamicProjectsQuery);
+  const { data: dynamicProjects, loading } = useCollection(dynamicProjectsQuery);
 
   const allProjects = useMemo(() => {
-    const dynamic = (dynamicProjects || []).map((p: any) => ({
+    return (dynamicProjects || []).map((p: any) => ({
       ...p,
       isDynamic: true,
       links: { 
@@ -93,13 +92,6 @@ export default function AllProjects() {
         live: p.live || (typeof p.links === 'object' ? p.links?.live : '') 
       }
     }));
-    
-    // Deduplicate by ID, prioritizing cloud data
-    const projectMap = new Map();
-    staticProjects.forEach(p => projectMap.set(p.id, p));
-    dynamic.forEach(p => projectMap.set(p.id, p));
-    
-    return Array.from(projectMap.values());
   }, [dynamicProjects]);
 
   const categories = useMemo(() => {
@@ -189,7 +181,7 @@ export default function AllProjects() {
         })}
       </div>
       
-      {filteredProjects.length === 0 && (
+      {!loading && filteredProjects.length === 0 && (
         <div className="text-center py-24 bg-muted/20 rounded-2xl border-2 border-dashed">
           <LayoutDashboard className="mx-auto h-12 w-12 text-muted-foreground/30 mb-4" />
           <p className="text-muted-foreground">No projects found matching your criteria.</p>

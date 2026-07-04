@@ -4,7 +4,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useUser, useCollection, useFirestore } from '@/firebase';
-import { collection, query, orderBy, deleteDoc, doc, updateDoc, setDoc, serverTimestamp } from 'firebase/firestore';
+import { collection, query, orderBy, deleteDoc, doc, updateDoc, serverTimestamp } from 'firebase/firestore';
 import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle, CardContent, CardFooter, CardDescription } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -16,7 +16,6 @@ import {
   LayoutDashboard, 
   Trash2, 
   Edit, 
-  Save, 
   LoaderCircle, 
   AlertTriangle, 
   Database, 
@@ -31,8 +30,6 @@ import {
 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { signOut } from 'firebase/auth';
-import { projects as hardcodedProjects } from '@/lib/data.tsx';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { errorEmitter } from '@/firebase/error-emitter';
 import { FirestorePermissionError } from '@/firebase/errors';
 import Link from 'next/link';
@@ -44,7 +41,6 @@ export default function AdminDashboard() {
   const firestore = useFirestore();
   const router = useRouter();
   const { toast } = useToast();
-  const [isSyncing, setIsSyncing] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
 
   const isAuthorized = user?.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase();
@@ -128,47 +124,6 @@ export default function AdminDashboard() {
       }));
     });
   };
-
-  const syncProjectToDb = (project: any) => {
-    if (!firestore || !isAuthorized) return;
-    
-    setIsSyncing(project.id);
-    const placeholder = PlaceHolderImages.find(p => p.id === project.id);
-    const docRef = doc(firestore, 'projects', project.id);
-    
-    const projectData = {
-      title: project.title || '',
-      category: project.category || 'Other',
-      description: project.description || '',
-      techStack: project.techStack || [],
-      features: project.features || [],
-      github: project.links?.github || project.github || '',
-      live: project.links?.live || project.live || '',
-      imageUrl: project.imageUrl || placeholder?.imageUrl || '',
-      isFeatured: false,
-      createdAt: serverTimestamp(),
-      updatedAt: serverTimestamp(),
-    };
-
-    setDoc(docRef, projectData, { merge: true })
-      .then(() => {
-        toast({ title: 'Synced!', description: `"${project.title}" added to cloud.` });
-        setIsSyncing(null);
-      })
-      .catch(async (err) => {
-        setIsSyncing(null);
-        errorEmitter.emit('permission-error', new FirestorePermissionError({
-          path: docRef.path,
-          operation: 'write',
-          requestResourceData: projectData
-        }));
-      });
-  };
-
-  const unsyncedHardcoded = useMemo(() => {
-    if (!dynamicProjects) return hardcodedProjects;
-    return hardcodedProjects.filter(hp => !dynamicProjects.some((dp: any) => dp.id === hp.id));
-  }, [dynamicProjects]);
 
   if (authLoading) return <div className="min-h-screen flex items-center justify-center font-headline">Checking Authorization...</div>;
   if (!user || !isAuthorized) return null;
@@ -328,37 +283,6 @@ export default function AdminDashboard() {
             </div>
           )}
         </section>
-
-        {/* Local Sync Section */}
-        {unsyncedHardcoded.length > 0 && (
-          <section className="pt-8 border-t">
-             <div className="mb-6">
-              <h2 className="text-xl font-bold font-headline">Migrate Static Projects</h2>
-              <p className="text-muted-foreground text-sm">Found {unsyncedHardcoded.length} local projects to move to cloud.</p>
-            </div>
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {unsyncedHardcoded.map((project) => (
-                  <Card key={project.id} className="bg-muted/30 border-dashed">
-                    <CardHeader>
-                      <CardTitle className="text-base line-clamp-1">{project.title}</CardTitle>
-                      <CardDescription>{project.category}</CardDescription>
-                    </CardHeader>
-                    <CardFooter>
-                      <Button 
-                        onClick={() => syncProjectToDb(project)} 
-                        className="w-full" 
-                        variant="secondary"
-                        disabled={isSyncing === project.id}
-                      >
-                        {isSyncing === project.id ? <LoaderCircle className="mr-2 h-4 w-4 animate-spin" /> : <Save className="mr-2 h-4 w-4" />}
-                        {isSyncing === project.id ? 'Syncing...' : 'Migrate to Cloud'}
-                      </Button>
-                    </CardFooter>
-                  </Card>
-                ))}
-            </div>
-          </section>
-        )}
       </main>
     </div>
   );
