@@ -6,9 +6,10 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle, CardDescription }
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { Github, ExternalLink, Info, ArrowRight, LayoutDashboard } from 'lucide-react';
+import { Github, ExternalLink, Info, ArrowRight, LayoutDashboard, Sparkles } from 'lucide-react';
 import { useCollection, useFirestore } from '@/firebase';
-import { collection, query, where, limit } from 'firebase/firestore';
+import { collection, query, where, limit, orderBy } from 'firebase/firestore';
+import { differenceInDays } from 'date-fns';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -81,6 +82,7 @@ export default function Projects() {
     return query(
       collection(firestore, 'projects'), 
       where('isFeatured', '==', true),
+      orderBy('createdAt', 'desc'),
       limit(FEATURED_LIMIT)
     );
   }, [firestore]);
@@ -116,6 +118,9 @@ export default function Projects() {
           const githubUrl = project.links?.github || project.github;
           const liveUrl = project.links?.live || project.live;
 
+          const createdAt = project.createdAt?.toDate?.() || (project.createdAt ? new Date(project.createdAt) : null);
+          const isNew = createdAt && differenceInDays(new Date(), createdAt) <= 7;
+
           return (
             <Card key={project.id} className="flex flex-col overflow-hidden group border-2 border-transparent hover:border-primary/20 transition-all">
               <div className="relative h-48 w-full overflow-hidden bg-muted">
@@ -133,7 +138,15 @@ export default function Projects() {
                     <LayoutDashboard className="w-12 h-12" />
                   </div>
                 )}
-                <Badge variant="default" className="absolute top-2 right-2 backdrop-blur-md bg-primary/80">{project.category}</Badge>
+                
+                <div className="absolute top-2 left-2 flex gap-2">
+                  <Badge variant="default" className="backdrop-blur-md bg-primary/80">{project.category}</Badge>
+                  {isNew && (
+                    <Badge variant="secondary" className="bg-green-500 text-white border-none flex items-center gap-1 shadow-md">
+                      <Sparkles className="w-3 h-3" /> New
+                    </Badge>
+                  )}
+                </div>
               </div>
               <CardHeader>
                 <CardTitle className="line-clamp-1 group-hover:text-primary transition-colors">{project.title}</CardTitle>
