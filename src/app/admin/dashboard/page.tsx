@@ -26,7 +26,8 @@ import {
   Search,
   Star,
   StarOff,
-  Brush
+  Brush,
+  BookOpen
 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { signOut } from 'firebase/auth';
@@ -138,8 +139,13 @@ export default function AdminDashboard() {
           </div>
           <div className="flex items-center gap-4">
             <Button asChild variant="outline" size="sm">
+              <Link href="/admin/articles" className="gap-2">
+                <BookOpen className="h-4 w-4" /> Articles
+              </Link>
+            </Button>
+            <Button asChild variant="outline" size="sm">
               <Link href="/admin/designs" className="gap-2">
-                <Brush className="h-4 w-4" /> Manage Designs
+                <Brush className="h-4 w-4" /> Designs
               </Link>
             </Button>
             <Button asChild variant="outline" size="sm">

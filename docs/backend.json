@@ -33,6 +33,23 @@
         "createdAt": { "type": "string", "format": "date-time" }
       },
       "required": ["imageUrl"]
+    },
+    "Article": {
+      "title": "Article",
+      "description": "A blog post or insight article.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "slug": { "type": "string" },
+        "excerpt": { "type": "string" },
+        "content": { "type": "string" },
+        "category": { "type": "string" },
+        "imageUrl": { "type": "string", "format": "uri" },
+        "isPublished": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "slug", "content", "category"]
     }
   },
   "auth": {
@@ -46,6 +63,10 @@
     "/designs/{designId}": {
       "schema": "Design",
       "description": "Collection of graphic design works."
+    },
+    "/articles/{articleId}": {
+      "schema": "Article",
+      "description": "Collection of blog posts and technical insights."
     }
   }
 }
