@@ -36,13 +36,14 @@ function ReactIcon(props: SVGProps<SVGSVGElement>) {
 export const personalData = {
     name: "Fasinu Joshua",
     brandName: "Josh Digital Concept",
-    role: "Digital Product Specialist",
-    location: "Nigeria",
+    role: "Mobile App, Web & Chatbot Developer",
+    location: "Lagos, Nigeria",
     socials: {
         github: "https://github.com/Joshdigitalconcept",
         linkedin: "https://www.linkedin.com/in/fasinujoshua",
         email: "fasinujoshua0@gmail.com",
         whatsapp: "+2347070228581",
+        portfolio: "https://gentlesoul.dev"
     },
 };
 
@@ -210,41 +211,40 @@ export const skillCategories = [
     title: "Mobile Development",
     icon: Smartphone,
     description: "Crafting seamless experiences on iOS and Android.",
-    skills: ["Flutter", "Android (Kotlin)", "Firebase", "Swift/SwiftUI (Basic)"],
+    skills: ["Flutter", "Dart", "Android (Kotlin)", "Material Design", "Responsive UI", "Flutter Animations", "Provider"],
   },
   {
     title: "Web Development",
     icon: Globe,
     description: "Building fast, modern, and responsive websites.",
-    skills: ["React", "Next.js", "TypeScript", "Tailwind CSS", "HTML5 & CSS3"],
+    skills: ["TypeScript", "JavaScript", "React", "Next.js", "Vue.js", "Twig", "HTML & CSS"],
   },
   {
     title: "AI & Chatbots",
     icon: BrainCircuit,
     description: "Leveraging artificial intelligence for smart solutions.",
-    skills: ["Dialogflow", "Botpress", "Snatchbot", "Chatling", "Zoho Sales IQ", "Genkit / LLMs"],
+    skills: ["Chatbot Development", "Conversational Flow Design", "AI-powered Automation", "Dialogflow", "Botpress", "Genkit"],
+  },
+  {
+    title: "Backend & Cloud",
+    icon: ServerCog,
+    description: "Building scalable and secure cloud systems.",
+    skills: ["Firebase Authentication", "Cloud Firestore", "Firebase Storage", "Real-time Database", "API Integration"],
+  },
+  {
+    title: "Tools & Workflow",
+    icon: GitGraph,
+    description: "The foundational tools of my trade.",
+    skills: ["Git & GitHub", "Performance Optimization", "Agile Collaboration", "Android Studio", "VS Code", "CRM Systems"],
   },
   {
     title: "Design & Branding",
     icon: Brush,
     description: "Creating visuals that tell a compelling story.",
-    skills: ["UI/UX Implementation", "Logo & Brand Identity", "Flyers & Social Media Graphics", "Canva", "Corel Draw"],
-  },
-  {
-    title: "Automation & Prompting",
-    icon: Wand2,
-    description: "Engineering efficient workflows and creative outputs.",
-    skills: ["Advanced Prompt Engineering", "Image & Text Generation", "Automated Workflows", "ChatGPT", "Claude", "Grok", "Google AI Studio"],
-  },
-  {
-    title: "Core Technologies",
-    icon: GitGraph,
-    description: "The foundational tools of my trade.",
-    skills: ["Git & Version Control", "API Integration (REST & GraphQL)", "Node.js (Basic)"],
+    skills: ["UI Implementation", "Graphics Design", "Logo & Brand Identity", "Canva", "Corel Draw"],
   },
 ];
 
-// CLEANED: All hardcoded project data moved to Firestore cloud inventory
 export const projects = [];
 
 export const testimonials = [
@@ -372,5 +372,4 @@ export const detailedJourney = [
     },
 ];
 
-// CLEANED: All hardcoded design images moved to Firestore cloud gallery
 export const designImages = [];
