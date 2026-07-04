@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect, useMemo, useRef } from 'react';
@@ -66,9 +67,10 @@ export default function EditProjectPage() {
   const [isSaving, setIsSaving] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
 
-  // Force one-time robust state population from Firestore data
+  // Force robust mapping from Firestore data
   useEffect(() => {
-    if (project && !hasInitialized.current) {
+    // Only initialize when the project document actually contains data (title exists)
+    if (project && project.title && !hasInitialized.current) {
       setFormData({
         title: project.title || '',
         category: CATEGORIES.includes(project.category) ? project.category : 'Other',
@@ -180,8 +182,10 @@ export default function EditProjectPage() {
   if (authLoading || projectLoading) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center gap-4">
-        <LoaderCircle className="w-10 h-10 animate-spin text-primary" />
-        <p className="text-muted-foreground font-headline">Retrieving Project Data...</p>
+        <div className="flex flex-col items-center gap-2">
+            <LoaderCircle className="w-10 h-10 animate-spin text-primary" />
+            <p className="text-muted-foreground font-headline">Syncing with Cloud Inventory...</p>
+        </div>
       </div>
     );
   }
