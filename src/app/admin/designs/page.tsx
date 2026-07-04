@@ -28,10 +28,13 @@ export default function DesignManagementPage() {
   const [isUploading, setIsUploading] = useState(false);
   const [isAdding, setIsAdding] = useState(false);
 
+  const isAuthorized = user?.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase();
+
   const designsQuery = useMemo(() => {
-    if (!firestore) return null;
+    // Only query if we have a user and they are authorized to prevent permission errors
+    if (!firestore || !isAuthorized) return null;
     return query(collection(firestore, 'designs'), orderBy('createdAt', 'desc'));
-  }, [firestore]);
+  }, [firestore, isAuthorized]);
 
   const { data: designs, loading: designsLoading } = useCollection<any>(designsQuery);
 
@@ -73,7 +76,7 @@ export default function DesignManagementPage() {
   };
 
   const handleAddDesign = async () => {
-    if (!firestore || !imageUrl) return;
+    if (!firestore || !imageUrl || !isAuthorized) return;
 
     setIsAdding(true);
     const designsRef = collection(firestore, 'designs');
@@ -98,7 +101,7 @@ export default function DesignManagementPage() {
   };
 
   const handleDelete = async (id: string) => {
-    if (!firestore) return;
+    if (!firestore || !isAuthorized) return;
     if (!confirm('Permanently delete this design from gallery?')) return;
 
     const docRef = doc(firestore, 'designs', id);
@@ -111,6 +114,7 @@ export default function DesignManagementPage() {
   };
 
   if (authLoading) return <div className="min-h-screen flex items-center justify-center font-headline">Checking Authorization...</div>;
+  if (!user || !isAuthorized) return null;
 
   return (
     <div className="min-h-screen bg-background py-12 px-4">
@@ -144,7 +148,13 @@ export default function DesignManagementPage() {
                             )}
                         </div>
                         <div className="flex-1 space-y-2">
-                            <Input type="file" accept="image/*" onChange={uploadImage} disabled={isUploading || isAdding} />
+                            <input 
+                              type="file" 
+                              className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                              accept="image/*" 
+                              onChange={uploadImage} 
+                              disabled={isUploading || isAdding} 
+                            />
                             <p className="text-xs text-muted-foreground">Select a high-quality graphic design image.</p>
                         </div>
                     </div>

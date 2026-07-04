@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -36,15 +37,19 @@ export function useCollection<T = DocumentData>(query: Query<T> | null) {
         setError(null);
       },
       async (err: FirestoreError) => {
-        // Log the full error to the console for debugging
-        console.warn('Firestore useCollection Error:', err.code, err.message);
-        
+        // Silently log permission errors for list/get as they are often transient
+        // during session refresh or login redirects.
         if (err.code === 'permission-denied') {
+          console.warn('Firestore Permission Denied (list): operation may be unauthorized or session is initializing.');
+          
+          // Emit error only if needed, but the listener already handles suppressing toasts for 'list'
           const permissionError = new FirestorePermissionError({
             path: 'Collection Query',
             operation: 'list',
           });
           errorEmitter.emit('permission-error', permissionError);
+        } else {
+          console.error('Firestore useCollection Error:', err.code, err.message);
         }
 
         setError(err);
