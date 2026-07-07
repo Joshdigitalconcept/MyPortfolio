@@ -10,6 +10,8 @@ import { personalData } from '@/lib/data.tsx';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { isBirthday } from '@/lib/birthday';
 import { cn } from '@/lib/utils';
+import CodeRain from '@/components/code-rain';
+import FloatingIcons from '@/components/floating-icons';
 
 const profileImage = PlaceHolderImages.find(p => p.id === 'profile');
 const baseDynamicWords = ["apps", "websites", "AI chatbots", "compelling brands"];
@@ -55,8 +57,10 @@ export default function Hero() {
 
   return (
     <section id="hero" className="relative overflow-hidden">
-      <div className="absolute inset-0 animated-gradient -z-10"></div>
-      <div className="container mx-auto px-4 py-20 md:py-28">
+      <div className="absolute inset-0 animated-gradient z-0"></div>
+      <CodeRain className="absolute inset-0 z-0 opacity-90 pointer-events-none" />
+      <FloatingIcons className="absolute inset-0 z-0 pointer-events-none" />
+      <div className="container relative z-10 mx-auto px-4 py-20 md:py-28">
         <div className="grid md:grid-cols-2 gap-12 items-center">
           <div className="space-y-6 text-center md:text-left">
             <h1 className={cn(

@@ -1,5 +1,4 @@
-
-import type {NextConfig} from 'next';
+import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
   /* config options here */
@@ -19,7 +18,7 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: 'https',
-        hostname: 'images.unsplash.com',
+        hostname: '://unsplash.com',
         port: '',
         pathname: '/**',
       },
@@ -37,12 +36,12 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  // UNCOMMENT THIS BLOCK WHEN PUSHING BACK TO FIREBASE STUDIO:
+  /*
   ...(process.env.NODE_ENV === 'development' && {
-      experimental: {
-          // This is needed to allow the Next.js dev server to accept requests from the Firebase Studio environment.
-          allowedDevOrigins: [`https://*.cloudworkstations.dev`],
-      }
+    allowedDevOrigins: [`https://*.cloudworkstations.dev`],
   })
+  */
 };
 
 export default nextConfig;
