@@ -172,7 +172,7 @@
   }
   
   .top-loader {
-    @apply fixed top-0 left-0 h-1 bg-primary z-[100002] w-full;
+    @apply fixed top-0 left-0 h-1 bg-primary z-[100002] w-full pointer-events-none;
     animation: top-loader-anim 2s linear infinite;
     box-shadow: 0 0 10px hsl(var(--primary));
   }
